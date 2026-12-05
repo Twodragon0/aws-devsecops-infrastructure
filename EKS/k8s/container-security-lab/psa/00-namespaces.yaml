@@ -1,0 +1,21 @@
+# PSA 단계 비교용 네임스페이스. settlement(enforce=restricted)는 글 7절 그대로인 ../manifests/settlement-namespace.yaml을 쓴다.
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: psa-privileged        # 레이블 없음 = 사실상 privileged (제한 없음)
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: psa-baseline
+  labels:
+    pod-security.kubernetes.io/enforce: baseline
+    pod-security.kubernetes.io/warn: restricted
+---
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: psa-warn-only         # 운영 전 점검 단계: 거부 없이 경고·감사만
+  labels:
+    pod-security.kubernetes.io/audit: restricted
+    pod-security.kubernetes.io/warn: restricted

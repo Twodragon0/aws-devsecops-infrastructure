@@ -1,0 +1,127 @@
+name: Container Security Lab
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "EKS/k8s/container-security-lab/**"
+      - ".github/workflows/container-security-lab.yml"
+  pull_request:
+    branches: [ "main" ]
+    paths:
+      - "EKS/k8s/container-security-lab/**"
+      - ".github/workflows/container-security-lab.yml"
+
+permissions: {}
+
+concurrency:
+  group: container-security-lab-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  TRIVY_VERSION: "0.77.0"
+  # sha256 of trivy_0.77.0_Linux-64bit.tar.gz from trivy_0.77.0_checksums.txt (GitHub release v0.77.0)
+  TRIVY_SHA256: "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6"
+
+jobs:
+  static-checks:
+    name: Lint, dry-run and trivy config (no cluster)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: EKS/k8s/container-security-lab
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: ShellCheck
+        run: |
+          shellcheck --version
+          shellcheck -x run-lab.sh psa/run-psa-test.sh falco/run-falco-test.sh trivy/run-trivy-test.sh ecr/push-to-ecr.sh
+
+      - name: bash -n
+        run: |
+          for f in run-lab.sh psa/run-psa-test.sh falco/run-falco-test.sh trivy/run-trivy-test.sh ecr/push-to-ecr.sh; do
+            bash -n "$f"
+          done
+
+      - name: Parse every YAML file and compare the Falco rule copies
+        run: |
+          python -m pip install --disable-pip-version-check PyYAML==6.0.3
+          python - <<'PY'
+          import pathlib, sys, yaml
+          files = sorted(p for p in pathlib.Path(".").rglob("*") if p.suffix in (".yaml", ".yml"))
+          docs = 0
+          for p in files:
+              docs += sum(1 for d in yaml.safe_load_all(p.read_text(encoding="utf-8")) if d is not None)
+          print(f"parsed {len(files)} YAML files, {docs} documents")
+          if len(files) < 19:
+              sys.exit(f"expected at least 19 YAML files, found {len(files)}")
+          values = yaml.safe_load(pathlib.Path("falco/values.yaml").read_text(encoding="utf-8"))
+          embedded = yaml.safe_load(values["customRules"]["course-week6.yaml"])
+          standalone = yaml.safe_load(pathlib.Path("falco/shell-in-settlement-rule.yaml").read_text(encoding="utf-8"))
+          if embedded != standalone:
+              sys.exit("falco/values.yaml customRules differs from falco/shell-in-settlement-rule.yaml")
+          if values["falco"]["rule_matching"] != "all":
+              sys.exit("falco.rule_matching must be 'all' (T5 depends on it)")
+          print("falco rule copies match, rule_matching=all")
+          PY
+
+      - name: Dry-run every run-lab.sh subcommand and the ECR script
+        run: |
+          for sub in preflight up lab-a lab-b lab-psa lab-falco lab-trivy verify down clean; do
+            echo "::group::run-lab.sh --dry-run $sub"
+            ./run-lab.sh --dry-run "$sub"
+            echo "::endgroup::"
+          done
+          echo "::group::ecr/push-to-ecr.sh (DRY_RUN=1)"
+          DRY_RUN=1 ./ecr/push-to-ecr.sh
+          echo "::endgroup::"
+          if ./run-lab.sh --dry-run no-such-subcommand >/dev/null 2>&1; then
+            echo "unknown subcommand must fail" >&2
+            exit 1
+          fi
+          test ! -e .state
+
+      - name: Install Trivy (pinned version and checksum)
+        working-directory: ${{ runner.temp }}
+        run: |
+          archive="trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          curl -fsSLo "$archive" "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/${archive}"
+          echo "${TRIVY_SHA256}  ${archive}" | sha256sum -c -
+          mkdir -p trivy-bin
+          tar -xzf "$archive" -C trivy-bin trivy
+          echo "${RUNNER_TEMP}/trivy-bin" >> "$GITHUB_PATH"
+
+      - name: trivy config - Dockerfile (all severities)
+        run: |
+          trivy --version
+          trivy config --exit-code 1 trivy/Dockerfile
+
+      - name: trivy config - hardened manifests (HIGH/CRITICAL)
+        # The PSA cases that are insecure on purpose are skipped here and checked in the next step.
+        # KSV-0014 (readOnlyRootFilesystem) is excluded with a reason in trivy/config-ignore.yaml.
+        run: |
+          trivy config --severity HIGH,CRITICAL --exit-code 1 \
+            --ignorefile trivy/config-ignore.yaml \
+            --skip-files "psa/11-nginx-no-securitycontext.yaml,psa/12-nginx-privileged.yaml,psa/14-nginx-add-net-admin.yaml,psa/15-nginx-hostnetwork.yaml,psa/16-nginx-hostpath.yaml,psa/20-deploy-violating.yaml" \
+            .
+
+      - name: trivy config - insecure-on-purpose PSA cases are still detected
+        run: |
+          trivy config --severity HIGH,CRITICAL --format json --output "$RUNNER_TEMP/config-psa.json" psa
+          ids() { jq -r --arg t "$1" '[.Results[]? | select(.Target == $t) | .Misconfigurations[]? | select(.Status == "FAIL") | .ID] | unique | join(",")' "$RUNNER_TEMP/config-psa.json"; }
+          ids 12-nginx-privileged.yaml | grep -q 'KSV-0017'
+          ids 15-nginx-hostnetwork.yaml | grep -q 'KSV-0009'
+          echo "privileged: $(ids 12-nginx-privileged.yaml)"
+          echo "hostNetwork: $(ids 15-nginx-hostnetwork.yaml)"

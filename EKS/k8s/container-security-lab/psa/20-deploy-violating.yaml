@@ -1,0 +1,15 @@
+# 위반 Deployment: 리소스는 만들어지지만 파드는 거부된다 (enforce는 파드에만 적용)
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-violating
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: nginx-violating}}
+  template:
+    metadata: {labels: {app: nginx-violating}}
+    spec:
+      containers:
+      - name: nginx
+        image: nginxinc/nginx-unprivileged:1.29-alpine
+        resources: {limits: {cpu: 100m, memory: 64Mi}}

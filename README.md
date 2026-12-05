@@ -87,6 +87,7 @@ graph TB
 | 3주차 | FinOps & ISMS-P (비용 최적화, 보안 감사) | `FinOps/`, `ISMS/` | [강의 링크](https://twodragon.tistory.com) |
 | 4주차 | 통합 보안 점검 (취약점 스캔, ISMS-P 대응) | [Prowler → Security Hub CSPM 실습](ISMS/isms-p-cloud-audit/labs/securityhub-prowler/README.md), `Lambda/AWS-API-Monitor/` | [교육 저장소](https://github.com/Twodragon0/online-course) |
 | 5주차 | 거버넌스 & SIEM (Control Tower, Datadog) | `ControlTower/` | [강의 링크](https://twodragon.tistory.com) |
+| 6주차 | 컨테이너·Kubernetes 런타임 보안 (PSA, Falco, Trivy) | [minikube 컨테이너 보안 실습](EKS/k8s/container-security-lab/README.md) | [강의 링크](https://twodragon.tistory.com/717) |
 | 8주차 | CI/CD & Kubernetes 보안 | `EKS/` | [강의 링크](https://twodragon.tistory.com) |
 | 9주차 | DevSecOps 통합 정리 | 전체 프로젝트 | [강의 링크](https://twodragon.tistory.com) |
 

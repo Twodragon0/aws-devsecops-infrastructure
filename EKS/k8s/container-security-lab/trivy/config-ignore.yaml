@@ -1,0 +1,7 @@
+# CI(container-security-lab.yml)의 `trivy config` 게이트에서만 쓰는 예외. 실습용 .trivyignore.yaml(이미지 취약점 예시)과 별개다.
+misconfigurations:
+  - id: KSV-0014
+    statement: >-
+      readOnlyRootFilesystem 미설정. 매니페스트는 https://twodragon.tistory.com/717 의 YAML을 그대로 옮긴 것이고,
+      nginx-unprivileged는 /tmp 등에 쓰기가 필요해 켜려면 emptyDir 볼륨을 함께 추가해야 한다.
+      PSA restricted는 이 항목을 요구하지 않으며, 두 기준이 다르다는 점 자체가 lab-trivy의 학습 포인트다.
