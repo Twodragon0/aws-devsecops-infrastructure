@@ -1,0 +1,33 @@
+# 기준을 지킨 Deployment + Service: 브라우저 확인용
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-restricted
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: nginx-restricted}}
+  template:
+    metadata: {labels: {app: nginx-restricted}}
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+      - name: nginx
+        image: nginxinc/nginx-unprivileged:1.29-alpine
+        ports: [{containerPort: 8080}]
+        resources:
+          requests: {cpu: 10m, memory: 16Mi}
+          limits: {cpu: 100m, memory: 64Mi}
+        securityContext:
+          allowPrivilegeEscalation: false
+          readOnlyRootFilesystem: false   # 권장이지만 어느 단계에서도 필수 아님
+          capabilities: {drop: ["ALL"]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-restricted
+spec:
+  selector: {app: nginx-restricted}
+  ports: [{port: 80, targetPort: 8080}]

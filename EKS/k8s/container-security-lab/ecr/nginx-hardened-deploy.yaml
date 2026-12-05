@@ -1,0 +1,44 @@
+# ECR에 올린 하드닝 이미지를 digest로 고정해 settlement(restricted)에 배포한다.
+# image의 계정(123456789012)과 digest는 예시다. push-to-ecr.sh가 실제 값으로 바꾼 사본($OUT_DIR, 기본 .state 폴더)을 적용한다.
+# imagePullSecret ecr-pull의 토큰은 12시간 뒤 만료된다(push-to-ecr.sh를 다시 실행하면 갱신).
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nginx-hardened
+  namespace: settlement
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: nginx-hardened}}
+  template:
+    metadata: {labels: {app: nginx-hardened}}
+    spec:
+      imagePullSecrets: [{name: ecr-pull}]
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+      - name: nginx
+        image: 123456789012.dkr.ecr.ap-northeast-2.amazonaws.com/container-security-lab/nginx-hardened@sha256:0000000000000000000000000000000000000000000000000000000000000000
+        ports: [{containerPort: 8080}]
+        readinessProbe:     # 실측에서 첫 요청이 준비 전에 들어가 실패했다. Ready가 된 파드만 Service 뒤에 둔다
+          httpGet: {path: /, port: 8080}
+          periodSeconds: 5
+        livenessProbe:
+          httpGet: {path: /, port: 8080}
+          initialDelaySeconds: 10
+          periodSeconds: 10
+        resources:
+          requests: {cpu: 10m, memory: 16Mi}
+          limits: {cpu: 100m, memory: 64Mi}
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities: {drop: ["ALL"]}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-hardened
+  namespace: settlement
+spec:
+  selector: {app: nginx-hardened}
+  ports: [{port: 80, targetPort: 8080}]

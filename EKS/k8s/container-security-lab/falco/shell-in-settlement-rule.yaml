@@ -1,0 +1,14 @@
+# falco/values.yaml의 customRules와 같은 규칙(사람이 읽기 쉬운 단독 사본). CI가 두 내용이 같은지 확인한다.
+- rule: Shell In Settlement Worker
+  desc: settlement 네임스페이스의 컨테이너에서 셸 프로세스가 시작됨 (수업용 예제)
+  condition: >
+    spawned_process and container
+    and k8s.ns.name = settlement
+    and proc.name in (bash, sh, ash, dash)
+  output: >
+    shell in settlement container
+    (ns=%k8s.ns.name pod=%k8s.pod.name image=%container.image.repository
+    digest=%container.image.digest proc=%proc.name parent=%proc.pname
+    cmdline=%proc.cmdline user=%user.name)
+  priority: WARNING
+  tags: [container, shell, course_week6]
