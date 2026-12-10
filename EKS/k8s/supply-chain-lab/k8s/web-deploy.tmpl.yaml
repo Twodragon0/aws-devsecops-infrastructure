@@ -1,0 +1,29 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cs9-web
+  labels:
+    app: cs9-web
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: cs9-web
+  template:
+    metadata:
+      labels:
+        app: cs9-web
+    spec:
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: web
+          image: localhost:5001/cs9-web@${DIGEST}
+          ports:
+            - containerPort: 8080
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]

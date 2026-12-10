@@ -1,0 +1,6 @@
+# CI(supply-chain-lab.yml)의 `trivy config` 게이트에서만 쓰는 예외.
+misconfigurations:
+  - id: KSV-0014
+    statement: >-
+      readOnlyRootFilesystem 미설정. 6주차 매니페스트와 같은 securityContext(PSA restricted 충족)를 유지했다.
+      nginx-unprivileged는 /tmp 등에 쓰기가 필요해 켜려면 emptyDir 볼륨을 함께 추가해야 한다.

@@ -1,0 +1,2 @@
+# run-lab.sh 실행 기록(게이트 결과, 승인 digest, SBOM)은 커밋하지 않는다
+.out/
