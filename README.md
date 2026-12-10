@@ -88,6 +88,7 @@ graph TB
 | 4주차 | 통합 보안 점검 (취약점 스캔, ISMS-P 대응) | [Prowler → Security Hub CSPM 실습](ISMS/isms-p-cloud-audit/labs/securityhub-prowler/README.md), `Lambda/AWS-API-Monitor/` | [교육 저장소](https://github.com/Twodragon0/online-course) |
 | 5주차 | 거버넌스 & SIEM (Control Tower, Datadog) | `ControlTower/` | [강의 링크](https://twodragon.tistory.com) |
 | 6주차 | 컨테이너·Kubernetes 런타임 보안 (PSA, Falco, Trivy) | [minikube 컨테이너 보안 실습](EKS/k8s/container-security-lab/README.md) | [강의 링크](https://twodragon.tistory.com/717) |
+| 7주차 | CI/CD와 공급망 보안 (Trivy 게이트, digest 배포, Sigstore 검증) | [minikube 공급망 실습](EKS/k8s/supply-chain-lab/README.md) | [강의 링크](https://twodragon.tistory.com) |
 | 8주차 | CI/CD & Kubernetes 보안 | `EKS/` | [강의 링크](https://twodragon.tistory.com) |
 | 9주차 | DevSecOps 통합 정리 | 전체 프로젝트 | [강의 링크](https://twodragon.tistory.com) |
 
