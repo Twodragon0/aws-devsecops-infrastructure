@@ -1,2 +1,2 @@
-slack-bolt>=1.30.0
+slack-bolt>=1.31.0
 urllib3>=2.8.0  # SECURITY: Fix CVE-2023-45803, CVE-2024-37891 (Unbounded decompression chain)
