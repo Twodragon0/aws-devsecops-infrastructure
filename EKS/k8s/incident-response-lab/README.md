@@ -1,0 +1,63 @@
+# 내 노트북에서 탐지부터 복구까지 (minikube 사고 대응 자동화 실습)
+
+클라우드 시큐리티 9기 8주차 글 「보안 운영 자동화 기초부터, 내 노트북에서 탐지·승인·격리·복구 돌리고 통합 설계로 묶기」 2절의 실습 키트입니다. AWS의 GuardDuty → EventBridge 규칙 → Systems Manager Automation(`aws:approve`) 흐름을 노트북 크기로 줄여, 이벤트 기반 대응의 네 칸(출처, 규칙, 대상, 승인)과 세 등급(자동, 승인 후 자동, 사람만)을 손으로 확인합니다.
+
+| 칸 | 이 키트 | AWS |
+| --- | --- | --- |
+| 출처 | Falco 0.45.2 (6주차 규칙 “Shell In Settlement Worker”, JSON 출력) | GuardDuty, Security Hub |
+| 버스와 규칙 | `router.json` (이벤트 필드 ↔ 패턴, 처음 맞는 규칙 하나) | EventBridge 규칙 |
+| 대상 | `responder.py` (증거 수집, 어노테이션, 티켓) | SSM Automation, Step Functions |
+| 승인 | `approve <id>`, 제한 시간이 지나면 실행 안 함 | `aws:approve`, Step Functions 콜백 |
+
+> **로컬에서만 돕니다.** 모든 `kubectl`은 `--context cs9-week8`로 실행합니다. 클라우드 계정을 쓰지 않습니다.
+
+## 구성
+
+| 경로 | 내용 |
+| --- | --- |
+| `run-lab.sh` | 실행기. `preflight`, `up`, `inject`, `respond`, `status`, `approve <id>`, `reject <id>`, `timeout-demo`, `recover`, `verify`, `down`, `clean`, 옵션 `--dry-run` |
+| `responder.py` | 대응기(표준 라이브러리만). Falco 로그의 JSON 한 줄을 이벤트 하나로 읽어 라우팅하고, 자동 등급은 바로 실행, 승인 등급은 `.out/approvals/<id>.json` 요청을 만든다 |
+| `router.json` | 라우팅 규칙. settlement 셸 → 자동: 증거·어노테이션·티켓, 승인 후: 격리, 제한 300초. 맞는 규칙이 없으면 `unrouted.jsonl`에 기록만 |
+| `falco-values.yaml` | Falco Helm values(차트 9.2.2): 6주차 수업용 규칙, `json_output: true`, `rule_matching: all` |
+| `k8s/config-ignore.yaml` | CI의 `trivy config` 게이트 예외(KSV-0014, 사유 포함) |
+| `k8s/settlement.yaml` | settlement 네임스페이스(PSA restricted), 정산 워커 Deployment 1개(레플리카 2, digest 고정), 격리 NetworkPolicy |
+
+실행 기록(티켓, 증거, 승인 요청)은 `.out/`에 쌓이고 git에는 올라가지 않습니다. 증거에는 파드 정의와 로그가 들어 있으니 공유하지 마세요.
+
+## 준비물
+
+- Docker Desktop(macOS·Windows) 또는 Docker Engine(Linux)을 **실행한 상태**. CPU 2개, Docker 메모리 4GB 이상 권장
+- minikube, kubectl, helm, python3. macOS는 `brew install minikube kubectl helm`
+- bash: macOS 기본 bash 3.2에서도 동작합니다. Windows는 WSL2(Ubuntu) 터미널에서 실행합니다
+
+## 빠른 시작
+
+```bash
+./run-lab.sh preflight up              # 수업 전날: minikube(--cni=calico), Falco, 정산 워커 (처음 약 3분)
+./run-lab.sh inject respond status     # 공격 흉내 → 라우팅 → 승인 요청 id 확인
+./run-lab.sh approve <id>              # .out/evidence/<id>/를 열어 본 뒤 승인
+./run-lab.sh verify                    # 격리 파드 남음, 2/2 유지, 정상 파드 응답, 격리 파드 연결 차단
+./run-lab.sh timeout-demo recover verify
+./run-lab.sh clean
+```
+
+명령만 보고 싶으면 `--dry-run`을 앞에 붙입니다. 환경 변수 `PROFILE`(기본 `cs9-week8`), `FALCO_CHART`(기본 9.2.2), `APPROVER`(기본 `$USER`), `APPROVAL_TIMEOUT`(초, 규칙 값 덮어쓰기)로 바꿀 수 있습니다.
+
+## 단계별 기대 결과 (2026-12-11 실측, macOS Apple Silicon)
+
+| 단계 | 기대 결과 |
+| --- | --- |
+| `respond` | settlement 셸 1건: 증거 4종(`event.json`, `pod.yaml`, `describe.txt`, `logs.txt`), 파드 어노테이션 `ir.cs9/finding`, 티켓, 승인 요청(제한 300초). default 파드의 터미널 셸 1건: `Terminal shell in container`(Notice), 규칙 밖이라 `unrouted.jsonl`에 기록만 |
+| `approve` | 파드에 `quarantine=true`, `app=settlement-worker-quarantined` → 격리 정책 적용, ReplicaSet에서 분리 |
+| `verify` (승인 뒤) | 8항목 PASS: 티켓, 증거, 승인 요청, unrouted, 격리 파드 남음, Deployment 2/2, 정상 파드 HTTP 응답, 격리 파드 새 연결 차단 |
+| `timeout-demo` | 제한 5초 요청을 7초 뒤 승인 → `expired`, 실행하지 않고 끝냄(Abort), 에스컬레이션 티켓 |
+| `recover` → `verify` | 7항목 PASS: 격리 파드 없음, 실행 중 파드 모두 승인 digest |
+
+이벤트 ID와 파드 이름은 실행마다 다릅니다.
+
+## 알아 둘 점
+
+- **Calico로 띄웁니다.** NetworkPolicy는 정책을 적용하는 네트워크 플러그인이 있어야 효과가 있습니다. 키트는 `--cni=calico`로 띄우고 `verify`에서 실제 차단을 확인합니다. minikube 기본 CNI에서의 동작은 시험하지 않았습니다.
+- **터미널 셸.** Falco 기본 규칙 `Terminal shell in container`는 tty가 붙은 셸만 잡으므로 `inject`는 python3 pty로 터미널을 붙입니다. 수업용 규칙은 tty 없이 `kubectl exec ... sh -c`만으로 잡힙니다.
+- **승인 요청은 파드당 하나.** 같은 파드에 대기 중인 요청이 있으면 새 요청을 만들지 않습니다. `timeout-demo` 전에 앞 요청을 `approve`나 `reject`하세요.
+- macOS(Apple Silicon)·Docker 드라이버에서만 실측했습니다. Intel Mac, Windows(WSL2), Linux에서 결과가 다르면 이슈로 알려 주세요.
