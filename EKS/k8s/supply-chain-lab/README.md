@@ -64,3 +64,7 @@ digest 값은 `apk upgrade` 때문에 빌드할 때마다 바뀝니다. 처음�
 - **zsh에서 손으로 따라 할 때** `$IMG:release`는 `:r` 수식자로 해석돼 이름이 깨집니다. `${IMG}:release`로 쓰세요.
 - **로컬 키 서명은 넣지 않았습니다.** 서명은 공개 시험 이미지 `ghcr.io/twodragon0/cs9-supply-chain-lab`(GitHub Actions에서 cosign keyless 서명, `actions/attest` 출처 증명)을 검증하는 방식으로 봅니다.
 - macOS(Apple Silicon)·Docker 드라이버에서만 실측했습니다. Intel Mac, Windows(WSL2), Linux에서 결과가 다르면 이슈로 알려 주세요.
+
+## 실제 AWS에서 해 보기
+
+노트북 실습 다음 단계로, 같은 흐름을 실제 AWS 계정과 GitHub Actions(OIDC, ECR, Inspector, cosign, 출처 증명)에서 돌리고 막혀야 할 시나리오 5개를 함께 확인하는 예시는 [`aws/`](aws/README.md)에 있습니다. 계정 ID는 파일에 적지 않고 실행 시점에 읽습니다.
