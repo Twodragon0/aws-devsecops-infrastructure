@@ -70,6 +70,8 @@ cmd_preflight() {
 cmd_up() {
   say "up: minikube 프로필 ${PROFILE}와 로컬 레지스트리 ${REG_NAME} (localhost:${REG_PORT})"
   [ "$DRY" = 1 ] || mkdir -p "$OUT"
+  # 프로필을 지웠다 다시 만들 때 레지스트리가 옛 네트워크의 노드 IP를 쥐고 있으면 'address already in use'로 실패한다
+  run "docker network disconnect -f $PROFILE $REG_NAME 2>/dev/null || true"
   run "minikube start -p $PROFILE --driver=docker"
   if ! docker inspect "$REG_NAME" >/dev/null 2>&1; then
     run "docker run -d --restart=always -p 127.0.0.1:${REG_PORT}:5000 --name $REG_NAME registry:3"
