@@ -16,6 +16,9 @@ on:
     # Run weekly on Wednesday at 5:00 UTC
     - cron: '0 5 * * 3'
 
+# 기본 권한은 0에서 시작하고, 각 작업이 필요한 권한만 선언한다.
+permissions: {}
+
 jobs:
   tfsec-scan:
     name: TFSec Security Scan
@@ -26,12 +29,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           submodules: false
 
       - name: Run TFSec
-        uses: aquasecurity/tfsec-action@v1.0.3
+        uses: aquasecurity/tfsec-action@b466648d6e39e7c75324f25d83891162a721f2d6 # v1.0.3
         continue-on-error: true
         id: tfsec
         timeout-minutes: 15
@@ -53,7 +56,7 @@ jobs:
           fi
 
       - name: Upload TFSec results
-        uses: github/codeql-action/upload-sarif@v4
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         if: always() && steps.check_tfsec_file.outputs.exists == 'true'
         continue-on-error: true
         with:
@@ -69,12 +72,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           submodules: false
 
       - name: Run Checkov
-        uses: bridgecrewio/checkov-action@master
+        uses: bridgecrewio/checkov-action@99bb2caf247dfd9f03cf984373bc6043d4e32ebf # v12.1347.0
         continue-on-error: true
         with:
           framework: terraform
@@ -93,7 +96,7 @@ jobs:
           fi
 
       - name: Upload Checkov results
-        uses: github/codeql-action/upload-sarif@v4
+        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
         if: always() && steps.check_checkov_file.outputs.exists == 'true'
         continue-on-error: true
         with:

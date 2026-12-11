@@ -13,7 +13,7 @@ locals {
   account_ids = {
     # production   = "<account-id>"      # Production environment account
     # development  = "<account-id>"      # Development environment account
-    audit = "617558666252" # Audit account (currently active)
+    audit = var.audit_account_id # Audit account (terraform.tfvars 또는 TF_VAR_audit_account_id로 지정)
     # log_archive  = "<account-id>"     # Centralized logging account
     # security     = "<account-id>"     # Security operations account
   }

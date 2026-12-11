@@ -160,5 +160,22 @@ PR 생성 및 배포 전 다음 항목을 확인해 주세요.
 * [GitHub Security Best Practices](https://docs.github.com/en/code-security)
 
 ---
-**Last Updated**: 2026-01-06
+**Last Updated**: 2026-12-12
 **Maintainer**: DevSecOps
+
+## 저장소 점검 기록 (2026-12-12)
+
+gitleaks 8.30.1(현재 트리와 전체 히스토리), GitHub secret scanning 알림, 계정 ID·이메일·공인 IP·SSO 주소 패턴으로 점검했다.
+
+| 우선순위 | 발견 | 조치 |
+| --- | --- | --- |
+| P1 | 액션 참조가 브랜치(`trufflehog@main`, `checkov-action@master`, `trivy-action@master`)와 태그(`@v4` 등) | 모든 `uses:`를 전체 커밋 SHA로 고정(버전은 주석) |
+| P1 | 워크플로 7개에 최상위 `permissions` 없음 | 최상위 `permissions: {}`, 권한은 작업별 선언만 사용 |
+| P1 | ControlTower IAM Identity Center의 감사 계정 ID 하드코딩 | `var.audit_account_id`(12자리 검증)로 분리, `terraform.tfvars.example`만 커밋 |
+| P2 | `Bedrock/node_modules` 11,428개 파일이 추적됨(`.gitignore` 추가 전 커밋) | 인덱스에서 제거. CI는 `npm ci`로 설치 |
+| P2 | secret scanning의 일반 패턴·유효성 검사 꺼짐 | API로 켜려 했으나 상태가 바뀌지 않음(개인 계정 플랜에서 제공되지 않는 것으로 보임). 대신 기존 `secret-scanning.yml`(trufflehog·gitleaks)을 SHA 고정으로 유지 |
+| 기록 | 히스토리에 Slack 봇 토큰·서명 시크릿(2025-05, 2025-12 파일 삭제) | 2026-12-12 `auth.test` 결과 `account_inactive`(무효). 히스토리 재작성은 하지 않음 |
+| 기록 | 히스토리에 `terraform.tfstate` 4개 | 계정 ID와 S3·DynamoDB 이름만, 비밀 값 없음 |
+| 확인 | 현재 트리의 12자리 숫자, 이메일, IP | 나머지는 문서용 예시 값과 해시 일부. `SECURITY.md`의 연락처 이메일은 의도된 공개 |
+
+계정 ID는 AWS가 비밀 값으로 분류하지 않지만, 공격 표적 정보를 줄이려고 저장소에 두지 않는다. 히스토리에 남은 값을 지우려면 `git filter-repo`로 재작성 후 강제 푸시하고 모든 클론을 다시 받아야 하므로, 필요해지면 별도로 계획한다.
