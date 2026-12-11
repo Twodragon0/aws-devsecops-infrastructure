@@ -1,0 +1,221 @@
+name: ecr-oidc
+# 7주차 원고 6~8절의 빌드·배포 흐름을 실제 Amazon ECR과 GitHub OIDC로 실행한다.
+# 정상 흐름(build → deploy) 외에 "실패해야 하는" 시나리오 N1~N4를 함께 돌려, 통제가 실제로 막는지 기록한다.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/ecr-oidc.yml"
+permissions: {}
+env:
+  AWS_REGION: ap-northeast-2
+  # 계정 ID는 저장소 시크릿 AWS_ACCOUNT_ID에서 읽는다. 시크릿에서 나온 값은 로그에서 *** 로 가려진다.
+  IMAGE: ${{ secrets.AWS_ACCOUNT_ID }}.dkr.ecr.ap-northeast-2.amazonaws.com/week7-cloud-security/supply-chain-lab
+  BUILD_ROLE: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/cs9-gha-build
+  DEPLOY_ROLE: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/cs9-gha-deploy
+  LEGACY_ROLE: arn:aws:iam::${{ secrets.AWS_ACCOUNT_ID }}:role/cs9-gha-legacysub
+  # 일부러 취약한 기준 이미지 (6주차 Trivy 실측: CRITICAL 1, HIGH 70)
+  VULN_BASE: nginxinc/nginx-unprivileged:1.29-alpine@sha256:0c79d56aee561a1d81c63f00eee5fb5fe29279560cdc55e91425133104c7fbe6
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+      attestations: write
+    outputs:
+      digest: ${{ steps.push.outputs.digest }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: SAST와 비밀 값 검사 (수업용 자리표시자)
+        run: ./ci/scan-source.sh
+      - name: OIDC 토큰의 sub·aud 확인 (서명 검증 없이 내용만 출력)
+        run: |
+          tok=$(curl -sSf -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=sts.amazonaws.com" | jq -r .value)
+          # 소유자·저장소 숫자 ID는 <id>로 바꿔 출력한다 (형식만 확인)
+          echo "$tok" | cut -d. -f2 | tr '_-' '/+' | base64 -d 2>/dev/null \
+            | jq '{sub, aud, iss, ref, job_workflow_ref, environment}' | sed -E 's/@[0-9]+/@<id>/g'
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ env.BUILD_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+      - run: aws sts get-caller-identity --query Arn --output text
+      - uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
+      - uses: docker/setup-buildx-action@f87e5991a6d7451dcb8d9637bfbc97413f497069 # v4.4.1
+      - id: push
+        uses: docker/build-push-action@c3c9e263c25d99ce0380d002d59b67737d91b0dc # v7.4.0
+        with:
+          push: true
+          tags: ${{ env.IMAGE }}:${{ github.sha }}
+      - id: inspector
+        uses: aws-actions/vulnerability-scan-github-action-for-amazon-inspector@6b57bbc6000f30afb3cfc2d00b9c442ddc4f1fc9 # v1.7.0
+        with:
+          artifact_type: container
+          artifact_path: ${{ env.IMAGE }}@${{ steps.push.outputs.digest }}
+          critical_threshold: 1
+          high_threshold: 1
+          threshold_fixable_only: true
+          fail_on_malicious_packages: true
+          output_sbom_path: sbom.json
+      - name: 임계값을 넘으면 중단
+        env:
+          EXCEEDED: ${{ steps.inspector.outputs.vulnerability_threshold_exceeded }}
+        run: |
+          echo "vulnerability_threshold_exceeded=$EXCEEDED"
+          test "$EXCEEDED" = 0
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: 검사를 통과한 digest에만 서명
+        env:
+          DIGEST: ${{ steps.push.outputs.digest }}
+        run: cosign sign --yes "$IMAGE@$DIGEST"
+      - name: 출처 증명
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-name: ${{ env.IMAGE }}
+          subject-digest: ${{ steps.push.outputs.digest }}
+          push-to-registry: true
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: prod
+    permissions:
+      contents: read
+      id-token: write
+      attestations: read
+    env:
+      DIGEST: ${{ needs.build.outputs.digest }}
+    steps:
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ env.DEPLOY_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+      - uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
+      - uses: sigstore/cosign-installer@881c63bd87e38389154debd8331404ce7ca8a3ab # v4.1.4
+      - name: 서명 검증 (서명한 워크플로와 발급자까지 확인)
+        run: |
+          cosign verify "$IMAGE@$DIGEST" \
+            --certificate-identity "https://github.com/${{ github.repository }}/.github/workflows/ecr-oidc.yml@refs/heads/main" \
+            --certificate-oidc-issuer "https://token.actions.githubusercontent.com" > /dev/null && echo "cosign verify OK"
+      - name: 출처 증명 검증
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh attestation verify "oci://$IMAGE@$DIGEST" -R "$GITHUB_REPOSITORY" --format json | jq -r '.[0].verificationResult.statement.predicateType'
+      - name: digest로 배포 (수업용 자리표시자)
+        run: aws ecr describe-images --repository-name week7-cloud-security/supply-chain-lab --image-ids imageDigest="$DIGEST" --query 'imageDetails[0].[imageDigest,imageTags[0]]' --output text
+
+  # ---------- 실패해야 하는 시나리오: 각 작업은 기대한 실패가 났을 때만 성공으로 끝난다 ----------
+  n1-deploy-role-without-environment:
+    name: "N1 prod 환경 없이 배포 역할을 맡으면 거부"
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - id: assume
+        continue-on-error: true
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ env.DEPLOY_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+      - name: 기대 결과 확인
+        env:
+          OUTCOME: ${{ steps.assume.outcome }}
+        run: |
+          echo "assume outcome=$OUTCOME"
+          test "$OUTCOME" = failure
+
+  n2-immutable-tag:
+    name: "N2 같은 태그로 다시 푸시하면 ECR이 거부"
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ env.BUILD_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+      - uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
+      - name: 다른 이미지를 같은 태그로 푸시
+        run: |
+          docker pull -q busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+          docker tag busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec "$IMAGE:$GITHUB_SHA"
+          set +e; docker push "$IMAGE:$GITHUB_SHA" > push.log 2>&1; rc=$?; set -e
+          cat push.log; echo "docker push rc=$rc"
+          test "$rc" -ne 0
+          grep -F "cannot be overwritten because the tag is immutable" push.log
+
+  n3-deploy-role-cannot-push:
+    name: "N3 배포 역할로는 이미지를 올릴 수 없음"
+    needs: build
+    runs-on: ubuntu-latest
+    environment: prod
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ env.DEPLOY_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+      - uses: aws-actions/amazon-ecr-login@7290e214a610b32bc0eef81748948b6d466a8783 # v2.2.0
+      - name: 파이프라인 밖 이미지를 새 태그로 푸시 시도
+        run: |
+          docker pull -q busybox:1.37@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec
+          docker tag busybox@sha256:a7dbc319b1438115a207e11930dc4bb3e643dcb3ec0bdd694bb36cd8fad289ec "$IMAGE:rogue-$GITHUB_RUN_ID"
+          set +e; docker push "$IMAGE:rogue-$GITHUB_RUN_ID" > push.log 2>&1; rc=$?; set -e
+          cat push.log; echo "docker push rc=$rc"
+          test "$rc" -ne 0
+          grep -F "403 Forbidden" push.log
+
+  n4-inspector-gate-stops-vulnerable-image:
+    name: "N4 취약한 이미지는 Inspector 게이트에서 멈춤"
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ env.BUILD_ROLE }}
+          aws-region: ${{ env.AWS_REGION }}
+      - id: inspector
+        uses: aws-actions/vulnerability-scan-github-action-for-amazon-inspector@6b57bbc6000f30afb3cfc2d00b9c442ddc4f1fc9 # v1.7.0
+        with:
+          artifact_type: container
+          artifact_path: ${{ env.VULN_BASE }}
+          critical_threshold: 1
+          high_threshold: 1
+          threshold_fixable_only: true
+      - name: 액션은 성공했지만 출력은 1 (fail open) → 게이트가 멈춰야 한다
+        env:
+          OUTCOME: ${{ steps.inspector.outcome }}
+          EXCEEDED: ${{ steps.inspector.outputs.vulnerability_threshold_exceeded }}
+        run: |
+          echo "inspector step outcome=$OUTCOME vulnerability_threshold_exceeded=$EXCEEDED"
+          test "$OUTCOME" = success
+          test "$EXCEEDED" = 1
+
+  n5-legacy-sub-format:
+    name: "N5 예전 형식 sub(repo:OWNER/REPO)로 쓴 신뢰 정책은 맞지 않음"
+    runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+    steps:
+      - id: assume
+        continue-on-error: true
+        uses: aws-actions/configure-aws-credentials@45666896f5d8e0f10ae255413f3a4cdd03bdc8f5 # v6.3.1
+        with:
+          role-to-assume: ${{ env.LEGACY_ROLE }}
+          aws-region: ap-northeast-2
+      - name: 기대 결과 확인
+        env:
+          OUTCOME: ${{ steps.assume.outcome }}
+        run: |
+          echo "assume outcome=$OUTCOME (이 저장소는 2026-07-15 이후 생성 → 변경 불가 sub 형식)"
+          test "$OUTCOME" = failure

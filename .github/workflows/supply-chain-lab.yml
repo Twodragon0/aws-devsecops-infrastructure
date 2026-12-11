@@ -44,6 +44,9 @@ jobs:
           shellcheck --version
           shellcheck -S warning -e SC2294 run-lab.sh
           bash -n run-lab.sh
+          shellcheck -S warning aws/setup.sh aws/cleanup.sh
+          for f in aws/policies/*.json; do python3 -m json.tool "$f" >/dev/null; done
+          if grep -rEn '(^|[^0-9])[0-9]{12}([^0-9]|$)' aws; then echo "aws/ must not contain a 12-digit account ID" >&2; exit 1; fi
 
       - name: Dry-run every run-lab.sh subcommand
         run: |
