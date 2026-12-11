@@ -1,0 +1,28 @@
+{
+  "_comment": "EventBridge 규칙처럼 이벤트 필드를 패턴과 비교해 대응 등급을 고른다. 위에서부터 처음 맞는 규칙 하나만 적용하고, 맞는 규칙이 없으면 unrouted.jsonl에 기록만 한다.",
+  "routes": [
+    {
+      "name": "settlement-shell",
+      "match": {
+        "rule": [
+          "Shell In Settlement Worker"
+        ],
+        "output_fields.k8s.ns.name": [
+          "settlement"
+        ]
+      },
+      "auto": [
+        "collect-evidence",
+        "annotate",
+        "ticket"
+      ],
+      "approve": [
+        "quarantine-pod"
+      ],
+      "approvers": [
+        "incident-commander"
+      ],
+      "timeout_seconds": 300
+    }
+  ]
+}
