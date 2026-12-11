@@ -1,5 +1,7 @@
 # IAM Identity Center Terraform Configuration
 
+> **계정 ID는 저장소에 두지 않습니다.** `terraform.tfvars.example`을 `terraform.tfvars`로 복사해 `audit_account_id`를 채우거나(`.gitignore` 대상), `export TF_VAR_audit_account_id=<12자리>`로 넘깁니다.
+
 ## Overview
 
 This directory contains Terraform configuration for AWS IAM Identity Center (formerly AWS SSO) to manage access for the `c_security` group across multiple AWS accounts.

@@ -44,3 +44,13 @@ variable "administrator_session_duration" {
 }
 
 
+
+variable "audit_account_id" {
+  description = "Audit account ID. Keep it out of the repository: set it in terraform.tfvars (git-ignored) or TF_VAR_audit_account_id."
+  type        = string
+
+  validation {
+    condition     = can(regex("^[0-9]{12}$", var.audit_account_id))
+    error_message = "audit_account_id must be a 12-digit AWS account ID."
+  }
+}

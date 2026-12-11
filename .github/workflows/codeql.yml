@@ -27,6 +27,9 @@ on:
     # Run weekly on Monday at 2:00 UTC
     - cron: '0 2 * * 1'
 
+# 기본 권한은 0에서 시작하고, 각 작업이 필요한 권한만 선언한다.
+permissions: {}
+
 jobs:
   analyze:
     name: Analyze (${{ matrix.language }})
@@ -44,7 +47,7 @@ jobs:
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
       with:
         submodules: false
         fetch-depth: 0
@@ -88,7 +91,7 @@ jobs:
 
     - name: Initialize CodeQL
       if: steps.check_default_setup.outputs.default_setup_enabled != 'true' || steps.check_default_setup.outcome == 'failure'
-      uses: github/codeql-action/init@v4
+      uses: github/codeql-action/init@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
       continue-on-error: true
       with:
         languages: ${{ matrix.language }}
@@ -96,13 +99,13 @@ jobs:
 
     - name: Autobuild
       if: matrix.language == 'python' && steps.check_default_setup.outputs.default_setup_enabled != 'true'
-      uses: github/codeql-action/autobuild@v4
+      uses: github/codeql-action/autobuild@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
       continue-on-error: true
       timeout-minutes: 20
 
     - name: Setup Node.js for JavaScript
       if: matrix.language == 'javascript' && steps.check_default_setup.outputs.default_setup_enabled != 'true'
-      uses: actions/setup-node@v4
+      uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
       with:
         node-version: '20'
         # Cache is optional - will be used if package-lock.json exists in project directories
@@ -146,7 +149,7 @@ jobs:
 
     - name: Perform CodeQL Analysis
       if: steps.check_default_setup.outputs.default_setup_enabled != 'true' || steps.check_default_setup.outcome == 'failure'
-      uses: github/codeql-action/analyze@v4
+      uses: github/codeql-action/analyze@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
       timeout-minutes: 30
       continue-on-error: true
       with:

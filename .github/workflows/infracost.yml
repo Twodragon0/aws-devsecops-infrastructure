@@ -14,6 +14,9 @@ env:
   INFRACOST_API_KEY: ${{ secrets.INFRACOST_API_KEY }}
   INFRACOST_SKIP_UPDATE_CHECK: true
 
+# 기본 권한은 0에서 시작하고, 각 작업이 필요한 권한만 선언한다.
+permissions: {}
+
 jobs:
   infracost:
     name: Infracost
@@ -25,18 +28,18 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           fetch-depth: 0
           submodules: false
 
       - name: Setup Infracost
-        uses: infracost/actions/setup@v3
+        uses: infracost/actions/setup@e9d6e6cd65e168e76b0de50ff9957d2fe8bb1832 # v3.0.1
         with:
           api-key: ${{ env.INFRACOST_API_KEY }}
 
       - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
         with:
           terraform_version: 1.5.0
 
