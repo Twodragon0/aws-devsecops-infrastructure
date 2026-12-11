@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">06</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">알림을 받은 사람이 처음 15분에 할 일</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">트리거: 멤버 계정의 일반 IAM 주체가 StopLogging을 호출하고 거부됨 (모의 이벤트 E1)</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">같은 시각이라는 사실만으로 WAF 차단과 AWS 역할을 같은 행위자로 묶지 않습니다.</text>
+<rect x="70" y="172" width="460" height="410" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="172" width="8" height="410" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="97" y="215" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">보안 당번</text>
+<rect x="94" y="236" width="412" height="96" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="114" y="274" font-size="20" fill="#2563EB" font-weight="800" text-anchor="start">관리 이벤트 확인</text>
+<text x="114" y="310" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">계정·역할·대상 추적·시각·오류</text>
+<rect x="94" y="348" width="412" height="96" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="114" y="386" font-size="20" fill="#2563EB" font-weight="800" text-anchor="start">SIEM 신호의 원본</text>
+<text x="114" y="422" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">어떤 이벤트에서 신호가 났나</text>
+<rect x="94" y="460" width="412" height="96" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="114" y="498" font-size="20" fill="#2563EB" font-weight="800" text-anchor="start">거부 vs 중지 성공</text>
+<text x="114" y="534" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">대응 우선순위가 다릅니다</text>
+<rect x="370" y="186" width="140" height="36" rx="18" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="440" y="211" font-size="17" fill="#2563EB" font-weight="800" text-anchor="middle">0–15분</text>
+<rect x="565" y="172" width="460" height="410" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="565" y="172" width="8" height="410" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="592" y="215" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">서비스 담당자</text>
+<rect x="589" y="236" width="412" height="96" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="609" y="274" font-size="20" fill="#098C83" font-weight="800" text-anchor="start">변경 티켓 대조</text>
+<text x="609" y="310" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">승인된 작업이었나</text>
+<rect x="589" y="348" width="412" height="96" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="609" y="386" font-size="20" fill="#098C83" font-weight="800" text-anchor="start">시험 이벤트 도착</text>
+<text x="609" y="422" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">중요 버킷 기록이 중앙에 있나</text>
+<rect x="589" y="460" width="412" height="96" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="609" y="498" font-size="20" fill="#098C83" font-weight="800" text-anchor="start">지연 의심 시</text>
+<text x="609" y="534" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">조회 시간대·전달 상태·재조회 시각</text>
+<rect x="865" y="186" width="140" height="36" rx="18" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="935" y="211" font-size="17" fill="#098C83" font-weight="800" text-anchor="middle">0–15분</text>
+<rect x="1060" y="172" width="460" height="410" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1060" y="172" width="8" height="410" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="1087" y="215" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">엣지 담당자</text>
+<rect x="1084" y="236" width="412" height="96" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1104" y="274" font-size="20" fill="#C87512" font-weight="800" text-anchor="start">WAF 차단 기록</text>
+<text x="1104" y="310" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">같은 시각 Cloudflare 이벤트</text>
+<rect x="1084" y="348" width="412" height="96" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1104" y="386" font-size="20" fill="#C87512" font-weight="800" text-anchor="start">별도 관측으로</text>
+<text x="1104" y="422" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">동일 행위자로 단정하지 않음</text>
+<rect x="1084" y="460" width="412" height="96" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1104" y="498" font-size="20" fill="#C87512" font-weight="800" text-anchor="start">연결 근거 확인</text>
+<text x="1104" y="534" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">요청 경로·Ray ID·앱 추적 기록</text>
+<rect x="1360" y="186" width="140" height="36" rx="18" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1430" y="211" font-size="17" fill="#C87512" font-weight="800" text-anchor="middle">0–15분</text>
+<rect x="70" y="604" width="715" height="192" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="604" width="8" height="192" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="98" y="646" font-size="23" fill="#B54444" font-weight="800" text-anchor="start">미승인 시도</text>
+<text x="98" y="690" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">사고 대응 담당자에게 인계</text>
+<text x="98" y="728" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">조사 기록을 카드에 남깁니다</text>
+<text x="98" y="770" font-size="17" fill="#506782" font-weight="600" text-anchor="start">실제 필드 이름·오류 표현은 파싱 결과로 검증</text>
+<rect x="815" y="604" width="715" height="192" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="815" y="604" width="8" height="192" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="843" y="646" font-size="23" fill="#098C83" font-weight="800" text-anchor="start">승인된 시험</text>
+<text x="843" y="690" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">시험 ID와 결과를 카드에 연결</text>
+<text x="843" y="728" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">수집 점검: 시험 이벤트가 허용 지연 안에 도착?</text>
+<text x="843" y="770" font-size="17" fill="#506782" font-weight="600" text-anchor="start">수업용 허용 지연 10분 · 운영 적용 시 다시 정함</text>
+</svg>

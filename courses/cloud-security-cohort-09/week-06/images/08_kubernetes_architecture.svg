@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">08</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">Kubernetes 구조: 컨트롤 플레인과 노드</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">kubectl은 API 서버에만 말하고, 나머지 구성 요소가 원하는 상태를 맞춥니다</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">minikube는 이 전부를 노드 한 대에 담고, EKS는 컨트롤 플레인을 AWS가 운영합니다.</text>
+<rect x="60" y="238" width="180" height="112" rx="14" fill="#FFFFFF" stroke="#152A44" stroke-width="2"/>
+<text x="150" y="284" font-size="23" fill="#152A44" font-weight="800" text-anchor="middle">kubectl</text>
+<text x="150" y="320" font-size="16" fill="#506782" font-weight="600" text-anchor="middle">YAML 제출</text>
+<rect x="60" y="378" width="180" height="170" rx="14" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="150" y="414" font-size="20" fill="#2563EB" font-weight="800" text-anchor="middle">선언형</text>
+<text x="150" y="452" font-size="15" fill="#152A44" font-weight="600" text-anchor="middle">원하는 상태를</text>
+<text x="150" y="482" font-size="15" fill="#152A44" font-weight="600" text-anchor="middle">적어 제출하면</text>
+<text x="150" y="512" font-size="15" fill="#152A44" font-weight="600" text-anchor="middle">컨트롤러가 맞춤</text>
+<rect x="270" y="168" width="740" height="400" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="270" y="168" width="8" height="400" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="298" y="212" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">컨트롤 플레인</text>
+<rect x="760" y="186" width="165.66" height="38" rx="19" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="842.83" y="212" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">EKS: AWS가 운영</text>
+<rect x="300" y="238" width="320" height="112" rx="12" fill="#E3ECFB" stroke="#2563EB" stroke-width="2"/>
+<text x="320" y="280" font-size="22" fill="#2563EB" font-weight="800" text-anchor="start">kube-apiserver</text>
+<text x="320" y="318" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">모든 요청의 입구</text>
+<rect x="660" y="238" width="320" height="112" rx="12" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="680" y="280" font-size="22" fill="#152A44" font-weight="800" text-anchor="start">etcd</text>
+<text x="680" y="318" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">클러스터 상태 저장소</text>
+<polyline points="624,294 656,294" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="300" y="400" width="176" height="140" rx="12" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="316" y="438" font-size="17" fill="#152A44" font-weight="800" text-anchor="start">kube-scheduler</text>
+<text x="316" y="474" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">파드를 노드에 배정</text>
+<rect x="488" y="400" width="240" height="140" rx="12" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="504" y="438" font-size="17" fill="#152A44" font-weight="800" text-anchor="start">kube-controller-manager</text>
+<text x="504" y="474" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">원하는 상태 맞추기</text>
+<text x="504" y="504" font-size="15" fill="#506782" font-weight="600" text-anchor="start">(ReplicaSet 등)</text>
+<rect x="740" y="400" width="250" height="140" rx="12" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="756" y="438" font-size="17" fill="#152A44" font-weight="800" text-anchor="start">cloud-controller-manager</text>
+<text x="756" y="474" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">(선택) 클라우드 연동</text>
+<polyline points="460,352 460,376" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round"/>
+<polyline points="388,376 865,376" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round"/>
+<polyline points="388,376 388,400" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round"/>
+<polyline points="608,376 608,400" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round"/>
+<polyline points="865,376 865,400" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round"/>
+<polyline points="244,294 296,294" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1040" y="168" width="500" height="524" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1040" y="168" width="8" height="524" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="1068" y="212" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">노드</text>
+<rect x="1430" y="186" width="73.52000000000001" height="38" rx="19" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="1466.76" y="212" font-size="17" fill="#098C83" font-weight="700" text-anchor="middle">× N대</text>
+<rect x="1066" y="238" width="220" height="96" rx="12" fill="#E6F4F2" stroke="#098C83" stroke-width="2"/>
+<text x="1084" y="276" font-size="20" fill="#098C83" font-weight="800" text-anchor="start">kubelet</text>
+<text x="1084" y="310" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">API 서버를 보고 파드 유지</text>
+<rect x="1300" y="238" width="214" height="96" rx="12" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1318" y="276" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">kube-proxy</text>
+<text x="1318" y="310" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">Service 규칙 (선택)</text>
+<rect x="1066" y="352" width="448" height="86" rx="12" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1084" y="388" font-size="19" fill="#152A44" font-weight="800" text-anchor="start">컨테이너 런타임 (containerd)</text>
+<text x="1084" y="420" font-size="15" fill="#506782" font-weight="600" text-anchor="start">CRI로 kubelet의 지시를 받아 실행</text>
+<rect x="1066" y="458" width="214" height="210" rx="14" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<text x="1084" y="494" font-size="20" fill="#7046B5" font-weight="800" text-anchor="start">Pod</text>
+<text x="1084" y="522" font-size="14" fill="#506782" font-weight="600" text-anchor="start">IP 하나 · 저장소 공유</text>
+<rect x="1084" y="540" width="178" height="48" rx="8" fill="#F3EEFB" stroke="#D5C7EE" stroke-width="1"/>
+<text x="1173" y="570" font-size="15" fill="#152A44" font-weight="700" text-anchor="middle">컨테이너</text>
+<rect x="1084" y="600" width="178" height="48" rx="8" fill="#F3EEFB" stroke="#D5C7EE" stroke-width="1"/>
+<text x="1173" y="630" font-size="15" fill="#152A44" font-weight="700" text-anchor="middle">컨테이너</text>
+<rect x="1300" y="458" width="214" height="210" rx="14" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<text x="1318" y="494" font-size="20" fill="#7046B5" font-weight="800" text-anchor="start">Pod</text>
+<text x="1318" y="522" font-size="14" fill="#506782" font-weight="600" text-anchor="start">IP 하나 · 저장소 공유</text>
+<rect x="1318" y="540" width="178" height="48" rx="8" fill="#F3EEFB" stroke="#D5C7EE" stroke-width="1"/>
+<text x="1407" y="570" font-size="15" fill="#152A44" font-weight="700" text-anchor="middle">컨테이너</text>
+<polyline points="1010,294 1062,294" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="60" y="590" width="950" height="214" rx="14" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="86" y="632" font-size="21" fill="#754E10" font-weight="800" text-anchor="start">minikube 실측 (v1.39.0, Kubernetes v1.37.0)</text>
+<text x="86" y="676" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">Docker 컨테이너 1개 = 노드 1대가 컨트롤 플레인과 워커를 겸함</text>
+<text x="86" y="714" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">kube-system 파드: etcd · kube-apiserver · kube-scheduler · kube-controller-manager · kube-proxy</text>
+<text x="86" y="752" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">cloud-controller-manager 없음 · 런타임 containerd 2.3.4 · 2 CPU · 4000MB</text>
+<rect x="1040" y="708" width="500" height="96" rx="14" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="1066" y="748" font-size="18" fill="#152A44" font-weight="800" text-anchor="start">EKS: 노드 · 파드 · 권한이</text>
+<text x="1066" y="782" font-size="17" fill="#506782" font-weight="600" text-anchor="start">우리 책임 → 빌드 · 배포 · 실행 보안 통제</text>
+</svg>

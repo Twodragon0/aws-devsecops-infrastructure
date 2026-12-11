@@ -1,0 +1,74 @@
+{
+  "scenario": "W5-001",
+  "synthetic": true,
+  "timezone": "Asia/Seoul",
+  "note": "강의안 실습 C의 교육용 정규화 기록입니다. 제품 원본 스키마와 다를 수 있습니다.",
+  "events": [
+    {
+      "id": "E1",
+      "time": "11:16:00",
+      "source": "CloudTrail",
+      "scope": "learning-dev",
+      "action": "StopLogging",
+      "observation": "AccessDenied, 담당자 등록 없는 역할"
+    },
+    {
+      "id": "E2",
+      "time": "11:17:00",
+      "source": "수집 점검표",
+      "scope": "learning-prod",
+      "action": "선택자 조회",
+      "observation": "중요 버킷 S3 읽기 데이터 이벤트 제외"
+    },
+    {
+      "id": "E3",
+      "time": "11:18:00",
+      "source": "Cloudflare",
+      "scope": "course.example",
+      "action": "/login 요청",
+      "observation": "block, Ray ID ray-demo-01"
+    },
+    {
+      "id": "E4",
+      "time": "11:19:00",
+      "source": "앱 로그",
+      "scope": "course.example",
+      "action": "/login 요청",
+      "observation": "성공 응답, request ID app-demo-02"
+    },
+    {
+      "id": "E5",
+      "time": "11:20:00",
+      "source": "수집 점검표",
+      "scope": "learning-prod",
+      "action": "선택자 재점검",
+      "observation": "승인 T-005로 중요 버킷 읽기 수집 설정 확인"
+    },
+    {
+      "id": "E6",
+      "time": "11:22:00",
+      "source": "CloudTrail",
+      "scope": "learning-prod",
+      "action": "GetObject",
+      "observation": "승인 테스트 주체가 중요 버킷 테스트 객체 읽음, 이벤트 ID event-demo-06"
+    },
+    {
+      "id": "E7",
+      "time": "11:24:00",
+      "source": "관제 수신 기록",
+      "scope": "learning-prod",
+      "action": "E6 수신",
+      "observation": "같은 이벤트 ID, 수집 지연 2분"
+    }
+  ],
+  "siem_examples": {
+    "note": "강의안 실습 C2의 수업용 예시 질의입니다. 필드 이름은 각 제품 문서 기준이며 실제 환경에서 다시 확인합니다.",
+    "condition": "추적 변경 4종(StopLogging, DeleteTrail, UpdateTrail, PutEventSelectors) 중 거부된 호출",
+    "datadog_log_query": "source:cloudtrail @evt.name:(StopLogging OR DeleteTrail OR UpdateTrail OR PutEventSelectors) @error.kind:AccessDenied",
+    "splunk_spl": "sourcetype=aws:cloudtrail eventSource=cloudtrail.amazonaws.com eventName IN (\"StopLogging\", \"DeleteTrail\", \"UpdateTrail\", \"PutEventSelectors\") | eval outcome=if(isnull(errorCode) OR errorCode=\"success\", \"success\", errorCode) | where outcome=\"AccessDenied\" | stats count min(_time) as firstTime max(_time) as lastTime by recipientAccountId, userIdentity.arn, eventName",
+    "expected_matches": [
+      "E1"
+    ],
+    "collection_check": "E6의 이벤트 ID가 관제 수신 기록(E7)에 있는지 같은 ID로 확인합니다. 탐지 질의가 아니라 수집 경로 점검입니다."
+  }
+}

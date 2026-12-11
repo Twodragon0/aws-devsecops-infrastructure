@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">09</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">같은 탐지를 Datadog과 Splunk로 쓰기</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">추적 변경 4종(StopLogging·DeleteTrail·UpdateTrail·PutEventSelectors) · 질의는 수업용 예시</text>
+<rect x="53" y="927" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="960" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="960" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">제품이 달라도 판정은 같아야 합니다. E1은 &#x27;거부된 변경 시도&#x27;이고, 성공한 변경과 우선순위가 다릅니다.</text>
+<rect x="70" y="170" width="330" height="150" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="170" width="8" height="150" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="97" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">CloudTrail</text>
+<text x="98" y="258" font-size="17" fill="#506782" font-weight="500" text-anchor="start">조직 추적 · 계정 자체 추적</text>
+<text x="98" y="290" font-size="17" fill="#506782" font-weight="500" text-anchor="start">관리 이벤트 + 데이터 이벤트</text>
+<rect x="450" y="170" width="330" height="150" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="450" y="170" width="8" height="150" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="477" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">로그 아카이브 S3</text>
+<text x="478" y="258" font-size="17" fill="#506782" font-weight="500" text-anchor="start">중앙 보관 버킷</text>
+<text x="478" y="290" font-size="17" fill="#506782" font-weight="500" text-anchor="start">새 객체가 쌓일 때마다 전달</text>
+<polyline points="404,245 444,245" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="784,225 830,225 830,380 850,380" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="830,225 830,660 850,660" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="850" y="340" width="680" height="256" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="850" y="340" width="8" height="256" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="876" y="380" font-size="24" fill="#152A44" font-weight="800" text-anchor="start">Datadog Cloud SIEM</text>
+<text x="876" y="418" font-size="16" fill="#506782" font-weight="600" text-anchor="start">수집: S3에서 자동 구독 · Forwarder (Firehose는 CloudWatch Logs 경유)</text>
+<text x="876" y="448" font-size="16" fill="#506782" font-weight="600" text-anchor="start">기본 규칙: AWS CloudTrail configuration modified</text>
+<text x="876" y="478" font-size="16" fill="#506782" font-weight="600" text-anchor="start">기본 규칙: AWS Disable Cloudtrail with event selectors</text>
+<rect x="870" y="502" width="640" height="84" rx="10" fill="#0F1D2E" stroke="#0F1D2E" stroke-width="0"/>
+<text x="886" y="526" font-size="15" fill="#E6EDF6" font-weight="600" text-anchor="start">source:cloudtrail @evt.name:(StopLogging OR DeleteTrail</text>
+<text x="886" y="552" font-size="15" fill="#E6EDF6" font-weight="600" text-anchor="start">OR UpdateTrail OR PutEventSelectors) @error.kind:AccessDenied</text>
+<rect x="850" y="620" width="680" height="256" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="850" y="620" width="8" height="256" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="876" y="660" font-size="24" fill="#152A44" font-weight="800" text-anchor="start">Splunk (Add-on for AWS)</text>
+<text x="876" y="698" font-size="16" fill="#506782" font-weight="600" text-anchor="start">수집: S3 알림 → SNS → SQS → SQS-Based S3 입력</text>
+<text x="876" y="728" font-size="16" fill="#506782" font-weight="600" text-anchor="start">sourcetype=aws:cloudtrail · 탐지 모음: Splunk Security Content</text>
+<text x="876" y="758" font-size="16" fill="#506782" font-weight="600" text-anchor="start">공개 탐지 예: AWS Defense Evasion Stop Logging Cloudtrail</text>
+<rect x="870" y="782" width="640" height="84" rx="10" fill="#0F1D2E" stroke="#0F1D2E" stroke-width="0"/>
+<text x="886" y="806" font-size="15" fill="#E6EDF6" font-weight="600" text-anchor="start">sourcetype=aws:cloudtrail eventSource=cloudtrail.amazonaws.com</text>
+<text x="886" y="832" font-size="15" fill="#E6EDF6" font-weight="600" text-anchor="start">eventName IN (&quot;StopLogging&quot;, &quot;DeleteTrail&quot;, &quot;UpdateTrail&quot;,</text>
+<text x="886" y="858" font-size="15" fill="#E6EDF6" font-weight="600" text-anchor="start">&quot;PutEventSelectors&quot;) errorCode=&quot;AccessDenied&quot;</text>
+<rect x="70" y="360" width="710" height="250" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="360" width="8" height="250" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="98" y="402" font-size="23" fill="#152A44" font-weight="800" text-anchor="start">모의 기록 E1로 맞춰 보기</text>
+<text x="98" y="446" font-size="18" fill="#B54444" font-weight="800" text-anchor="start">E1 11:16</text>
+<text x="240" y="446" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">learning-dev · StopLogging · AccessDenied</text>
+<text x="98" y="486" font-size="18" fill="#152A44" font-weight="800" text-anchor="start">Datadog</text>
+<text x="240" y="486" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">위 질의에 일치 → 사용자 규칙의 보안 신호</text>
+<text x="98" y="526" font-size="18" fill="#152A44" font-weight="800" text-anchor="start">Splunk</text>
+<text x="240" y="526" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">위 SPL에 일치 → 탐지 결과(finding)</text>
+<text x="98" y="566" font-size="18" fill="#152A44" font-weight="800" text-anchor="start">판정</text>
+<text x="240" y="566" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">거부된 시도 · 호출 역할·티켓·추적 상태 확인</text>
+<rect x="70" y="636" width="710" height="240" rx="18" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="98" y="678" font-size="21" fill="#754E10" font-weight="800" text-anchor="start">기본 제공 규칙을 그대로 믿지 말고 확인할 것</text>
+<text x="98" y="720" font-size="17" fill="#754E10" font-weight="600" text-anchor="start">· Splunk 공개 탐지 3종은 errorCode=success만 봅니다 → E1 미탐</text>
+<text x="98" y="758" font-size="17" fill="#754E10" font-weight="600" text-anchor="start">· PutEventSelectors는 Splunk 공개 탐지에 없어 직접 작성</text>
+<text x="98" y="796" font-size="17" fill="#754E10" font-weight="600" text-anchor="start">· 필드 이름은 실제 수집 로그의 facet·필드로 확인</text>
+<text x="98" y="834" font-size="17" fill="#754E10" font-weight="600" text-anchor="start">· 수집량이 곧 비용: 분석 대상 로그를 범위로 정함</text>
+</svg>

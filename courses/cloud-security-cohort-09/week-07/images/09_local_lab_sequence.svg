@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="940" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">09</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">실습 시퀀스: 내 노트북에서 파이프라인 한 바퀴</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">Docker로 빌드 → Trivy 게이트 → 레지스트리 digest → SBOM → digest 배포 → 태그 바꿔치기 재현</text>
+<rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">digest로 배포하면 태그가 옮겨져도 승인한 이미지가 돕니다. 태그로 배포하면 레지스트리에 마지막으로 올린 이미지가 돕니다.</text>
+<polygon points="60.0,152.0 241.0,152.0 255.0,167.0 241.0,182.0 60.0,182.0" fill="#DCE3EC"/>
+<text x="158.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">계획</text>
+<polygon points="245.0,152.0 426.0,152.0 440.0,167.0 426.0,182.0 245.0,182.0 259.0,167.0" fill="#DCE3EC"/>
+<text x="343.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">개발</text>
+<polygon points="430.0,152.0 611.0,152.0 625.0,167.0 611.0,182.0 430.0,182.0 444.0,167.0" fill="#17A673"/>
+<text x="528.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">빌드</text>
+<polygon points="615.0,152.0 796.0,152.0 810.0,167.0 796.0,182.0 615.0,182.0 629.0,167.0" fill="#8DB33A"/>
+<text x="713.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">테스트</text>
+<polygon points="800.0,152.0 981.0,152.0 995.0,167.0 981.0,182.0 800.0,182.0 814.0,167.0" fill="#E9B52E"/>
+<text x="898.5" y="172.4" font-size="15" fill="#3B2A00" font-weight="800" text-anchor="middle">릴리스</text>
+<polygon points="985.0,152.0 1166.0,152.0 1180.0,167.0 1166.0,182.0 985.0,182.0 999.0,167.0" fill="#EE8434"/>
+<text x="1083.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">배포</text>
+<polygon points="1170.0,152.0 1351.0,152.0 1365.0,167.0 1351.0,182.0 1170.0,182.0 1184.0,167.0" fill="#DCE3EC"/>
+<text x="1268.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">운영</text>
+<polygon points="1355.0,152.0 1522.0,152.0 1536.0,167.0 1522.0,182.0 1355.0,182.0 1369.0,167.0" fill="#DCE3EC"/>
+<text x="1453.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">모니터링</text>
+<rect x="70.99999999999999" y="200" width="224.66666666666666" height="74" rx="14" fill="#FFFFFF" stroke="#152A44" stroke-width="2"/>
+<rect x="70.99999999999999" y="200" width="224.66666666666666" height="8" rx="4" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<text x="183.33333333333331" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">나 (학습자)</text>
+<text x="183.33333333333331" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">run-lab.sh</text>
+<polyline points="183.33333333333331,276 183.33333333333331,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="317.66666666666663" y="200" width="224.66666666666666" height="74" rx="14" fill="#FFFFFF" stroke="#17A673" stroke-width="2"/>
+<rect x="317.66666666666663" y="200" width="224.66666666666666" height="8" rx="4" fill="#17A673" stroke="#17A673" stroke-width="0"/>
+<text x="429.99999999999994" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">Docker</text>
+<text x="429.99999999999994" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">빌드 · 푸시</text>
+<polyline points="429.99999999999994,276 429.99999999999994,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="564.3333333333333" y="200" width="224.66666666666666" height="74" rx="14" fill="#FFFFFF" stroke="#8DB33A" stroke-width="2"/>
+<rect x="564.3333333333333" y="200" width="224.66666666666666" height="8" rx="4" fill="#8DB33A" stroke="#8DB33A" stroke-width="0"/>
+<text x="676.6666666666666" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">Trivy</text>
+<text x="676.6666666666666" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">검사 게이트</text>
+<polyline points="676.6666666666666,276 676.6666666666666,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="811.0" y="200" width="224.66666666666666" height="74" rx="14" fill="#FFFFFF" stroke="#E9B52E" stroke-width="2"/>
+<rect x="811.0" y="200" width="224.66666666666666" height="8" rx="4" fill="#E9B52E" stroke="#E9B52E" stroke-width="0"/>
+<text x="923.3333333333334" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">레지스트리</text>
+<text x="923.3333333333334" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">localhost:5001</text>
+<polyline points="923.3333333333334,276 923.3333333333334,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="1057.6666666666665" y="200" width="224.66666666666666" height="74" rx="14" fill="#FFFFFF" stroke="#EE8434" stroke-width="2"/>
+<rect x="1057.6666666666665" y="200" width="224.66666666666666" height="8" rx="4" fill="#EE8434" stroke="#EE8434" stroke-width="0"/>
+<text x="1169.9999999999998" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">minikube</text>
+<text x="1169.9999999999998" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">cs9-week7</text>
+<polyline points="1169.9999999999998,276 1169.9999999999998,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="1304.3333333333333" y="200" width="224.66666666666666" height="74" rx="14" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<rect x="1304.3333333333333" y="200" width="224.66666666666666" height="8" rx="4" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="1416.6666666666665" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">파이프라인 밖</text>
+<text x="1416.6666666666665" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">같은 태그로 푸시</text>
+<polyline points="1416.6666666666665,276 1416.6666666666665,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<polyline points="183.33333333333331,330.4230769230769 423.99999999999994,330.4230769230769" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="211.33333333333331" y="302.4230769230769" width="239.1000000000001" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="188.33333333333331" y="304.4230769230769" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="199.33333333333331" y="320.0430769230769" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+<text x="217.33333333333331" y="321.4230769230769" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">docker build  cs9-web:release</text>
+<polyline points="183.33333333333331,371.1923076923077 670.6666666666666,371.1923076923077" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="211.33333333333331" y="343.1923076923077" width="193.20000000000005" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="188.33333333333331" y="345.1923076923077" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="199.33333333333331" y="360.8123076923077" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<text x="217.33333333333331" y="362.1923076923077" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">기준 이미지 --exit-code 1</text>
+<rect x="488.2166666666666" y="393.96153846153845" width="376.90000000000003" height="30" rx="9" fill="#FBEAEA" stroke="#B54444" stroke-width="1.5"/>
+<rect x="495.2166666666666" y="397.96153846153845" width="22" height="22" rx="11" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="506.2166666666666" y="413.58153846153846" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+<text x="524.2166666666666" y="413.96153846153845" font-size="15" fill="#B54444" font-weight="700" text-anchor="start">HIGH 70 · CRITICAL 1 → 종료 코드 1, 멈춤</text>
+<polyline points="183.33333333333331,452.73076923076917 670.6666666666666,452.73076923076917" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="211.33333333333331" y="424.73076923076917" width="193.20000000000005" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="188.33333333333331" y="426.73076923076917" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="199.33333333333331" y="442.3507692307692" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">4</text>
+<text x="217.33333333333331" y="443.73076923076917" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">빌드 이미지 --exit-code 1</text>
+<rect x="561.2666666666667" y="475.5" width="230.79999999999998" height="30" rx="9" fill="#E6F4F2" stroke="#098C83" stroke-width="1.5"/>
+<rect x="568.2666666666667" y="479.5" width="22" height="22" rx="11" fill="#098C83" stroke="#FFFFFF" stroke-width="2"/>
+<text x="579.2666666666667" y="495.12" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">5</text>
+<text x="597.2666666666667" y="495.5" font-size="15" fill="#098C83" font-weight="700" text-anchor="start">0건 → 종료 코드 0, 통과</text>
+<polyline points="429.99999999999994,534.2692307692307 917.3333333333334,534.2692307692307" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="457.99999999999994" y="506.2692307692307" width="272.7000000000001" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="434.99999999999994" y="508.2692307692307" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="445.99999999999994" y="523.8892307692307" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">6</text>
+<text x="463.99999999999994" y="525.2692307692307" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">docker push → digest sha256:b6d9…</text>
+<polyline points="183.33333333333331,575.0384615384614 917.3333333333334,575.0384615384614" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="211.33333333333331" y="547.0384615384614" width="312.6" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="188.33333333333331" y="549.0384615384614" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="199.33333333333331" y="564.6584615384614" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">7</text>
+<text x="217.33333333333331" y="566.0384615384614" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">SBOM(CycloneDX)을 digest 이름으로 저장</text>
+<polyline points="183.33333333333331,615.8076923076923 1163.9999999999998,615.8076923076923" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="211.33333333333331" y="587.8076923076923" width="274.2000000000001" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="188.33333333333331" y="589.8076923076923" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="199.33333333333331" y="605.4276923076923" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">8</text>
+<text x="217.33333333333331" y="606.8076923076923" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">image: …/cs9-web@sha256:b6d9… 적용</text>
+<polyline points="1169.9999999999998,656.5769230769231 929.3333333333334,656.5769230769231" fill="none" stroke="#506782" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+<rect x="951.3333333333334" y="628.5769230769231" width="116.10000000000002" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="928.3333333333334" y="630.5769230769231" width="22" height="22" rx="11" fill="#506782" stroke="#FFFFFF" stroke-width="2"/>
+<text x="939.3333333333334" y="646.1969230769231" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">9</text>
+<text x="957.3333333333334" y="647.5769230769231" font-size="15" fill="#506782" font-weight="600" text-anchor="start">digest로 pull</text>
+<polyline points="1416.6666666666665,697.3461538461538 929.3333333333334,697.3461538461538" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="951.3333333333334" y="669.3461538461538" width="326.9999999999999" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="928.3333333333334" y="671.3461538461538" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="939.3333333333334" y="686.9661538461538" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">10</text>
+<text x="957.3333333333334" y="688.3461538461538" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">패치 안 한 이미지를 :release로 푸시 → 11f0…</text>
+<rect x="1023.5499999999997" y="720.1153846153845" width="292.9" height="30" rx="9" fill="#E6F4F2" stroke="#098C83" stroke-width="1.5"/>
+<rect x="1030.5499999999997" y="724.1153846153845" width="22" height="22" rx="11" fill="#098C83" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1041.5499999999997" y="739.7353846153845" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">11</text>
+<text x="1059.5499999999997" y="740.1153846153845" font-size="15" fill="#098C83" font-weight="700" text-anchor="start">digest 고정 배포: 여전히 b6d9…</text>
+<polyline points="183.33333333333331,778.8846153846154 1163.9999999999998,778.8846153846154" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="211.33333333333331" y="750.8846153846154" width="336.0000000000001" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="188.33333333333331" y="752.8846153846154" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="199.33333333333331" y="768.5046153846154" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">12</text>
+<text x="217.33333333333331" y="769.8846153846154" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">kubectl set image …:release (게이트 건너뜀)</text>
+<rect x="965.6499999999997" y="801.6538461538461" width="408.70000000000005" height="30" rx="9" fill="#FBEAEA" stroke="#B54444" stroke-width="1.5"/>
+<rect x="972.6499999999997" y="805.6538461538461" width="22" height="22" rx="11" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="983.6499999999997" y="821.2738461538461" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">13</text>
+<text x="1001.6499999999997" y="821.6538461538461" font-size="15" fill="#B54444" font-weight="700" text-anchor="start">실행 imageID 11f0… ≠ 승인 b6d9… (W6-001 재현)</text>
+</svg>

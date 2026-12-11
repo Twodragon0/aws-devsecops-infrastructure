@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F7F9FC" stroke="#F7F9FC" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="147" rx="0" fill="#14253D" stroke="#14253D" stroke-width="0"/>
+<rect x="52" y="42" width="70" height="64" rx="17" fill="#284263" stroke="#284263" stroke-width="0"/>
+<text x="87" y="85" font-size="26" fill="#FFFFFF" font-weight="800" text-anchor="middle">01</text>
+<text x="147" y="73" font-size="37" fill="#FFFFFF" font-weight="800" text-anchor="start">리전 · AZ · 데이터센터, 어디까지 분리되나?</text>
+<text x="149" y="112" font-size="18" fill="#CAD8E7" font-weight="450" text-anchor="start">물리적 장애 경계와 애플리케이션의 복구 경로를 한 장으로</text>
+<rect x="52" y="830" width="1496" height="48" rx="13" fill="#E8F0FA" stroke="#E8F0FA" stroke-width="0"/>
+<text x="75" y="862" font-size="16" fill="#2563EB" font-weight="800" text-anchor="start">KEY TAKEAWAY</text>
+<text x="250" y="862" font-size="18" fill="#14253D" font-weight="600" text-anchor="start">AZ는 하나 이상의 데이터센터로 이루어집니다. 다중 AZ 배치 뒤 장애 조치도 검증하세요.</text>
+<rect x="56" y="188" width="1032" height="604" rx="22" fill="#FFFFFF" stroke="#C6D6E6" stroke-width="2"/>
+<rect x="82" y="211" width="300" height="35" rx="17" fill="#EAF1FF" stroke="#EAF1FF" stroke-width="0"/>
+<text x="97" y="235" font-size="16" fill="#2563EB" font-weight="700" text-anchor="start">AWS REGION  /  서울</text>
+<text x="83" y="282" font-size="25" fill="#14253D" font-weight="800" text-anchor="start">가용 영역마다 독립된 물리 인프라</text>
+<rect x="82" y="307" width="477" height="411" rx="18" fill="#EAF2FF" stroke="#C9D9E8" stroke-width="2"/>
+<rect x="105" y="329" width="95" height="35" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="120" y="353" font-size="16" fill="#2563EB" font-weight="700" text-anchor="start">AZ A</text>
+<text x="221" y="354" font-size="18" fill="#60738B" font-weight="650" text-anchor="start">독립된 장애 도메인</text>
+<rect x="105" y="391" width="431" height="155" rx="14" fill="#FFFFFF" stroke="#D9E4EE" stroke-width="1"/>
+<rect x="124" y="414" width="118" height="47" rx="11" fill="#F3F7FB" stroke="#E2EAF2" stroke-width="1"/>
+<text x="183" y="445" font-size="15" fill="#14253D" font-weight="700" text-anchor="middle">전력 · 냉각</text>
+<rect x="256" y="414" width="118" height="47" rx="11" fill="#F3F7FB" stroke="#E2EAF2" stroke-width="1"/>
+<text x="315" y="445" font-size="15" fill="#14253D" font-weight="700" text-anchor="middle">네트워크</text>
+<rect x="388" y="414" width="118" height="47" rx="11" fill="#F3F7FB" stroke="#E2EAF2" stroke-width="1"/>
+<text x="447" y="445" font-size="15" fill="#14253D" font-weight="700" text-anchor="middle">서버 · 스토리지</text>
+<text x="125" y="511" font-size="19" fill="#2563EB" font-weight="800" text-anchor="start">하나 이상의 데이터센터</text>
+<rect x="105" y="577" width="431" height="110" rx="20" fill="#FFFFFF" stroke="#DCE5EF" stroke-width="2"/>
+<rect x="105" y="577" width="7" height="110" rx="4" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<rect x="133" y="598" width="68" height="68" rx="12" fill="#F5F8FC" stroke="#E7EDF5" stroke-width="1"/>
+<image x="145" y="610" width="44" height="44" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAABmJLR0QA/wD/AP+gvaeTAAAFdElEQVR4nO2dT0gcVxzH387Orn9WJSlN14Km1OJhKRhhc2igUohe6i0Bm4N6NYfSQ6UESXroISahlFxyMlfjoYTGQ2gbqHpooDkkC8FCbQkN9Q9tDGm3uO4/Z3Y2h6eTybhZdWZ9313z/Zwm87Lznn54v3m/mfdzA/9+LggQDT2A1x0KAEMBYCgADAWAoQAwFACGAsBQABgKAEMBYCgADAWAoQAwFACGAsBQABgKAKOjB+AFrbm1vndMb4+LUANyHEbWXE7kZi9bqVXP1wjU3Dthrbm15YuHWnMUPZBNrNSTtW+6PTuovRBU3ztWPb99sTUdPX+89kKQ3h6XBxsPvzUezQFHEuo8Ge4+I4TQ2497vkjtCbDjvvFoLn/vOnYsUoCfW1HthaADBgWAoQAwFACGAsBQABgKAEMBYGovEVu76j3trEI4A8BQABh8CGoanNSiMSFE7qfxjV+nnU3BaCwyOCmPt0eehr4Loa5TQghjfjo7M77jeUnL6AN5kJ4aLqwuVPIn8QRegBaN6W1xIUSg6YirKRBqlE2lP3j4qGwtLCd2c15iXzAQavQ38MrAEASGAsBQABgKAIO8CQfqW/T3PtIim/feUEeP6z9oh4/ax3UnRlytwWjMPnC2vuq8i1Ds4+LGeuHpH16HXxlguyKCre83j9zRDrVhupdYhcwP53NzX3v7dN2JkcjAhBDCXEl4zs9hIajx9DXwb18IoQUb+y8Fj3QCh6AuBAWjMefSW3/nA3lQWF0oGhllw3gxnrdigXCj0ILhY58Yv99xNhWNjLIcTZ2AyOBkyawqPTVsrpTImPabltEHcjwN/Rcb+i86m/yElL3CVRAYCgCjLgS5JvUbV4vKui5P+uZZ4AYvzgAwFACGAsBQABgKAKNuFdTQd8H5cK16qIsPuTJEK7m0/V3mPqFOQKjrVJn3i0D0jh795Qex5kpCmQCGIDDqZoAxP+18S17mSb1izMd3XY/erOSSst7VCXBN6uoRkE/cAGbCvgTspl73gO0krDjeBVRbvW6N4v0mXG31ujWK9xmw13pd5gEl8XEP2GO9LvOAkjAPAMM8YIc8oNzOos6Tm0dG1nPvzAN2yAPkzp/ymEv3PffOEOQXa+2f3OwVzx/H1wdUOeW2zBhZc+l+bvaKtf7U8/UpYAf2O5NnCAJDAWDUhSB7K2C1ERmYcC11uDXxNYICwKgLQempYef2dLteF052ZtyYf6k+WeV2eXUCqqEquiRWcgmyP17CEASGAsBQABgKAKPuJhzuOh2IvKmsu92zvT65mH62MX9LTe/qBNT3na/OTDgcHwrHh5xnzJWEMgEMQWDUzQBrdcF0drw1G7RoDPJM3M4KreSilX7mbLIUpizqfvb1qWHnPw999bfW8rYQomnrb2KhSH/3qfHb96jeYSFoIzGF6tqJ9f+y+efPwAHA3ohlfvxSiGI4PiTngXqKRtb865fMrc+K+RRkABLcK0kzn7l9LnP7nP2eYHu9rt4Wt5/Z/TcacF0gMjAht1bk711P3zy743mJXZ+cutYDfARkw1UQGAoAQwFgKAAMBYDBb8zKzVySD+nMx3ddTYXk4vZljE0+cUMuY1zv2l51XmJfsJBc9DfwyuD9j/aVWT6S3cMQBAYfgvwTjMZkiYvK5/iV4iAI0Dt67L/fWXMCGILAUAAYCgBDAWAoAAwFgPGxDN0qjn1RLguiIvW6KLwLMJcT+rsfCiHC3Wc2v9kbjZ96XRTeQ1Bu9rKVelLBofjEZ70uCl/foKE1R+t7x/T2436+1b4CVKJeFwXsK0yIhKsgMBQAhgLAUAAYCgBDAWAoAAwFgKEAMBQAhgLAUAAYCgBDAWAoAAwFgKEAMBQA5jnlEMdJ9mHrrgAAAABJRU5ErkJggg=="/>
+<text x="221" y="620" font-size="23" fill="#14253D" font-weight="700" text-anchor="start">서비스 인스턴스</text>
+<text x="221" y="653" font-size="17" fill="#60738B" font-weight="450" text-anchor="start">워크로드를 AZ별로 분산</text>
+<rect x="583" y="307" width="477" height="411" rx="18" fill="#EAF9F5" stroke="#C9D9E8" stroke-width="2"/>
+<rect x="606" y="329" width="95" height="35" rx="17" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="0"/>
+<text x="621" y="353" font-size="16" fill="#009B84" font-weight="700" text-anchor="start">AZ B</text>
+<text x="722" y="354" font-size="18" fill="#60738B" font-weight="650" text-anchor="start">독립된 장애 도메인</text>
+<rect x="606" y="391" width="431" height="155" rx="14" fill="#FFFFFF" stroke="#D9E4EE" stroke-width="1"/>
+<rect x="625" y="414" width="118" height="47" rx="11" fill="#F3F7FB" stroke="#E2EAF2" stroke-width="1"/>
+<text x="684" y="445" font-size="15" fill="#14253D" font-weight="700" text-anchor="middle">전력 · 냉각</text>
+<rect x="757" y="414" width="118" height="47" rx="11" fill="#F3F7FB" stroke="#E2EAF2" stroke-width="1"/>
+<text x="816" y="445" font-size="15" fill="#14253D" font-weight="700" text-anchor="middle">네트워크</text>
+<rect x="889" y="414" width="118" height="47" rx="11" fill="#F3F7FB" stroke="#E2EAF2" stroke-width="1"/>
+<text x="948" y="445" font-size="15" fill="#14253D" font-weight="700" text-anchor="middle">서버 · 스토리지</text>
+<text x="626" y="511" font-size="19" fill="#009B84" font-weight="800" text-anchor="start">하나 이상의 데이터센터</text>
+<rect x="606" y="577" width="431" height="110" rx="20" fill="#FFFFFF" stroke="#DCE5EF" stroke-width="2"/>
+<rect x="606" y="577" width="7" height="110" rx="4" fill="#009B84" stroke="#009B84" stroke-width="0"/>
+<rect x="634" y="598" width="68" height="68" rx="12" fill="#F5F8FC" stroke="#E7EDF5" stroke-width="1"/>
+<image x="646" y="610" width="44" height="44" xlink:href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAABmJLR0QA/wD/AP+gvaeTAAAFdElEQVR4nO2dT0gcVxzH387Orn9WJSlN14Km1OJhKRhhc2igUohe6i0Bm4N6NYfSQ6UESXroISahlFxyMlfjoYTGQ2gbqHpooDkkC8FCbQkN9Q9tDGm3uO4/Z3Y2h6eTybhZdWZ9313z/Zwm87Lznn54v3m/mfdzA/9+LggQDT2A1x0KAEMBYCgADAWAoQAwFACGAsBQABgKAEMBYCgADAWAoQAwFACGAsBQABgKAKOjB+AFrbm1vndMb4+LUANyHEbWXE7kZi9bqVXP1wjU3Dthrbm15YuHWnMUPZBNrNSTtW+6PTuovRBU3ztWPb99sTUdPX+89kKQ3h6XBxsPvzUezQFHEuo8Ge4+I4TQ2497vkjtCbDjvvFoLn/vOnYsUoCfW1HthaADBgWAoQAwFACGAsBQABgKAEMBYGovEVu76j3trEI4A8BQABh8CGoanNSiMSFE7qfxjV+nnU3BaCwyOCmPt0eehr4Loa5TQghjfjo7M77jeUnL6AN5kJ4aLqwuVPIn8QRegBaN6W1xIUSg6YirKRBqlE2lP3j4qGwtLCd2c15iXzAQavQ38MrAEASGAsBQABgKAIO8CQfqW/T3PtIim/feUEeP6z9oh4/ax3UnRlytwWjMPnC2vuq8i1Ds4+LGeuHpH16HXxlguyKCre83j9zRDrVhupdYhcwP53NzX3v7dN2JkcjAhBDCXEl4zs9hIajx9DXwb18IoQUb+y8Fj3QCh6AuBAWjMefSW3/nA3lQWF0oGhllw3gxnrdigXCj0ILhY58Yv99xNhWNjLIcTZ2AyOBkyawqPTVsrpTImPabltEHcjwN/Rcb+i86m/yElL3CVRAYCgCjLgS5JvUbV4vKui5P+uZZ4AYvzgAwFACGAsBQABgKAKNuFdTQd8H5cK16qIsPuTJEK7m0/V3mPqFOQKjrVJn3i0D0jh795Qex5kpCmQCGIDDqZoAxP+18S17mSb1izMd3XY/erOSSst7VCXBN6uoRkE/cAGbCvgTspl73gO0krDjeBVRbvW6N4v0mXG31ujWK9xmw13pd5gEl8XEP2GO9LvOAkjAPAMM8YIc8oNzOos6Tm0dG1nPvzAN2yAPkzp/ymEv3PffOEOQXa+2f3OwVzx/H1wdUOeW2zBhZc+l+bvaKtf7U8/UpYAf2O5NnCAJDAWDUhSB7K2C1ERmYcC11uDXxNYICwKgLQempYef2dLteF052ZtyYf6k+WeV2eXUCqqEquiRWcgmyP17CEASGAsBQABgKAKPuJhzuOh2IvKmsu92zvT65mH62MX9LTe/qBNT3na/OTDgcHwrHh5xnzJWEMgEMQWDUzQBrdcF0drw1G7RoDPJM3M4KreSilX7mbLIUpizqfvb1qWHnPw999bfW8rYQomnrb2KhSH/3qfHb96jeYSFoIzGF6tqJ9f+y+efPwAHA3ohlfvxSiGI4PiTngXqKRtb865fMrc+K+RRkABLcK0kzn7l9LnP7nP2eYHu9rt4Wt5/Z/TcacF0gMjAht1bk711P3zy743mJXZ+cutYDfARkw1UQGAoAQwFgKAAMBYDBb8zKzVySD+nMx3ddTYXk4vZljE0+cUMuY1zv2l51XmJfsJBc9DfwyuD9j/aVWT6S3cMQBAYfgvwTjMZkiYvK5/iV4iAI0Dt67L/fWXMCGILAUAAYCgBDAWAoAAwFgPGxDN0qjn1RLguiIvW6KLwLMJcT+rsfCiHC3Wc2v9kbjZ96XRTeQ1Bu9rKVelLBofjEZ70uCl/foKE1R+t7x/T2436+1b4CVKJeFwXsK0yIhKsgMBQAhgLAUAAYCgBDAWAoAAwFgKEAMBQAhgLAUAAYCgBDAWAoAAwFgKEAMBQA5jnlEMdJ9mHrrgAAAABJRU5ErkJggg=="/>
+<text x="722" y="620" font-size="23" fill="#14253D" font-weight="700" text-anchor="start">서비스 인스턴스</text>
+<text x="722" y="653" font-size="17" fill="#60738B" font-weight="450" text-anchor="start">워크로드를 AZ별로 분산</text>
+<polyline points="536,737 536,759 817,759 817,737" fill="none" stroke="#7658C9" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="8 7" marker-end="url(#arr)"/>
+<rect x="558" y="739" width="190" height="35" rx="17" fill="#F1EBFF" stroke="#F1EBFF" stroke-width="0"/>
+<text x="573" y="763" font-size="16" fill="#7658C9" font-weight="700" text-anchor="start">다중 AZ 배치</text>
+<rect x="1120" y="188" width="425" height="604" rx="22" fill="#14253D" stroke="#14253D" stroke-width="0"/>
+<text x="1150" y="239" font-size="26" fill="#FFFFFF" font-weight="800" text-anchor="start">장애 실험</text>
+<text x="1150" y="278" font-size="19" fill="#CEDBE8" font-weight="500" text-anchor="start">AZ A가 응답하지 않으면?</text>
+<rect x="1150" y="326" width="365" height="90" rx="15" fill="#3B3444" stroke="#C56660" stroke-width="1"/>
+<text x="1172" y="366" font-size="21" fill="#FFB2A8" font-weight="800" text-anchor="start">AZ A</text>
+<text x="1172" y="394" font-size="17" fill="#F5D0CD" font-weight="500" text-anchor="start">요청 처리 불가</text>
+<polyline points="1331,422 1331,466" fill="none" stroke="#82C8B7" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arr)"/>
+<rect x="1150" y="476" width="365" height="94" rx="15" fill="#1E504B" stroke="#4AAE97" stroke-width="1"/>
+<text x="1172" y="517" font-size="21" fill="#99E5CB" font-weight="800" text-anchor="start">AZ B</text>
+<text x="1172" y="548" font-size="17" fill="#D6F4EA" font-weight="500" text-anchor="start">남은 용량으로 서비스 지속</text>
+<rect x="1150" y="613" width="365" height="125" rx="15" fill="#203956" stroke="#405F7E" stroke-width="1"/>
+<text x="1172" y="655" font-size="21" fill="#FFFFFF" font-weight="800" text-anchor="start">검증 항목</text>
+<text x="1172" y="690" font-size="16" fill="#D1DFED" font-weight="500" text-anchor="start">헬스 체크 · 용량 · DB 장애 조치</text>
+</svg>

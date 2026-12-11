@@ -1,0 +1,94 @@
+<mxfile host="app.diagrams.net" modified="2026-10-13T14:00:00.000Z" agent="Mozilla/5.0" version="21.0.0" type="device">
+  <diagram id="diag_05_aws_ssm" name="AWS_VPC_and_SSM_Security">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="850" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="실습을 위한 AWS 안전한 VPC 인프라 &amp; SSM Session Manager 아키텍처" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="1100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="포트 22 개방 없는 완벽한 프라이빗 접속 아키텍처 &amp; 네트워크 보안 기초" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="50" y="70" width="1100" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="box_vpc" value="AWS Region (ap-northeast-2 서울) | VPC (10.0.0.0/16)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#0284C7;strokeWidth=2;arcSize=4;verticalAlign=top;spacingTop=10;fontColor=#0369A1;fontSize=13;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="50" y="105" width="1100" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="vpc_igw" value="🌐 Internet Gateway (IGW)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;fontColor=#0369A1;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="145" width="200" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="sub_pub" value="Public Subnet (10.0.1.0/24) | Routing Table ➔ IGW (0.0.0.0/0)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=1.5;verticalAlign=top;spacingTop=8;fontColor=#1E40AF;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="80" y="200" width="460" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="pub_alb" value="⚖️ Application Load Balancer (ALB)
+• 공인 IP 노출
+• HTTPS 443 수신
+• WAF 연동" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="100" y="240" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pub_nat" value="🔁 NAT Gateway
+• 탄력적 IP (EIP) 할당
+• Private 리소스의
+  안전한 외부 아웃바운드 제공" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#2563EB;fontColor=#1E3A8A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="320" y="240" width="200" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="pub_note" value="🛡️ 권장 배치: 인터넷 연결이 필요한 ALB·NAT를 Public 서브넷에, 백엔드는 Private 서브넷에 배치" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BFDBFE;fontColor=#1D4ED8;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="100" y="335" width="420" height="45" as="geometry" />
+        </mxCell>
+        <mxCell id="sub_priv" value="Private Subnet (10.0.10.0/24) | Routing Table ➔ NAT GW 또는 VPC Endpoint" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#16A34A;strokeWidth=1.5;verticalAlign=top;spacingTop=8;fontColor=#166534;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="200" width="540" height="200" as="geometry" />
+        </mxCell>
+        <mxCell id="priv_ec2" value="🖥️ EC2 App Workload Instance
+• Private IP만 보유 (퍼블릭 IP 없음)
+• SSM Agent 백그라운드 구동 중
+• 관리용 SSH 인바운드 불필요
+• SSM 엔드포인트로 HTTPS 아웃바운드" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontColor=#14532D;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="600" y="240" width="320" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="priv_vpce" value="🔌 AWS PrivateLink VPC Endpoints
+• ssm (엔드포인트)
+• ssmmessages (데이터 스트림)
+• ec2messages (세션 제어)
+➔ 인터넷 경유 없이 AWS 백본 사설 통신!" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#D97706;fontColor=#92400E;fontSize=10;align=left;spacingLeft=8;" vertex="1" parent="1">
+          <mxGeometry x="940" y="240" width="160" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="priv_note" value="✨ 핵심 성과: 인터넷에 노출된 포트가 0개여도 안전하게 서버에 터널링 접속 가능!" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#BBF7D0;fontColor=#15803D;fontSize=10;align=center;" vertex="1" parent="1">
+          <mxGeometry x="600" y="345" width="320" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="e_vpc1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#0284C7;strokeWidth=2;endArrow=classic;endFill=1;" edge="1" parent="1" source="vpc_igw" target="pub_alb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e_vpc2" value="안전한 내부 포워딩" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#2563EB;strokeWidth=2;endArrow=classic;endFill=1;" edge="1" parent="1" source="pub_alb" target="priv_ec2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="box_access_comp" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=2;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="545" width="1100" height="275" as="geometry" />
+        </mxCell>
+        <mxCell id="comp_header" value="⚔️ EC2 인스턴스 접속 보안 패러다임 비교: 전통적 SSH 22 포트 vs AWS SSM Session Manager" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="70" y="555" width="900" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="c_bad" value="❌ [위험 사례] 인터넷에 SSH 포트 22를 공개
+
+[엔지니어 PC] ──▶ [인터넷] ──▶ [EC2 Public IP (Port 22 SSH 오픈)]
+
+⚠️ 검토할 위험과 운영 부담:
+• 공개 SSH는 무차별 대입 공격의 표적이 될 수 있음
+• Bastion Host를 사용한다면 패치와 접근 통제 필요
+• SSH Private Key(*.pem) 분실·공유·회수 관리 필요
+• 명령 기록은 별도 감사 설정 필요" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=1.5;fontColor=#991B1B;fontSize=11;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="595" width="510" height="205" as="geometry" />
+        </mxCell>
+        <mxCell id="c_good" value="✅ [대안] AWS SSM Session Manager 방식
+
+[엔지니어 PC] ──▶ [IAM MFA 인증] ──▶ [AWS SSM] ◀── HTTPS 443 ── [Private EC2]
+
+🛡️ 구성과 감사 점검 사항:
+• SSH 인바운드 포트 없이 접속, SSM Agent의 아웃바운드 필요
+• 사용자 세션 권한과 인스턴스 역할을 별도로 구성
+• 콘솔·CLI 접속 가능 여부와 필요한 엔드포인트 확인
+• CloudTrail API 기록과 일반 셸 세션 내용 로깅을 별도 설정" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=2;fontColor=#14532D;fontSize=11;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="620" y="595" width="510" height="205" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">05</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">로그 흐름과 계정별 판정: 어느 카드를 닫을 수 있나</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">멤버 계정 추적 → 로그 아카이브(중앙 보관) → 관제(SIEM) · 가상 점검 기록</text>
+<rect x="53" y="927" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="960" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="960" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">완료 기준은 &#x27;시험 읽기 한 건을 중앙 보관 위치에서 다시 찾을 수 있다&#x27;입니다. 정산 계정은 카드를 열어 둡니다.</text>
+<rect x="70" y="168" width="300" height="176" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="168" width="8" height="176" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="97" y="211" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">운영 계정 추적</text>
+<text x="98" y="256" font-size="17" fill="#506782" font-weight="500" text-anchor="start">주문 · 정산 계정</text>
+<text x="98" y="290" font-size="17" fill="#506782" font-weight="500" text-anchor="start">관리 + 선택한 데이터 이벤트</text>
+<polyline points="374,256 414,256" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="420" y="168" width="300" height="176" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="420" y="168" width="8" height="176" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="447" y="211" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">로그 아카이브 계정</text>
+<text x="448" y="256" font-size="17" fill="#506782" font-weight="500" text-anchor="start">중앙 S3 보관</text>
+<text x="448" y="290" font-size="17" fill="#506782" font-weight="500" text-anchor="start">보존·접근·암호화 확인</text>
+<polyline points="724,256 764,256" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="770" y="168" width="300" height="176" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="770" y="168" width="8" height="176" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="797" y="211" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">관제 (SIEM)</text>
+<text x="798" y="256" font-size="17" fill="#506782" font-weight="500" text-anchor="start">예: Datadog Cloud SIEM</text>
+<text x="798" y="290" font-size="17" fill="#506782" font-weight="500" text-anchor="start">탐지 규칙 → 보안 신호</text>
+<polyline points="1074,256 1114,256" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1120" y="168" width="410" height="176" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1120" y="168" width="8" height="176" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="1147" y="211" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">보안 당번 · 담당자</text>
+<text x="1148" y="256" font-size="17" fill="#506782" font-weight="500" text-anchor="start">15분 런북으로 확인</text>
+<text x="1148" y="290" font-size="17" fill="#506782" font-weight="500" text-anchor="start">카드에 증적 ID 기록</text>
+<text x="800" y="382" font-size="17" fill="#506782" font-weight="600" text-anchor="middle">조직 추적(organization trail)은 관리 계정이 만들고, 멤버 계정은 조회만 할 수 있습니다</text>
+<rect x="70" y="410" width="1460" height="400" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="410" width="1460" height="54" rx="18" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="70" y="440" width="1460" height="24" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<text x="94" y="446" font-size="20" fill="#FFFFFF" font-weight="800" text-anchor="start">증적 (가상 점검 기록)</text>
+<text x="614" y="446" font-size="20" fill="#FFFFFF" font-weight="800" text-anchor="start">주문 계정</text>
+<text x="1084" y="446" font-size="20" fill="#FFFFFF" font-weight="800" text-anchor="start">정산 계정</text>
+<text x="94" y="505" font-size="18" fill="#152A44" font-weight="700" text-anchor="start">추적 중지·삭제·선택자 변경 요청</text>
+<text x="614" y="505" font-size="18" fill="#152A44" font-weight="700" text-anchor="start">명시적 SCP 거부 확인</text>
+<text x="1084" y="505" font-size="18" fill="#152A44" font-weight="700" text-anchor="start">명시적 SCP 거부 확인</text>
+<polyline points="90,528 1510,528" fill="none" stroke="#E3EAF2" stroke-width="1" stroke-linecap="round"/>
+<text x="94" y="569" font-size="18" fill="#152A44" font-weight="700" text-anchor="start">중요 버킷 객체 읽기 선택자</text>
+<text x="614" y="569" font-size="18" fill="#098C83" font-weight="700" text-anchor="start">주문 버킷 포함</text>
+<text x="1084" y="569" font-size="18" fill="#B54444" font-weight="700" text-anchor="start">정산 버킷 누락</text>
+<polyline points="90,592 1510,592" fill="none" stroke="#E3EAF2" stroke-width="1" stroke-linecap="round"/>
+<text x="94" y="633" font-size="18" fill="#152A44" font-weight="700" text-anchor="start">승인된 시험 읽기</text>
+<text x="614" y="633" font-size="18" fill="#152A44" font-weight="700" text-anchor="start">10:00 KST 성공</text>
+<text x="1084" y="633" font-size="18" fill="#152A44" font-weight="700" text-anchor="start">10:02 KST 성공</text>
+<polyline points="90,656 1510,656" fill="none" stroke="#E3EAF2" stroke-width="1" stroke-linecap="round"/>
+<text x="94" y="697" font-size="18" fill="#152A44" font-weight="700" text-anchor="start">중앙 보관 위치에서 재조회</text>
+<text x="614" y="697" font-size="18" fill="#098C83" font-weight="700" text-anchor="start">같은 버킷·역할·시각의 GetObject</text>
+<text x="1084" y="697" font-size="18" fill="#B54444" font-weight="700" text-anchor="start">시험 이벤트 미확인</text>
+<rect x="590" y="734" width="450" height="60" rx="12" fill="#E6F4F2" stroke="#098C83" stroke-width="2"/>
+<text x="815" y="772" font-size="20" fill="#098C83" font-weight="800" text-anchor="middle">판정: 기준 충족</text>
+<rect x="1060" y="734" width="450" height="60" rx="12" fill="#FBEAEA" stroke="#B54444" stroke-width="2"/>
+<text x="1285" y="772" font-size="20" fill="#B54444" font-weight="800" text-anchor="middle">판정: 미충족 · 카드 유지</text>
+<text x="94" y="772" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">판정</text>
+<rect x="70" y="836" width="1460" height="66" rx="12" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="800.0" y="875.84" font-size="19" fill="#754E10" font-weight="700" text-anchor="middle">정산팀 다음 행동: 대상 버킷·읽기 작업·예상 이벤트 수로 변경 검토 요청 → 반영 후 새 시험 읽기로 도착 확인</text>
+</svg>

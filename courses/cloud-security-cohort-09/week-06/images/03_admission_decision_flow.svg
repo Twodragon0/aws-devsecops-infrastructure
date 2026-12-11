@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">03</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">배포 판정: Pod Security Admission이 보는 지점</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">warn · audit는 워크로드 리소스에도, enforce는 만들어지는 파드에만 적용됩니다</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">PSA는 이미지 서명을 보지 않습니다. PodSecurityPolicy는 v1.25에서 제거됐고 PSA는 v1.25부터 stable입니다.</text>
+<rect x="60" y="170" width="270" height="160" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="170" width="8" height="160" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="87" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">Deployment 적용</text>
+<text x="88" y="258" font-size="17" fill="#506782" font-weight="500" text-anchor="start">kubectl apply</text>
+<polyline points="334,250 356,250" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="360" y="170" width="270" height="160" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="360" y="170" width="8" height="160" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="387" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">warn · audit 검사</text>
+<text x="388" y="258" font-size="17" fill="#506782" font-weight="500" text-anchor="start">워크로드 리소스에도</text>
+<text x="388" y="288" font-size="17" fill="#506782" font-weight="500" text-anchor="start">적용</text>
+<polyline points="634,250 656,250" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="660" y="170" width="270" height="160" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="660" y="170" width="8" height="160" rx="3" fill="#506782" stroke="#506782" stroke-width="0"/>
+<text x="687" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">파드 생성</text>
+<text x="688" y="258" font-size="17" fill="#506782" font-weight="500" text-anchor="start">ReplicaSet이</text>
+<text x="688" y="288" font-size="17" fill="#506782" font-weight="500" text-anchor="start">템플릿으로 생성</text>
+<polyline points="934,250 956,250" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="960" y="170" width="270" height="160" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="960" y="170" width="8" height="160" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="987" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">enforce 판정</text>
+<text x="988" y="258" font-size="17" fill="#506782" font-weight="500" text-anchor="start">만들어지는</text>
+<text x="988" y="288" font-size="17" fill="#506782" font-weight="500" text-anchor="start">파드에만 적용</text>
+<polyline points="1234,250 1256,250" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1260" y="170" width="270" height="160" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1260" y="170" width="8" height="160" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="1287" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">(선택) 서명 검증</text>
+<text x="1288" y="258" font-size="17" fill="#506782" font-weight="500" text-anchor="start">별도 정책 엔진</text>
+<text x="1288" y="288" font-size="17" fill="#506782" font-weight="500" text-anchor="start">예: policy-controller</text>
+<polyline points="1035,334 1035,372" fill="none" stroke="#B54444" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="60" y="376" width="880" height="160" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<text x="86" y="414" font-size="21" fill="#152A44" font-weight="800" text-anchor="start">위반 시 모드별 결과</text>
+<text x="90" y="450" font-size="18" fill="#B54444" font-weight="800" text-anchor="start">enforce</text>
+<text x="240" y="450" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">파드 거부</text>
+<text x="90" y="480" font-size="18" fill="#C87512" font-weight="800" text-anchor="start">audit</text>
+<text x="240" y="480" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">감사 로그 이벤트에 주석, 요청 허용</text>
+<text x="90" y="510" font-size="18" fill="#098C83" font-weight="800" text-anchor="start">warn</text>
+<text x="240" y="510" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">사용자에게 경고, 요청 허용</text>
+<rect x="970" y="376" width="570" height="160" rx="16" fill="#FBEAEA" stroke="#B54444" stroke-width="2"/>
+<text x="996" y="414" font-size="21" fill="#B54444" font-weight="800" text-anchor="start">enforce 위반</text>
+<text x="996" y="452" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">Deployment는 만들어지고 파드는 0개</text>
+<text x="996" y="486" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">ReplicaSet 이벤트부터 확인합니다</text>
+<text x="996" y="518" font-size="16" fill="#506782" font-weight="600" text-anchor="start">레이블 변경 전 --dry-run=server로 영향 확인</text>
+<text x="60" y="580" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">같은 클러스터, 다른 네임스페이스 (수업용 가상 환경)</text>
+<rect x="60" y="600" width="720" height="200" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="600" width="8" height="200" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="88" y="642" font-size="24" fill="#152A44" font-weight="800" text-anchor="start">orders</text>
+<text x="88" y="680" font-size="18" fill="#506782" font-weight="600" text-anchor="start">enforce · audit · warn = restricted</text>
+<rect x="88" y="702" width="664" height="72" rx="12" fill="#E6F4F2" stroke="#098C83" stroke-width="2"/>
+<text x="420" y="746" font-size="20" fill="#098C83" font-weight="800" text-anchor="middle">위반 파드는 거부됩니다</text>
+<rect x="820" y="600" width="720" height="200" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="820" y="600" width="8" height="200" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="848" y="642" font-size="24" fill="#152A44" font-weight="800" text-anchor="start">settlement</text>
+<text x="848" y="680" font-size="18" fill="#506782" font-weight="600" text-anchor="start">warn: restricted만 설정</text>
+<rect x="848" y="702" width="664" height="72" rx="12" fill="#FBEAEA" stroke="#B54444" stroke-width="2"/>
+<text x="1180" y="746" font-size="20" fill="#B54444" font-weight="800" text-anchor="middle">경고 후 실행 · 특권 컨테이너도 들어옵니다</text>
+</svg>

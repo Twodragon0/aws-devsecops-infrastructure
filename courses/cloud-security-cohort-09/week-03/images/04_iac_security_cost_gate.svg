@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">04</text>
+<text x="150" y="70" font-size="37" fill="#FFFFFF" font-weight="800" text-anchor="start">IaC 변경은 보안·비용을 함께 검토</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">CloudFormation Change Set / Terraform plan부터 배포 뒤 근거까지</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">검토와 승인을 통과한 변경만 실행하고 같은 기준으로 재검증합니다.</text>
+<rect x="70" y="250" width="305" height="360" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="250" width="8" height="360" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="97" y="293" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">1  변경 미리보기</text>
+<text x="98" y="338" font-size="19" fill="#506782" font-weight="500" text-anchor="start">CloudFormation Change Set</text>
+<text x="98" y="382" font-size="19" fill="#506782" font-weight="500" text-anchor="start">또는 Terraform plan</text>
+<text x="98" y="426" font-size="19" fill="#506782" font-weight="500" text-anchor="start">추가·삭제·교체 자원 확인</text>
+<rect x="455" y="250" width="305" height="360" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="455" y="250" width="8" height="360" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="482" y="293" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">2  두 관점 검토</text>
+<text x="483" y="338" font-size="19" fill="#506782" font-weight="500" text-anchor="start">보안: 공개·권한·로그</text>
+<text x="483" y="382" font-size="19" fill="#506782" font-weight="500" text-anchor="start">비용: 시간·사용량·전송</text>
+<text x="483" y="426" font-size="19" fill="#506782" font-weight="500" text-anchor="start">예상 영향과 되돌림 계획</text>
+<rect x="840" y="250" width="305" height="360" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="840" y="250" width="8" height="360" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="867" y="293" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">3  승인 후 실행</text>
+<text x="868" y="338" font-size="19" fill="#506782" font-weight="500" text-anchor="start">담당자 승인 기록</text>
+<text x="868" y="382" font-size="19" fill="#506782" font-weight="500" text-anchor="start">Change Set 실행 또는</text>
+<text x="868" y="426" font-size="19" fill="#506782" font-weight="500" text-anchor="start">Terraform apply</text>
+<rect x="1225" y="250" width="305" height="360" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1225" y="250" width="8" height="360" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="1252" y="293" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">4  운영 증거</text>
+<text x="1253" y="338" font-size="19" fill="#506782" font-weight="500" text-anchor="start">실제 AWS 설정·Finding</text>
+<text x="1253" y="382" font-size="19" fill="#506782" font-weight="500" text-anchor="start">Cost Explorer·요금 지표</text>
+<text x="1253" y="426" font-size="19" fill="#506782" font-weight="500" text-anchor="start">정상 요청과 비용 재검증</text>
+<rect x="84" y="535" width="277" height="51" rx="9" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="98" y="569" font-size="17" fill="#2563EB" font-weight="700" text-anchor="start">산출물: 변경 목록</text>
+<rect x="469" y="535" width="277" height="51" rx="9" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="483" y="569" font-size="17" fill="#7046B5" font-weight="700" text-anchor="start">산출물: 위험·비용 판단</text>
+<rect x="854" y="535" width="277" height="51" rx="9" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="868" y="569" font-size="17" fill="#C87512" font-weight="700" text-anchor="start">산출물: 승인·실행 기록</text>
+<rect x="1239" y="535" width="277" height="51" rx="9" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1253" y="569" font-size="17" fill="#098C83" font-weight="700" text-anchor="start">산출물: 전후 비교표</text>
+<polyline points="375,430 455,430" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="760,430 840,430" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="1145,430 1225,430" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="145" y="670" width="1310" height="115" rx="14" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="800" y="714" font-size="23" fill="#754E10" font-weight="800" text-anchor="middle">검토 실패 → IaC 원본 수정 → 새 plan / Change Set 생성·재검토</text>
+<text x="800" y="753" font-size="19" fill="#754E10" font-weight="500" text-anchor="middle">예상 비용은 추정치입니다. 배포 후 사용량·청구 추세와 보안 근거를 확인합니다.</text>
+</svg>

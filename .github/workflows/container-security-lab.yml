@@ -5,11 +5,15 @@ on:
     branches: [ "main" ]
     paths:
       - "EKS/k8s/container-security-lab/**"
+      - "courses/cloud-security-cohort-09/week-06/post.md"
+      - "courses/cloud-security-cohort-09/tools/**"
       - ".github/workflows/container-security-lab.yml"
   pull_request:
     branches: [ "main" ]
     paths:
       - "EKS/k8s/container-security-lab/**"
+      - "courses/cloud-security-cohort-09/week-06/post.md"
+      - "courses/cloud-security-cohort-09/tools/**"
       - ".github/workflows/container-security-lab.yml"
 
 permissions: {}
@@ -43,6 +47,10 @@ jobs:
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
+
+      - name: Manifests still equal the week 6 post (courses/cloud-security-cohort-09/week-06/post.md)
+        working-directory: ${{ github.workspace }}
+        run: python3 courses/cloud-security-cohort-09/tools/check_post_manifests.py
 
       - name: ShellCheck
         run: |

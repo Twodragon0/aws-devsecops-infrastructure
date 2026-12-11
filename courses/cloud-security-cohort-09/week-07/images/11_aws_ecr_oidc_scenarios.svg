@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="940" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">11</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">실제 AWS에서: 정상 1개 + 막혀야 할 시나리오 5개 (실측)</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">GitHub OIDC → IAM 역할 → ECR · Inspector · cosign · 출처 증명 · prod 승인 — 실행 48813650121, 여덟 작업 모두 기대대로</text>
+<rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">정상만 돌리면 ‘된다’까지만 압니다. 기대한 오류가 정확히 나는지까지 시험해야 통제가 있다고 말할 수 있습니다.</text>
+<polygon points="60.0,152.0 241.0,152.0 255.0,167.0 241.0,182.0 60.0,182.0" fill="#DCE3EC"/>
+<text x="158.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">계획</text>
+<polygon points="245.0,152.0 426.0,152.0 440.0,167.0 426.0,182.0 245.0,182.0 259.0,167.0" fill="#DCE3EC"/>
+<text x="343.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">개발</text>
+<polygon points="430.0,152.0 611.0,152.0 625.0,167.0 611.0,182.0 430.0,182.0 444.0,167.0" fill="#17A673"/>
+<text x="528.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">빌드</text>
+<polygon points="615.0,152.0 796.0,152.0 810.0,167.0 796.0,182.0 615.0,182.0 629.0,167.0" fill="#8DB33A"/>
+<text x="713.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">테스트</text>
+<polygon points="800.0,152.0 981.0,152.0 995.0,167.0 981.0,182.0 800.0,182.0 814.0,167.0" fill="#E9B52E"/>
+<text x="898.5" y="172.4" font-size="15" fill="#3B2A00" font-weight="800" text-anchor="middle">릴리스</text>
+<polygon points="985.0,152.0 1166.0,152.0 1180.0,167.0 1166.0,182.0 985.0,182.0 999.0,167.0" fill="#EE8434"/>
+<text x="1083.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">배포</text>
+<polygon points="1170.0,152.0 1351.0,152.0 1365.0,167.0 1351.0,182.0 1170.0,182.0 1184.0,167.0" fill="#DCE3EC"/>
+<text x="1268.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">운영</text>
+<polygon points="1355.0,152.0 1522.0,152.0 1536.0,167.0 1522.0,182.0 1355.0,182.0 1369.0,167.0" fill="#DCE3EC"/>
+<text x="1453.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">모니터링</text>
+<rect x="60" y="206" width="560" height="632" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="206" width="8" height="632" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="86" y="246" font-size="23" fill="#152A44" font-weight="800" text-anchor="start">정상 흐름</text>
+<rect x="84" y="276" width="512" height="62" rx="10" fill="#F6F9FD" stroke="#17A673" stroke-width="1.5"/>
+<rect x="84" y="276" width="6" height="62" rx="2" fill="#17A673" stroke="#17A673" stroke-width="0"/>
+<text x="104" y="302" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">OIDC 토큰 (변경 불가 sub 형식)</text>
+<text x="104" y="326" font-size="14" fill="#506782" font-weight="700" text-anchor="start">repo:OWNER@ID/REPO@ID:ref:refs/heads/main</text>
+<rect x="84" y="346" width="512" height="62" rx="10" fill="#F6F9FD" stroke="#17A673" stroke-width="1.5"/>
+<rect x="84" y="346" width="6" height="62" rx="2" fill="#17A673" stroke="#17A673" stroke-width="0"/>
+<text x="104" y="372" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">build 역할</text>
+<text x="104" y="396" font-size="14" fill="#506782" font-weight="700" text-anchor="start">assumed-role/cs9-gha-build/GitHubActions</text>
+<rect x="84" y="416" width="512" height="62" rx="10" fill="#F6F9FD" stroke="#17A673" stroke-width="1.5"/>
+<rect x="84" y="416" width="6" height="62" rx="2" fill="#17A673" stroke="#17A673" stroke-width="0"/>
+<text x="104" y="442" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">ECR 푸시</text>
+<text x="104" y="466" font-size="14" fill="#506782" font-weight="700" text-anchor="start">태그 = 커밋 SHA, 저장소 태그 변경 불가</text>
+<rect x="84" y="486" width="512" height="62" rx="10" fill="#F6F9FD" stroke="#8DB33A" stroke-width="1.5"/>
+<rect x="84" y="486" width="6" height="62" rx="2" fill="#8DB33A" stroke="#8DB33A" stroke-width="0"/>
+<text x="104" y="512" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">Inspector</text>
+<text x="104" y="536" font-size="14" fill="#506782" font-weight="700" text-anchor="start">Critical 1 · High 4, 수정본 기준 0 → 통과</text>
+<rect x="84" y="556" width="512" height="62" rx="10" fill="#F6F9FD" stroke="#E9B52E" stroke-width="1.5"/>
+<rect x="84" y="556" width="6" height="62" rx="2" fill="#E9B52E" stroke="#E9B52E" stroke-width="0"/>
+<text x="104" y="582" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">서명 · 증명</text>
+<text x="104" y="606" font-size="14" fill="#506782" font-weight="700" text-anchor="start">sigstore bundle v0.3 아티팩트로 ECR에 저장</text>
+<rect x="84" y="626" width="512" height="62" rx="10" fill="#F6F9FD" stroke="#EE8434" stroke-width="1.5"/>
+<rect x="84" y="626" width="6" height="62" rx="2" fill="#EE8434" stroke="#EE8434" stroke-width="0"/>
+<text x="104" y="652" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">prod 승인</text>
+<text x="104" y="676" font-size="14" fill="#506782" font-weight="700" text-anchor="start">deploy 역할 (sub = …:environment:prod)</text>
+<rect x="84" y="696" width="512" height="62" rx="10" fill="#F6F9FD" stroke="#EE8434" stroke-width="1.5"/>
+<rect x="84" y="696" width="6" height="62" rx="2" fill="#EE8434" stroke="#EE8434" stroke-width="0"/>
+<text x="104" y="722" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">배포 전 검증</text>
+<text x="104" y="746" font-size="14" fill="#506782" font-weight="700" text-anchor="start">cosign verify OK · slsa.dev/provenance/v1</text>
+<text x="660" y="246" font-size="22" fill="#152A44" font-weight="800" text-anchor="start">막혀야 할 것 (기대한 오류가 정확히 나야 통과)</text>
+<rect x="650" y="270" width="890" height="100" rx="12" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="650" y="270" width="8" height="100" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<rect x="672" y="282" width="44" height="44" rx="22" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="694" y="313.24" font-size="25.299999999999997" fill="#FFFFFF" font-weight="800" text-anchor="middle">N1</text>
+<text x="730" y="310" font-size="18" fill="#152A44" font-weight="800" text-anchor="start">prod 환경 없이 배포 역할</text>
+<text x="730" y="346" font-size="15" fill="#506782" font-weight="700" text-anchor="start">Not authorized to perform sts:AssumeRoleWithWebIdentity</text>
+<rect x="1300" y="288" width="224" height="32" rx="16" fill="#FBEAEA" stroke="#E7B9B9" stroke-width="1"/>
+<text x="1412" y="310" font-size="14" fill="#B54444" font-weight="800" text-anchor="middle">sub 조건</text>
+<rect x="650" y="384" width="890" height="100" rx="12" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="650" y="384" width="8" height="100" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<rect x="672" y="396" width="44" height="44" rx="22" fill="#C87512" stroke="#FFFFFF" stroke-width="2"/>
+<text x="694" y="427.24" font-size="25.299999999999997" fill="#FFFFFF" font-weight="800" text-anchor="middle">N2</text>
+<text x="730" y="424" font-size="18" fill="#152A44" font-weight="800" text-anchor="start">같은 태그로 다른 이미지 푸시</text>
+<text x="730" y="460" font-size="15" fill="#506782" font-weight="700" text-anchor="start">tag … cannot be overwritten because the tag is immutable</text>
+<rect x="1300" y="402" width="224" height="32" rx="16" fill="#FBEAEA" stroke="#E7B9B9" stroke-width="1"/>
+<text x="1412" y="424" font-size="14" fill="#B54444" font-weight="800" text-anchor="middle">태그 변경 불가</text>
+<rect x="650" y="498" width="890" height="100" rx="12" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="650" y="498" width="8" height="100" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<rect x="672" y="510" width="44" height="44" rx="22" fill="#7046B5" stroke="#FFFFFF" stroke-width="2"/>
+<text x="694" y="541.24" font-size="25.299999999999997" fill="#FFFFFF" font-weight="800" text-anchor="middle">N3</text>
+<text x="730" y="538" font-size="18" fill="#152A44" font-weight="800" text-anchor="start">배포 역할로 새 이미지 푸시</text>
+<text x="730" y="574" font-size="15" fill="#506782" font-weight="700" text-anchor="start">HEAD blob → 403 Forbidden</text>
+<rect x="1300" y="516" width="224" height="32" rx="16" fill="#FBEAEA" stroke="#E7B9B9" stroke-width="1"/>
+<text x="1412" y="538" font-size="14" fill="#B54444" font-weight="800" text-anchor="middle">역할별 최소 권한</text>
+<rect x="650" y="612" width="890" height="100" rx="12" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="650" y="612" width="8" height="100" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<rect x="672" y="624" width="44" height="44" rx="22" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="694" y="655.24" font-size="25.299999999999997" fill="#FFFFFF" font-weight="800" text-anchor="middle">N4</text>
+<text x="730" y="652" font-size="18" fill="#152A44" font-weight="800" text-anchor="start">취약한 기준 nginx 스캔</text>
+<text x="730" y="688" font-size="15" fill="#506782" font-weight="700" text-anchor="start">액션 success, threshold_exceeded=1 → 다음 단계에서 중단</text>
+<rect x="1300" y="630" width="224" height="32" rx="16" fill="#FBEAEA" stroke="#E7B9B9" stroke-width="1"/>
+<text x="1412" y="652" font-size="14" fill="#B54444" font-weight="800" text-anchor="middle">출력을 보는 게이트</text>
+<rect x="650" y="726" width="890" height="100" rx="12" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="650" y="726" width="8" height="100" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<rect x="672" y="738" width="44" height="44" rx="22" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="694" y="769.24" font-size="25.299999999999997" fill="#FFFFFF" font-weight="800" text-anchor="middle">N5</text>
+<text x="730" y="766" font-size="18" fill="#152A44" font-weight="800" text-anchor="start">예전 형식 sub(repo:OWNER/REPO)</text>
+<text x="730" y="802" font-size="15" fill="#506782" font-weight="700" text-anchor="start">N1과 같은 거부 — 변경 불가 sub 저장소</text>
+<rect x="1300" y="744" width="224" height="32" rx="16" fill="#FBEAEA" stroke="#E7B9B9" stroke-width="1"/>
+<text x="1412" y="766" font-size="14" fill="#B54444" font-weight="800" text-anchor="middle">sub 형식 확인</text>
+</svg>

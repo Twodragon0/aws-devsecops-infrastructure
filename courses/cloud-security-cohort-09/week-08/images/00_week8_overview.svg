@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">00</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">8주차 한눈에 보기</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">보안 운영 자동화 기초 → 노트북에서 탐지·승인·격리·복구 → 통합 설계서 → AWS 자동화 → 탁상 훈련</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">결과물: 로컬 대응 실습 기록, 통합 보안 설계서, 자동화 등급표, 탁상 훈련 기록, W8-001 카드.</text>
+<rect x="70" y="168" width="1460" height="112" rx="16" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="800" y="214" font-size="22" fill="#754E10" font-weight="800" text-anchor="middle">이번 주 질문</text>
+<text x="800" y="258" font-size="28" fill="#754E10" font-weight="800" text-anchor="middle">새벽 2시 알림, 사람이 오기 전까지 무엇이 자동으로 일어나고 무엇은 절대 자동이면 안 될까?</text>
+<rect x="70" y="312" width="222" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="312" width="222" height="10" rx="4" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="160" y="341" width="42" height="42" rx="21" fill="#152A44" stroke="#FFFFFF" stroke-width="2"/>
+<text x="181" y="370.82" font-size="24.15" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+<text x="181" y="424" font-size="25" fill="#152A44" font-weight="800" text-anchor="middle">자동화 기초</text>
+<text x="181" y="464" font-size="16" fill="#506782" font-weight="600" text-anchor="middle">출처 · 규칙 · 대상 · 승인</text>
+<polyline points="294,400 314,400" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="316" y="312" width="222" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="316" y="312" width="222" height="10" rx="4" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<rect x="406" y="341" width="42" height="42" rx="21" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="427" y="370.82" font-size="24.15" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<text x="427" y="424" font-size="25" fill="#152A44" font-weight="800" text-anchor="middle">로컬 실습</text>
+<text x="427" y="464" font-size="16" fill="#506782" font-weight="600" text-anchor="middle">Falco → 승인 → 격리</text>
+<polyline points="540,400 560,400" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="562" y="312" width="222" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="562" y="312" width="222" height="10" rx="4" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<rect x="652" y="341" width="42" height="42" rx="21" fill="#098C83" stroke="#FFFFFF" stroke-width="2"/>
+<text x="673" y="370.82" font-size="24.15" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+<text x="673" y="424" font-size="25" fill="#152A44" font-weight="800" text-anchor="middle">통합 설계서</text>
+<text x="673" y="464" font-size="16" fill="#506782" font-weight="600" text-anchor="middle">여섯 층 × 통제 · 로그</text>
+<polyline points="786,400 806,400" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="808" y="312" width="222" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="808" y="312" width="222" height="10" rx="4" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<rect x="898" y="341" width="42" height="42" rx="21" fill="#7046B5" stroke="#FFFFFF" stroke-width="2"/>
+<text x="919" y="370.82" font-size="24.15" fill="#FFFFFF" font-weight="800" text-anchor="middle">4</text>
+<text x="919" y="424" font-size="25" fill="#152A44" font-weight="800" text-anchor="middle">AWS 자동화</text>
+<text x="919" y="464" font-size="16" fill="#506782" font-weight="600" text-anchor="middle">규칙 · aws:approve</text>
+<polyline points="1032,400 1052,400" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1054" y="312" width="222" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1054" y="312" width="222" height="10" rx="4" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<rect x="1144" y="341" width="42" height="42" rx="21" fill="#C87512" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1165" y="370.82" font-size="24.15" fill="#FFFFFF" font-weight="800" text-anchor="middle">5</text>
+<text x="1165" y="424" font-size="25" fill="#152A44" font-weight="800" text-anchor="middle">탁상 훈련</text>
+<text x="1165" y="464" font-size="16" fill="#506782" font-weight="600" text-anchor="middle">탐지 → 복구</text>
+<polyline points="1278,400 1298,400" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1300" y="312" width="222" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1300" y="312" width="222" height="10" rx="4" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<rect x="1390" y="341" width="42" height="42" rx="21" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1411" y="370.82" font-size="24.15" fill="#FFFFFF" font-weight="800" text-anchor="middle">6</text>
+<text x="1411" y="424" font-size="25" fill="#152A44" font-weight="800" text-anchor="middle">사후 개선</text>
+<text x="1411" y="464" font-size="16" fill="#506782" font-weight="600" text-anchor="middle">W8-001 · 과정 마무리</text>
+<text x="304.0" y="512" font-size="17" fill="#098C83" font-weight="800" text-anchor="middle">기초와 실습 (블록 1 · 2)</text>
+<text x="1042.0" y="512" font-size="17" fill="#B54444" font-weight="800" text-anchor="middle">설계 · 훈련 (블록 3 · 4 · 5)</text>
+<rect x="70" y="530" width="1460" height="276" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<text x="100" y="574" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">수업이 끝나면 할 수 있는 것</text>
+<rect x="104" y="593" width="36" height="36" rx="18" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="122" y="618.56" font-size="20.7" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+<text x="156" y="620" font-size="23" fill="#152A44" font-weight="700" text-anchor="start">이벤트 기반 대응의 네 칸(출처 · 규칙 · 대상 · 승인)과 세 등급을 설명한다</text>
+<rect x="104" y="641" width="36" height="36" rx="18" fill="#098C83" stroke="#FFFFFF" stroke-width="2"/>
+<text x="122" y="666.56" font-size="20.7" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<text x="156" y="668" font-size="23" fill="#152A44" font-weight="700" text-anchor="start">노트북에서 탐지 → 자동 증거 수집 → 승인 → 격리 → 복구를 돌리고 결과를 검증한다</text>
+<rect x="104" y="689" width="36" height="36" rx="18" fill="#C87512" stroke="#FFFFFF" stroke-width="2"/>
+<text x="122" y="714.56" font-size="20.7" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+<text x="156" y="716" font-size="23" fill="#152A44" font-weight="700" text-anchor="start">1~7주차 산출물을 통합 설계서로 묶고, 같은 흐름을 EventBridge · Automation으로 옮긴다</text>
+<rect x="104" y="737" width="36" height="36" rx="18" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="122" y="762.56" font-size="20.7" fill="#FFFFFF" font-weight="800" text-anchor="middle">4</text>
+<text x="156" y="764" font-size="23" fill="#152A44" font-weight="700" text-anchor="start">탁상 훈련에서 결정자 · 근거 · 자동화 동작을 기록하고 W8-001 카드로 닫는다</text>
+</svg>

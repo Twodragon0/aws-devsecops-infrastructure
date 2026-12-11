@@ -1,0 +1,196 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="940" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">07</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">한눈에 보는 DevSecOps: 8단계 · 보안 질문 · 도구 · 멈추는 자리</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">위: 단계마다 무엇을 묻고 무엇으로 답하나  ·  아래: 코드가 개발 환경 → CI/CD → 레지스트리 → 클러스터로 가는 길</text>
+<rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">도구를 붙이는 것으로 끝나지 않습니다. 빨간 ‘멈춤’ 자리마다 숫자로 적은 조건이 있어야 DevSecOps입니다.</text>
+<rect x="60" y="154" width="364" height="30" rx="6" fill="#2E5A8A" stroke="#2E5A8A" stroke-width="0"/>
+<text x="242.0" y="175" font-size="16" fill="#FFFFFF" font-weight="800" text-anchor="middle">Dev  개발</text>
+<rect x="430" y="154" width="364" height="30" rx="6" fill="#2E5A8A" stroke="#2E5A8A" stroke-width="0"/>
+<text x="612.0" y="175" font-size="16" fill="#FFFFFF" font-weight="800" text-anchor="middle">CI  빌드 · 테스트 자동화</text>
+<rect x="800" y="154" width="364" height="30" rx="6" fill="#2E5A8A" stroke="#2E5A8A" stroke-width="0"/>
+<text x="982.0" y="175" font-size="16" fill="#FFFFFF" font-weight="800" text-anchor="middle">CD  배포 자동화</text>
+<rect x="1170" y="154" width="364" height="30" rx="6" fill="#2E5A8A" stroke="#2E5A8A" stroke-width="0"/>
+<text x="1352.0" y="175" font-size="16" fill="#FFFFFF" font-weight="800" text-anchor="middle">Ops  운영 · 관측</text>
+<polygon points="60.0,190.0 241.0,190.0 255.0,207.0 241.0,224.0 60.0,224.0" fill="#4E7A80"/>
+<text x="158.5" y="213.12" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle">계획</text>
+<polygon points="245.0,190.0 426.0,190.0 440.0,207.0 426.0,224.0 245.0,224.0 259.0,207.0" fill="#2F9BB3"/>
+<text x="343.5" y="213.12" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle">개발</text>
+<polygon points="430.0,190.0 611.0,190.0 625.0,207.0 611.0,224.0 430.0,224.0 444.0,207.0" fill="#17A673"/>
+<text x="528.5" y="213.12" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle">빌드</text>
+<polygon points="615.0,190.0 796.0,190.0 810.0,207.0 796.0,224.0 615.0,224.0 629.0,207.0" fill="#8DB33A"/>
+<text x="713.5" y="213.12" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle">테스트</text>
+<polygon points="800.0,190.0 981.0,190.0 995.0,207.0 981.0,224.0 800.0,224.0 814.0,207.0" fill="#E9B52E"/>
+<text x="898.5" y="213.12" font-size="17" fill="#3B2A00" font-weight="800" text-anchor="middle">릴리스</text>
+<polygon points="985.0,190.0 1166.0,190.0 1180.0,207.0 1166.0,224.0 985.0,224.0 999.0,207.0" fill="#EE8434"/>
+<text x="1083.5" y="213.12" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle">배포</text>
+<polygon points="1170.0,190.0 1351.0,190.0 1365.0,207.0 1351.0,224.0 1170.0,224.0 1184.0,207.0" fill="#E0637A"/>
+<text x="1268.5" y="213.12" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle">운영</text>
+<polygon points="1355.0,190.0 1522.0,190.0 1536.0,207.0 1522.0,224.0 1355.0,224.0 1369.0,207.0" fill="#C8283E"/>
+<text x="1453.5" y="213.12" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle">모니터링</text>
+<rect x="62" y="232" width="175" height="52" rx="6" fill="#DCE6F2" stroke="#9DB3D6" stroke-width="1"/>
+<text x="149.5" y="254" font-size="15" fill="#152A44" font-weight="800" text-anchor="middle">무엇을 지킬까</text>
+<text x="149.5" y="275" font-size="13" fill="#506782" font-weight="700" text-anchor="middle">위협 · 요구사항</text>
+<rect x="62" y="292" width="175" height="150" rx="8" fill="#FFFFFF" stroke="#4E7A80" stroke-width="2"/>
+<text x="76" y="322" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">위협 모델</text>
+<text x="76" y="356" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">보안 요구사항</text>
+<rect x="247" y="232" width="175" height="52" rx="6" fill="#DCE6F2" stroke="#9DB3D6" stroke-width="1"/>
+<text x="334.5" y="254" font-size="15" fill="#152A44" font-weight="800" text-anchor="middle">코드에 섞였나</text>
+<text x="334.5" y="275" font-size="13" fill="#506782" font-weight="700" text-anchor="middle">비밀 값 · 리뷰</text>
+<rect x="247" y="292" width="175" height="150" rx="8" fill="#FFFFFF" stroke="#2F9BB3" stroke-width="2"/>
+<text x="261" y="322" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">PR 리뷰</text>
+<text x="261" y="356" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">gitleaks</text>
+<text x="261" y="390" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">규칙 집합</text>
+<rect x="255" y="410" width="159" height="26" rx="13" fill="#FBEAEA" stroke="#B54444" stroke-width="1.5"/>
+<text x="334.5" y="428" font-size="13" fill="#B54444" font-weight="800" text-anchor="middle">멈춤 · 비밀 값 1건</text>
+<rect x="432" y="232" width="175" height="52" rx="6" fill="#DCE6F2" stroke="#9DB3D6" stroke-width="1"/>
+<text x="519.5" y="254" font-size="15" fill="#152A44" font-weight="800" text-anchor="middle">빌드를 믿을까</text>
+<text x="519.5" y="275" font-size="13" fill="#506782" font-weight="700" text-anchor="middle">액션 · 권한</text>
+<rect x="432" y="292" width="175" height="150" rx="8" fill="#FFFFFF" stroke="#17A673" stroke-width="2"/>
+<text x="446" y="322" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">SHA 고정</text>
+<text x="446" y="356" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">permissions {}</text>
+<text x="446" y="390" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">OIDC</text>
+<rect x="440" y="410" width="159" height="26" rx="13" fill="#FBEAEA" stroke="#B54444" stroke-width="1.5"/>
+<text x="519.5" y="428" font-size="13" fill="#B54444" font-weight="800" text-anchor="middle">멈춤 · 미고정 액션</text>
+<rect x="617" y="232" width="175" height="52" rx="6" fill="#DCE6F2" stroke="#9DB3D6" stroke-width="1"/>
+<text x="704.5" y="254" font-size="15" fill="#152A44" font-weight="800" text-anchor="middle">취약한가</text>
+<text x="704.5" y="275" font-size="13" fill="#506782" font-weight="700" text-anchor="middle">SAST · SCA · 이미지</text>
+<rect x="617" y="292" width="175" height="150" rx="8" fill="#FFFFFF" stroke="#8DB33A" stroke-width="2"/>
+<text x="631" y="322" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">Trivy</text>
+<rect x="742" y="306" width="44" height="22" rx="11" fill="#FFF4DF" stroke="#C87512" stroke-width="1.5"/>
+<text x="764" y="322" font-size="12" fill="#C87512" font-weight="800" text-anchor="middle">과제</text>
+<text x="631" y="356" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">Inspector</text>
+<text x="631" y="390" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">Semgrep</text>
+<rect x="625" y="410" width="159" height="26" rx="13" fill="#FBEAEA" stroke="#B54444" stroke-width="1.5"/>
+<text x="704.5" y="428" font-size="13" fill="#B54444" font-weight="800" text-anchor="middle">멈춤 · Critical·High</text>
+<rect x="802" y="232" width="175" height="52" rx="6" fill="#DCE6F2" stroke="#9DB3D6" stroke-width="1"/>
+<text x="889.5" y="254" font-size="15" fill="#152A44" font-weight="800" text-anchor="middle">무엇이 들었나</text>
+<text x="889.5" y="275" font-size="13" fill="#506782" font-weight="700" text-anchor="middle">SBOM · 서명 · 증명</text>
+<rect x="802" y="292" width="175" height="150" rx="8" fill="#FFFFFF" stroke="#E9B52E" stroke-width="2"/>
+<text x="816" y="322" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">CycloneDX</text>
+<text x="816" y="356" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">cosign</text>
+<text x="816" y="390" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">attest</text>
+<rect x="810" y="410" width="159" height="26" rx="13" fill="#FBEAEA" stroke="#B54444" stroke-width="1.5"/>
+<text x="889.5" y="428" font-size="13" fill="#B54444" font-weight="800" text-anchor="middle">멈춤 · 서명 실패</text>
+<rect x="987" y="232" width="175" height="52" rx="6" fill="#DCE6F2" stroke="#9DB3D6" stroke-width="1"/>
+<text x="1074.5" y="254" font-size="15" fill="#152A44" font-weight="800" text-anchor="middle">검증했나</text>
+<text x="1074.5" y="275" font-size="13" fill="#506782" font-weight="700" text-anchor="middle">신원 · 정책 · 승인</text>
+<rect x="987" y="292" width="175" height="150" rx="8" fill="#FFFFFF" stroke="#EE8434" stroke-width="2"/>
+<text x="1001" y="322" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">prod 승인</text>
+<text x="1001" y="356" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">PSA</text>
+<rect x="1112" y="340" width="44" height="22" rx="11" fill="#FFF4DF" stroke="#C87512" stroke-width="1.5"/>
+<text x="1134" y="356" font-size="12" fill="#C87512" font-weight="800" text-anchor="middle">과제</text>
+<text x="1001" y="390" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">policy-ctrl</text>
+<rect x="995" y="410" width="159" height="26" rx="13" fill="#FBEAEA" stroke="#B54444" stroke-width="1.5"/>
+<text x="1074.5" y="428" font-size="13" fill="#B54444" font-weight="800" text-anchor="middle">멈춤 · 검증 실패</text>
+<rect x="1172" y="232" width="175" height="52" rx="6" fill="#DCE6F2" stroke="#9DB3D6" stroke-width="1"/>
+<text x="1259.5" y="254" font-size="15" fill="#152A44" font-weight="800" text-anchor="middle">이상 행동은</text>
+<text x="1259.5" y="275" font-size="13" fill="#506782" font-weight="700" text-anchor="middle">런타임 탐지</text>
+<rect x="1172" y="292" width="175" height="150" rx="8" fill="#FFFFFF" stroke="#E0637A" stroke-width="2"/>
+<text x="1186" y="322" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">Falco</text>
+<rect x="1297" y="306" width="44" height="22" rx="11" fill="#FFF4DF" stroke="#C87512" stroke-width="1.5"/>
+<text x="1319" y="322" font-size="12" fill="#C87512" font-weight="800" text-anchor="middle">과제</text>
+<text x="1186" y="356" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">GuardDuty</text>
+<rect x="1357" y="232" width="175" height="52" rx="6" fill="#DCE6F2" stroke="#9DB3D6" stroke-width="1"/>
+<text x="1444.5" y="254" font-size="15" fill="#152A44" font-weight="800" text-anchor="middle">누가 했나</text>
+<text x="1444.5" y="275" font-size="13" fill="#506782" font-weight="700" text-anchor="middle">로그 · 알림</text>
+<rect x="1357" y="292" width="175" height="150" rx="8" fill="#FFFFFF" stroke="#C8283E" stroke-width="2"/>
+<text x="1371" y="322" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">CloudTrail</text>
+<text x="1371" y="356" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">Slack 알림</text>
+<rect x="60" y="458" width="1480" height="380" rx="10" fill="#EAF0F7" stroke="#C5D3E4" stroke-width="1"/>
+<rect x="76" y="474" width="300" height="350" rx="6" fill="#FFFFFF" stroke="#B9C6D6" stroke-width="1"/>
+<rect x="76" y="474" width="300" height="34" rx="6" fill="#A9B4C2" stroke="#A9B4C2" stroke-width="0"/>
+<text x="226.0" y="497" font-size="16" fill="#152A44" font-weight="800" text-anchor="middle">개발 환경 (노트북 · PR)</text>
+<rect x="392" y="474" width="560" height="350" rx="6" fill="#FFFFFF" stroke="#B9C6D6" stroke-width="1"/>
+<rect x="392" y="474" width="560" height="34" rx="6" fill="#A9B4C2" stroke="#A9B4C2" stroke-width="0"/>
+<text x="672.0" y="497" font-size="16" fill="#152A44" font-weight="800" text-anchor="middle">CI/CD 환경 (GitHub Actions 러너)</text>
+<rect x="968" y="474" width="220" height="350" rx="6" fill="#FFFFFF" stroke="#B9C6D6" stroke-width="1"/>
+<rect x="968" y="474" width="220" height="34" rx="6" fill="#A9B4C2" stroke="#A9B4C2" stroke-width="0"/>
+<text x="1078.0" y="497" font-size="16" fill="#152A44" font-weight="800" text-anchor="middle">레지스트리 (ECR)</text>
+<rect x="1204" y="474" width="320" height="350" rx="6" fill="#FFFFFF" stroke="#B9C6D6" stroke-width="1"/>
+<rect x="1204" y="474" width="320" height="34" rx="6" fill="#A9B4C2" stroke="#A9B4C2" stroke-width="0"/>
+<text x="1364.0" y="497" font-size="16" fill="#152A44" font-weight="800" text-anchor="middle">인프라 환경 (EKS)</text>
+<rect x="92" y="524" width="268" height="40" rx="6" fill="#F6F9FD" stroke="#2F9BB3" stroke-width="2"/>
+<rect x="92" y="524" width="6" height="40" rx="2" fill="#2F9BB3" stroke="#2F9BB3" stroke-width="0"/>
+<text x="108" y="550" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">코드 작성 · 커밋</text>
+<rect x="92" y="574" width="268" height="40" rx="6" fill="#F6F9FD" stroke="#2F9BB3" stroke-width="2"/>
+<rect x="92" y="574" width="6" height="40" rx="2" fill="#2F9BB3" stroke="#2F9BB3" stroke-width="0"/>
+<text x="108" y="600" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">비밀 값 검사 (pre-commit)</text>
+<rect x="300" y="583" width="52" height="22" rx="11" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="326" y="599" font-size="13" fill="#FFFFFF" font-weight="800" text-anchor="middle">멈춤</text>
+<rect x="92" y="624" width="268" height="40" rx="6" fill="#F6F9FD" stroke="#2F9BB3" stroke-width="2"/>
+<rect x="92" y="624" width="6" height="40" rx="2" fill="#2F9BB3" stroke="#2F9BB3" stroke-width="0"/>
+<text x="108" y="650" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">PR 리뷰 · 최근 푸시 승인</text>
+<rect x="92" y="674" width="268" height="40" rx="6" fill="#F6F9FD" stroke="#2F9BB3" stroke-width="2"/>
+<rect x="92" y="674" width="6" height="40" rx="2" fill="#2F9BB3" stroke="#2F9BB3" stroke-width="0"/>
+<text x="108" y="700" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">force push 차단</text>
+<text x="226" y="760" font-size="15" fill="#506782" font-weight="700" text-anchor="middle">main 병합 → 워크플로 실행</text>
+<rect x="406" y="518" width="532" height="182" rx="6" fill="#F2F8F5" stroke="#17A673" stroke-width="1.5"/>
+<text x="420" y="540" font-size="14" fill="#17A673" font-weight="800" text-anchor="start">build 작업  (OIDC build 역할 · permissions 최소)</text>
+<rect x="420" y="552" width="250" height="40" rx="6" fill="#F6F9FD" stroke="#17A673" stroke-width="2"/>
+<rect x="420" y="552" width="6" height="40" rx="2" fill="#17A673" stroke="#17A673" stroke-width="0"/>
+<text x="436" y="578" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">체크아웃 (SHA 고정)</text>
+<rect x="676" y="552" width="250" height="40" rx="6" fill="#F6F9FD" stroke="#8DB33A" stroke-width="2"/>
+<rect x="676" y="552" width="6" height="40" rx="2" fill="#8DB33A" stroke="#8DB33A" stroke-width="0"/>
+<text x="692" y="578" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">SAST · 비밀 값</text>
+<rect x="866" y="561" width="52" height="22" rx="11" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="892" y="577" font-size="13" fill="#FFFFFF" font-weight="800" text-anchor="middle">멈춤</text>
+<rect x="420" y="600" width="250" height="40" rx="6" fill="#F6F9FD" stroke="#17A673" stroke-width="2"/>
+<rect x="420" y="600" width="6" height="40" rx="2" fill="#17A673" stroke="#17A673" stroke-width="0"/>
+<text x="436" y="626" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">이미지 빌드 · 푸시</text>
+<rect x="676" y="600" width="250" height="40" rx="6" fill="#F6F9FD" stroke="#8DB33A" stroke-width="2"/>
+<rect x="676" y="600" width="6" height="40" rx="2" fill="#8DB33A" stroke="#8DB33A" stroke-width="0"/>
+<text x="692" y="626" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">Trivy · Inspector</text>
+<rect x="866" y="609" width="52" height="22" rx="11" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="892" y="625" font-size="13" fill="#FFFFFF" font-weight="800" text-anchor="middle">멈춤</text>
+<rect x="420" y="648" width="506" height="40" rx="6" fill="#F6F9FD" stroke="#E9B52E" stroke-width="2"/>
+<rect x="420" y="648" width="6" height="40" rx="2" fill="#E9B52E" stroke="#E9B52E" stroke-width="0"/>
+<text x="436" y="674" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">검사 통과 digest에만 cosign 서명 · SLSA 출처 증명 · SBOM</text>
+<rect x="406" y="712" width="532" height="104" rx="6" fill="#FFF5EC" stroke="#EE8434" stroke-width="1.5"/>
+<text x="420" y="734" font-size="14" fill="#EE8434" font-weight="800" text-anchor="start">deploy 작업  (prod 승인 · OIDC deploy 역할 sub=environment:prod)</text>
+<rect x="420" y="748" width="250" height="40" rx="6" fill="#F6F9FD" stroke="#EE8434" stroke-width="2"/>
+<rect x="420" y="748" width="6" height="40" rx="2" fill="#EE8434" stroke="#EE8434" stroke-width="0"/>
+<text x="436" y="774" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">서명 · 증명 검증</text>
+<rect x="610" y="757" width="52" height="22" rx="11" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="636" y="773" font-size="13" fill="#FFFFFF" font-weight="800" text-anchor="middle">멈춤</text>
+<rect x="676" y="748" width="250" height="40" rx="6" fill="#F6F9FD" stroke="#EE8434" stroke-width="2"/>
+<rect x="676" y="748" width="6" height="40" rx="2" fill="#EE8434" stroke="#EE8434" stroke-width="0"/>
+<text x="692" y="774" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">digest로 배포</text>
+<rect x="982" y="524" width="192" height="40" rx="6" fill="#F6F9FD" stroke="#E9B52E" stroke-width="2"/>
+<rect x="982" y="524" width="6" height="40" rx="2" fill="#E9B52E" stroke="#E9B52E" stroke-width="0"/>
+<text x="998" y="550" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">image@sha256:…</text>
+<rect x="982" y="574" width="192" height="40" rx="6" fill="#F6F9FD" stroke="#E9B52E" stroke-width="2"/>
+<rect x="982" y="574" width="6" height="40" rx="2" fill="#E9B52E" stroke="#E9B52E" stroke-width="0"/>
+<text x="998" y="600" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">서명 · 출처 증명</text>
+<rect x="982" y="624" width="192" height="40" rx="6" fill="#F6F9FD" stroke="#E9B52E" stroke-width="2"/>
+<rect x="982" y="624" width="6" height="40" rx="2" fill="#E9B52E" stroke="#E9B52E" stroke-width="0"/>
+<text x="998" y="650" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">SBOM (digest 이름)</text>
+<rect x="982" y="674" width="192" height="40" rx="6" fill="#F6F9FD" stroke="#E9B52E" stroke-width="2"/>
+<rect x="982" y="674" width="6" height="40" rx="2" fill="#E9B52E" stroke="#E9B52E" stroke-width="0"/>
+<text x="998" y="700" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">태그 변경 불가</text>
+<text x="1078" y="760" font-size="15" fill="#B54444" font-weight="800" text-anchor="middle">있다 ≠ 배포해도 된다</text>
+<rect x="1218" y="524" width="292" height="40" rx="6" fill="#F6F9FD" stroke="#EE8434" stroke-width="2"/>
+<rect x="1218" y="524" width="6" height="40" rx="2" fill="#EE8434" stroke="#EE8434" stroke-width="0"/>
+<text x="1234" y="550" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">입구: PSA · 서명 정책</text>
+<rect x="1450" y="533" width="52" height="22" rx="11" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="1476" y="549" font-size="13" fill="#FFFFFF" font-weight="800" text-anchor="middle">멈춤</text>
+<rect x="1218" y="574" width="292" height="40" rx="6" fill="#F6F9FD" stroke="#EE8434" stroke-width="2"/>
+<rect x="1218" y="574" width="6" height="40" rx="2" fill="#EE8434" stroke="#EE8434" stroke-width="0"/>
+<text x="1234" y="600" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">파드: digest 고정 실행</text>
+<rect x="1218" y="624" width="292" height="40" rx="6" fill="#F6F9FD" stroke="#E0637A" stroke-width="2"/>
+<rect x="1218" y="624" width="6" height="40" rx="2" fill="#E0637A" stroke="#E0637A" stroke-width="0"/>
+<text x="1234" y="650" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">운영: Falco · GuardDuty</text>
+<rect x="1218" y="674" width="292" height="40" rx="6" fill="#F6F9FD" stroke="#C8283E" stroke-width="2"/>
+<rect x="1218" y="674" width="6" height="40" rx="2" fill="#C8283E" stroke="#C8283E" stroke-width="0"/>
+<text x="1234" y="700" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">모니터링: CloudTrail · 알림</text>
+<text x="1364" y="760" font-size="15" fill="#506782" font-weight="700" text-anchor="middle">알림 → 6주차 15분 런북</text>
+<polyline points="362,644 402,644" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="940,620 978,620" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="1176,620 1214,620" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="940,788 1196,788 1196,544 1214,544" fill="none" stroke="#EE8434" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+</svg>

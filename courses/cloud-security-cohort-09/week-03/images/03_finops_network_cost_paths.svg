@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">03</text>
+<text x="150" y="70" font-size="37" fill="#FFFFFF" font-weight="800" text-anchor="start">S3 통신 경로와 FinOps 비용</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">같은 목적지라도 라우팅과 유지되는 자원에 따라 비용 항목이 달라집니다</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">Gateway Endpoint로 전환해도 계속 켜진 NAT의 시간 요금은 남습니다.</text>
+<rect x="70" y="185" width="1460" height="250" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<text x="104" y="220" font-size="24" fill="#2563EB" font-weight="800" text-anchor="start">경로 A  ·  NAT Gateway와 IGW 경유</text>
+<rect x="105" y="255" width="275" height="105" rx="13" fill="#F6F9FD" stroke="#2563EB" stroke-width="2"/>
+<text x="242" y="318" font-size="25" fill="#152A44" font-weight="700" text-anchor="middle">프라이빗 EC2</text>
+<rect x="460" y="255" width="275" height="105" rx="13" fill="#F6F9FD" stroke="#C87512" stroke-width="2"/>
+<text x="597" y="318" font-size="25" fill="#152A44" font-weight="700" text-anchor="middle">NAT Gateway</text>
+<rect x="815" y="255" width="275" height="105" rx="13" fill="#F6F9FD" stroke="#7046B5" stroke-width="2"/>
+<text x="952" y="318" font-size="22" fill="#152A44" font-weight="700" text-anchor="middle">Internet Gateway</text>
+<rect x="1170" y="255" width="275" height="105" rx="13" fill="#F6F9FD" stroke="#098C83" stroke-width="2"/>
+<text x="1307" y="318" font-size="25" fill="#152A44" font-weight="700" text-anchor="middle">Amazon S3</text>
+<polyline points="380,307 460,307" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="735,307 815,307" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="1090,307 1170,307" fill="none" stroke="#2563EB" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="800" y="402" font-size="20" fill="#784816" font-weight="700" text-anchor="middle">NAT 가동 시간 + 처리 GB + 적용되는 데이터 전송 요금</text>
+<rect x="70" y="460" width="1460" height="250" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<text x="104" y="495" font-size="24" fill="#098C83" font-weight="800" text-anchor="start">경로 B  ·  S3 Gateway VPC Endpoint 경유</text>
+<rect x="105" y="530" width="372" height="105" rx="13" fill="#F5FBF9" stroke="#2563EB" stroke-width="2"/>
+<text x="291" y="593" font-size="25" fill="#152A44" font-weight="700" text-anchor="middle">프라이빗 EC2</text>
+<rect x="610" y="530" width="372" height="105" rx="13" fill="#F5FBF9" stroke="#098C83" stroke-width="2"/>
+<text x="796" y="593" font-size="24" fill="#152A44" font-weight="700" text-anchor="middle">S3 Gateway Endpoint</text>
+<rect x="1115" y="530" width="372" height="105" rx="13" fill="#F5FBF9" stroke="#098C83" stroke-width="2"/>
+<text x="1301" y="593" font-size="25" fill="#152A44" font-weight="700" text-anchor="middle">Amazon S3</text>
+<polyline points="477,582 610,582" fill="none" stroke="#098C83" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="982,582 1115,582" fill="none" stroke="#098C83" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="800" y="677" font-size="20" fill="#098C83" font-weight="700" text-anchor="middle">Gateway Endpoint 자체 추가 요금 없음 · S3 자체 요금은 별도</text>
+<rect x="70" y="733" width="1460" height="72" rx="12" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="800" y="778" font-size="21" fill="#754E10" font-weight="700" text-anchor="middle">비교 지표  ·  NAT 시간/처리량  |  AZ 간 전송  |  S3 요청량  |  로그 수집·보존량</text>
+</svg>

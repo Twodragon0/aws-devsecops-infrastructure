@@ -1,0 +1,96 @@
+<mxfile host="app.diagrams.net" modified="2026-10-13T14:00:00.000Z" agent="Mozilla/5.0" version="21.0.0" type="device">
+  <diagram id="diag_03_immunity" name="Security_Immunity_and_Scale">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="850" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="인체 면역 비유 (Human Analogy) &amp; 기업 규모별 보안 전략" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="1100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="보안은 성장을 가로막는 브레이크가 아니라, 조직의 장기 생존을 위한 면역 체계입니다" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="50" y="70" width="1100" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="box_analogy" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#E2E8F0;strokeWidth=2;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="110" width="1100" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="an_header" value="🧬 인체 면역 시스템(Human Analogy)으로 이해하는 클라우드 보안의 본질" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="70" y="120" width="800" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="an_1" value="👤 사람 (인체)
+↕
+🏢 시스템 &amp; 조직
+
+성장 단계에 있지만 아직 기초 체력과 면역력이 완성되지 않은 유기체" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="70" y="160" width="245" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="an_2" value="🩸 혈액 (피)
+↕
+💾 데이터 &amp; 핵심 자산
+
+조직 전체를 순환하는 생명줄!
+유출 사고 발생 시 과다출혈로
+조직 전체가 치명상에 이름" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=1.5;fontColor=#991B1B;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="340" y="160" width="245" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="an_3" value="🦠 바이러스 &amp; 세균
+↕
+⚠️ 보안 위협 &amp; 해킹
+
+외부 침입 악성코드뿐 아니라,
+내부 직원의 사소한 실수도
+순식간에 감염되어 확산" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;strokeWidth=1.5;fontColor=#92400E;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="610" y="160" width="245" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="an_4" value="🧼 소독 &amp; 예방접종
+↕
+🛡️ 보안 통제 &amp; 점검
+
+• 데이터 암호화 = 멸균/소독
+• 침입 탐지/차단 = 백신 접종
+• 정기 모의해킹 = 건강검진" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#10B981;strokeWidth=1.5;fontColor=#065F46;fontSize=11;align=center;" vertex="1" parent="1">
+          <mxGeometry x="880" y="160" width="245" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="box_scale" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=2;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="350" width="1100" height="470" as="geometry" />
+        </mxCell>
+        <mxCell id="sc_header" value="🏢 기업 규모별 맞춤형 보안 로드맵 &amp; FinOps 관점의 비용 최적화" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="70" y="365" width="800" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="st_1" value="1️⃣ 초기 스타트업 (SMB / Seed~Series A)
+
+📌 전략: 기민하고 비용 효율적인 네이티브 방어선
+• 고가 엔터프라이즈 솔루션 대신 클라우드 기본 기능 활용
+• Security Group (최소 인바운드 허용, SSH 22 인터넷 차단)
+• 루트 계정 봉인 및 IAM 사용자 전원 MFA 강제
+• 오픈소스 보안 도구 활용: Prowler (CSPM 감사), Trivy (취약점)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;fontColor=#1E293B;fontSize=11;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="405" width="335" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="st_2" value="2️⃣ 성장기 스케일업 (Growth / Series B~C)
+
+📌 전략: 파이프라인 자동화 &amp; 최소 권한 원칙 확립
+• 개발 속도를 해치지 않는 DevSecOps Shift-Left 내재화
+• CI/CD 파이프라인 내 코드(SAST)/의존성(SCA) 검사 자동 게이트
+• 장기 자격증명(Access Key) 제거 및 IAM Role 위임 전환
+• 중앙 집중식 로깅 체계 (CloudWatch / S3 로그 감사) 구축" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="430" y="405" width="335" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="st_3" value="3️⃣ 대기업 / 유니콘 (Enterprise)
+
+📌 전략: 중앙 집중식 멀티 계정 거버넌스 &amp; 컴플라이언스
+• AWS Organizations 기반 OU(조직 단위) 및 SCP 가드레일
+• 통합 사내 IdP (Okta, Microsoft Entra ID) 기반 SSO
+• 전사 멀티 계정 분리: Security / Log Archive / Prod / Stg
+• ISMS-P, ISO 27001, SOC2 글로벌 보안 인증 획득" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0FDF4;strokeColor=#10B981;strokeWidth=1.5;fontColor=#065F46;fontSize=11;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="790" y="405" width="335" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="finops_bar" value="⚖️ [FinOps 관점의 보안] 보안성과 비용 효율성의 황금 밸런스 달성
+
+• 무분별하게 켜둔 고비용 가상 보안 어플라이언스(방화벽 VM) 지양 ➔ 클라우드 관리형 WAF / Security Group으로 대체
+• 미사용 로드밸런서(ALB/NLB), 미할당 탄력적 IP(EIP), 방치된 EBS 볼륨 스냅샷 실시간 정리
+• 과도하게 모든 로그를 무기한 적재하는 비용 낭비 방지 ➔ CloudWatch 로그 보존 주기(Retention) 30일 설정 및 S3 Glacier 티어링" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;strokeWidth=2;fontColor=#92400E;fontSize=11;align=left;spacingLeft=15;" vertex="1" parent="1">
+          <mxGeometry x="70" y="655" width="1055" height="145" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,111 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="940" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">10</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">시퀀스: GitHub Actions가 AWS 역할을 받는 과정 (OIDC)</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">장기 액세스 키 없이, 실행마다 짧은 토큰을 받아 sub 조건이 맞을 때만 역할을 맡습니다</text>
+<rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">토큰의 sub가 신뢰 정책과 맞지 않으면 AssumeRoleWithWebIdentity가 거부됩니다. 러너 밖에는 쓸 키가 없습니다.</text>
+<polygon points="60.0,152.0 241.0,152.0 255.0,167.0 241.0,182.0 60.0,182.0" fill="#DCE3EC"/>
+<text x="158.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">계획</text>
+<polygon points="245.0,152.0 426.0,152.0 440.0,167.0 426.0,182.0 245.0,182.0 259.0,167.0" fill="#DCE3EC"/>
+<text x="343.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">개발</text>
+<polygon points="430.0,152.0 611.0,152.0 625.0,167.0 611.0,182.0 430.0,182.0 444.0,167.0" fill="#DCE3EC"/>
+<text x="528.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">빌드</text>
+<polygon points="615.0,152.0 796.0,152.0 810.0,167.0 796.0,182.0 615.0,182.0 629.0,167.0" fill="#DCE3EC"/>
+<text x="713.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">테스트</text>
+<polygon points="800.0,152.0 981.0,152.0 995.0,167.0 981.0,182.0 800.0,182.0 814.0,167.0" fill="#DCE3EC"/>
+<text x="898.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">릴리스</text>
+<polygon points="985.0,152.0 1166.0,152.0 1180.0,167.0 1166.0,182.0 985.0,182.0 999.0,167.0" fill="#EE8434"/>
+<text x="1083.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">배포</text>
+<polygon points="1170.0,152.0 1351.0,152.0 1365.0,167.0 1351.0,182.0 1170.0,182.0 1184.0,167.0" fill="#DCE3EC"/>
+<text x="1268.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">운영</text>
+<polygon points="1355.0,152.0 1522.0,152.0 1536.0,167.0 1522.0,182.0 1355.0,182.0 1369.0,167.0" fill="#DCE3EC"/>
+<text x="1453.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">모니터링</text>
+<rect x="70.99999999999999" y="200" width="224.66666666666666" height="74" rx="14" fill="#FFFFFF" stroke="#EE8434" stroke-width="2"/>
+<rect x="70.99999999999999" y="200" width="224.66666666666666" height="8" rx="4" fill="#EE8434" stroke="#EE8434" stroke-width="0"/>
+<text x="183.33333333333331" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">deploy 작업</text>
+<text x="183.33333333333331" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">environment: prod</text>
+<polyline points="183.33333333333331,276 183.33333333333331,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="317.66666666666663" y="200" width="224.66666666666666" height="74" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<rect x="317.66666666666663" y="200" width="224.66666666666666" height="8" rx="4" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="429.99999999999994" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">GitHub OIDC</text>
+<text x="429.99999999999994" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">token.actions…</text>
+<polyline points="429.99999999999994,276 429.99999999999994,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="564.3333333333333" y="200" width="224.66666666666666" height="74" rx="14" fill="#FFFFFF" stroke="#C87512" stroke-width="2"/>
+<rect x="564.3333333333333" y="200" width="224.66666666666666" height="8" rx="4" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="676.6666666666666" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">AWS STS</text>
+<text x="676.6666666666666" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">AssumeRoleWithWebIdentity</text>
+<polyline points="676.6666666666666,276 676.6666666666666,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="811.0" y="200" width="224.66666666666666" height="74" rx="14" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<rect x="811.0" y="200" width="224.66666666666666" height="8" rx="4" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="923.3333333333334" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">IAM 역할</text>
+<text x="923.3333333333334" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">gha-settlement-deploy</text>
+<polyline points="923.3333333333334,276 923.3333333333334,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="1057.6666666666665" y="200" width="224.66666666666666" height="74" rx="14" fill="#FFFFFF" stroke="#EE8434" stroke-width="2"/>
+<rect x="1057.6666666666665" y="200" width="224.66666666666666" height="8" rx="4" fill="#EE8434" stroke="#EE8434" stroke-width="0"/>
+<text x="1169.9999999999998" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">ECR · EKS</text>
+<text x="1169.9999999999998" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">learning-prod</text>
+<polyline points="1169.9999999999998,276 1169.9999999999998,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="1304.3333333333333" y="200" width="224.66666666666666" height="74" rx="14" fill="#FFFFFF" stroke="#C8283E" stroke-width="2"/>
+<rect x="1304.3333333333333" y="200" width="224.66666666666666" height="8" rx="4" fill="#C8283E" stroke="#C8283E" stroke-width="0"/>
+<text x="1416.6666666666665" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">CloudTrail</text>
+<text x="1416.6666666666665" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">5주차 수집 경로</text>
+<polyline points="1416.6666666666665,276 1416.6666666666665,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<polyline points="183.33333333333331,334.5 423.99999999999994,334.5" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="211.33333333333331" y="306.5" width="233.4000000000001" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="188.33333333333331" y="308.5" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="199.33333333333331" y="324.12" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+<text x="217.33333333333331" y="325.5" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">ID 토큰 요청 (id-token: write)</text>
+<polyline points="429.99999999999994,382.6818181818182 189.33333333333331,382.6818181818182" fill="none" stroke="#506782" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+<rect x="211.33333333333331" y="354.6818181818182" width="448.79999999999967" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="188.33333333333331" y="356.6818181818182" width="22" height="22" rx="11" fill="#506782" stroke="#FFFFFF" stroke-width="2"/>
+<text x="199.33333333333331" y="372.3018181818182" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<text x="217.33333333333331" y="373.6818181818182" font-size="15" fill="#506782" font-weight="600" text-anchor="start">JWT: aud=sts.amazonaws.com, sub=repo:…:environment:prod</text>
+<polyline points="183.33333333333331,430.8636363636364 670.6666666666666,430.8636363636364" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="211.33333333333331" y="402.8636363636364" width="344.4000000000001" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="188.33333333333331" y="404.8636363636364" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="199.33333333333331" y="420.4836363636364" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+<text x="217.33333333333331" y="421.8636363636364" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">AssumeRoleWithWebIdentity(역할 ARN, JWT)</text>
+<polyline points="676.6666666666666,479.0454545454545 435.99999999999994,479.0454545454545" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="457.99999999999994" y="451.0454545454545" width="171.9" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="434.99999999999994" y="453.0454545454545" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="445.99999999999994" y="468.6654545454545" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">4</text>
+<text x="463.99999999999994" y="470.0454545454545" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">JWKS로 토큰 서명 확인</text>
+<polyline points="676.6666666666666,527.2272727272727 917.3333333333334,527.2272727272727" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="704.6666666666666" y="499.22727272727275" width="223.20000000000002" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="681.6666666666666" y="501.22727272727275" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="692.6666666666666" y="516.8472727272728" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">5</text>
+<text x="710.6666666666666" y="518.2272727272727" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">신뢰 정책: aud · sub 조건 비교</text>
+<rect x="741.7833333333334" y="557.4090909090909" width="363.0999999999999" height="30" rx="9" fill="#E6F4F2" stroke="#098C83" stroke-width="1.5"/>
+<rect x="748.7833333333334" y="561.4090909090909" width="22" height="22" rx="11" fill="#098C83" stroke="#FFFFFF" stroke-width="2"/>
+<text x="759.7833333333334" y="577.0290909090909" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">6</text>
+<text x="777.7833333333334" y="577.4090909090909" font-size="15" fill="#098C83" font-weight="700" text-anchor="start">sub 일치 → 허용 (불일치면 AccessDenied)</text>
+<polyline points="676.6666666666666,623.590909090909 189.33333333333331,623.590909090909" fill="none" stroke="#506782" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+<rect x="211.33333333333331" y="595.590909090909" width="201.0" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="188.33333333333331" y="597.590909090909" width="22" height="22" rx="11" fill="#506782" stroke="#FFFFFF" stroke-width="2"/>
+<text x="199.33333333333331" y="613.210909090909" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">7</text>
+<text x="217.33333333333331" y="614.590909090909" font-size="15" fill="#506782" font-weight="600" text-anchor="start">임시 자격 증명 (기본 1시간)</text>
+<polyline points="183.33333333333331,671.7727272727273 1163.9999999999998,671.7727272727273" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="211.33333333333331" y="643.7727272727273" width="167.70000000000005" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="188.33333333333331" y="645.7727272727273" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="199.33333333333331" y="661.3927272727273" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">8</text>
+<text x="217.33333333333331" y="662.7727272727273" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">검증 후 digest로 배포</text>
+<polyline points="676.6666666666666,719.9545454545455 1410.6666666666665,719.9545454545455" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="704.6666666666666" y="691.9545454545455" width="264.60000000000014" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="681.6666666666666" y="693.9545454545455" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="692.6666666666666" y="709.5745454545455" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">9</text>
+<text x="710.6666666666666" y="710.9545454545455" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">AssumeRoleWithWebIdentity 기록</text>
+<polyline points="1169.9999999999998,768.1363636363636 1410.6666666666665,768.1363636363636" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1197.9999999999998" y="740.1363636363636" width="240.90000000000006" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="1174.9999999999998" y="742.1363636363636" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1185.9999999999998" y="757.7563636363636" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">10</text>
+<text x="1203.9999999999998" y="759.1363636363636" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">BatchGetImage · 배포 API 기록</text>
+<rect x="60" y="798.3181818181818" width="369.1" height="30" rx="9" fill="#F1F6FC" stroke="#C9D8EA" stroke-width="1.5"/>
+<rect x="67" y="802.3181818181818" width="22" height="22" rx="11" fill="#506782" stroke="#FFFFFF" stroke-width="2"/>
+<text x="78" y="817.9381818181818" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">11</text>
+<text x="96" y="818.3181818181818" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">작업 종료 → 자격 증명은 러너와 함께 사라짐</text>
+</svg>

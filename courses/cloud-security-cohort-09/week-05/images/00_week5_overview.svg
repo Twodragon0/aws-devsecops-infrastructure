@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">00</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">5주차 한눈에 보기</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">AWS Control Tower·SCP 거버넌스와 Datadog·Splunk 통합 관제</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">결과물은 카드 W5-001 한 장: 계정별 판정, 증적 ID, 담당자, 재점검 기한, ISMS-P 항목.</text>
+<rect x="70" y="168" width="1460" height="112" rx="16" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="800" y="214" font-size="22" fill="#754E10" font-weight="800" text-anchor="middle">이번 주 질문</text>
+<text x="800" y="258" font-size="30" fill="#754E10" font-weight="800" text-anchor="middle">로그 중지 거부 알림 한 건으로 두 계정의 읽기 기록을 말할 수 있을까?</text>
+<rect x="70" y="312" width="222" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="312" width="222" height="10" rx="4" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="160" y="341" width="42" height="42" rx="21" fill="#152A44" stroke="#FFFFFF" stroke-width="2"/>
+<text x="181" y="370.82" font-size="24.15" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+<text x="181" y="424" font-size="27" fill="#152A44" font-weight="800" text-anchor="middle">거버넌스 지도</text>
+<text x="181" y="464" font-size="18" fill="#506782" font-weight="600" text-anchor="middle">누가 정하고 확인하나</text>
+<polyline points="294,400 314,400" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="316" y="312" width="222" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="316" y="312" width="222" height="10" rx="4" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<rect x="406" y="341" width="42" height="42" rx="21" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="427" y="370.82" font-size="24.15" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<text x="427" y="424" font-size="27" fill="#152A44" font-weight="800" text-anchor="middle">계정 구조</text>
+<text x="427" y="464" font-size="18" fill="#506782" font-weight="600" text-anchor="middle">OU · SCP · RCP</text>
+<polyline points="540,400 560,400" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="562" y="312" width="222" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="562" y="312" width="222" height="10" rx="4" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<rect x="652" y="341" width="42" height="42" rx="21" fill="#098C83" stroke="#FFFFFF" stroke-width="2"/>
+<text x="673" y="370.82" font-size="24.15" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+<text x="673" y="424" font-size="27" fill="#152A44" font-weight="800" text-anchor="middle">로그 수집</text>
+<text x="673" y="464" font-size="18" fill="#506782" font-weight="600" text-anchor="middle">CloudTrail · 데이터</text>
+<polyline points="786,400 806,400" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="808" y="312" width="222" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="808" y="312" width="222" height="10" rx="4" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<rect x="898" y="341" width="42" height="42" rx="21" fill="#7046B5" stroke="#FFFFFF" stroke-width="2"/>
+<text x="919" y="370.82" font-size="24.15" fill="#FFFFFF" font-weight="800" text-anchor="middle">4</text>
+<text x="919" y="424" font-size="27" fill="#152A44" font-weight="800" text-anchor="middle">SIEM 탐지</text>
+<text x="919" y="464" font-size="18" fill="#506782" font-weight="600" text-anchor="middle">Datadog · Splunk</text>
+<polyline points="1032,400 1052,400" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1054" y="312" width="222" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1054" y="312" width="222" height="10" rx="4" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<rect x="1144" y="341" width="42" height="42" rx="21" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1165" y="370.82" font-size="24.15" fill="#FFFFFF" font-weight="800" text-anchor="middle">5</text>
+<text x="1165" y="424" font-size="27" fill="#152A44" font-weight="800" text-anchor="middle">대응</text>
+<text x="1165" y="464" font-size="18" fill="#506782" font-weight="600" text-anchor="middle">처음 15분 런북</text>
+<polyline points="1278,400 1298,400" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1300" y="312" width="222" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1300" y="312" width="222" height="10" rx="4" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<rect x="1390" y="341" width="42" height="42" rx="21" fill="#C87512" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1411" y="370.82" font-size="24.15" fill="#FFFFFF" font-weight="800" text-anchor="middle">6</text>
+<text x="1411" y="424" font-size="27" fill="#152A44" font-weight="800" text-anchor="middle">ISMS-P 증적</text>
+<text x="1411" y="464" font-size="18" fill="#506782" font-weight="600" text-anchor="middle">인증 기준에 연결</text>
+<rect x="70" y="516" width="1460" height="290" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<text x="100" y="562" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">수업이 끝나면 할 수 있는 것</text>
+<rect x="104" y="583" width="36" height="36" rx="18" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="122" y="608.56" font-size="20.7" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+<text x="156" y="610" font-size="25" fill="#152A44" font-weight="700" text-anchor="start">정책이 실제로 닿는 계정을 OU 지도에 표시한다</text>
+<rect x="104" y="633" width="36" height="36" rx="18" fill="#098C83" stroke="#FFFFFF" stroke-width="2"/>
+<text x="122" y="658.56" font-size="20.7" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<text x="156" y="660" font-size="25" fill="#152A44" font-weight="700" text-anchor="start">SCP 거부와 읽기 기록 수집을 서로 다른 근거로 입증한다</text>
+<rect x="104" y="683" width="36" height="36" rx="18" fill="#7046B5" stroke="#FFFFFF" stroke-width="2"/>
+<text x="122" y="708.56" font-size="20.7" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+<text x="156" y="710" font-size="25" fill="#152A44" font-weight="700" text-anchor="start">같은 탐지를 Datadog 질의와 SPL로 각각 쓴다</text>
+<rect x="104" y="733" width="36" height="36" rx="18" fill="#C87512" stroke="#FFFFFF" stroke-width="2"/>
+<text x="122" y="758.56" font-size="20.7" fill="#FFFFFF" font-weight="800" text-anchor="middle">4</text>
+<text x="156" y="760" font-size="25" fill="#152A44" font-weight="700" text-anchor="start">통제와 증적을 ISMS-P 인증 기준 항목에 연결한다</text>
+</svg>

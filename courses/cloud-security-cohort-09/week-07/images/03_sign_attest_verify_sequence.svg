@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="940" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">03</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">시퀀스: keyless 서명 · 출처 증명 · 배포 전 검증</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">검사를 통과한 digest에만 서명하고, 배포 작업과 클러스터 입구가 ‘누가 만들었나’를 확인합니다</text>
+<rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">검증할 때 신원(워크플로 경로 · 브랜치)과 발급자를 지정해야, 다른 저장소에서 만든 유효한 서명을 거릅니다.</text>
+<polygon points="60.0,152.0 241.0,152.0 255.0,167.0 241.0,182.0 60.0,182.0" fill="#DCE3EC"/>
+<text x="158.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">계획</text>
+<polygon points="245.0,152.0 426.0,152.0 440.0,167.0 426.0,182.0 245.0,182.0 259.0,167.0" fill="#DCE3EC"/>
+<text x="343.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">개발</text>
+<polygon points="430.0,152.0 611.0,152.0 625.0,167.0 611.0,182.0 430.0,182.0 444.0,167.0" fill="#DCE3EC"/>
+<text x="528.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">빌드</text>
+<polygon points="615.0,152.0 796.0,152.0 810.0,167.0 796.0,182.0 615.0,182.0 629.0,167.0" fill="#DCE3EC"/>
+<text x="713.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">테스트</text>
+<polygon points="800.0,152.0 981.0,152.0 995.0,167.0 981.0,182.0 800.0,182.0 814.0,167.0" fill="#E9B52E"/>
+<text x="898.5" y="172.4" font-size="15" fill="#3B2A00" font-weight="800" text-anchor="middle">릴리스</text>
+<polygon points="985.0,152.0 1166.0,152.0 1180.0,167.0 1166.0,182.0 985.0,182.0 999.0,167.0" fill="#EE8434"/>
+<text x="1083.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">배포</text>
+<polygon points="1170.0,152.0 1351.0,152.0 1365.0,167.0 1351.0,182.0 1170.0,182.0 1184.0,167.0" fill="#DCE3EC"/>
+<text x="1268.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">운영</text>
+<polygon points="1355.0,152.0 1522.0,152.0 1536.0,167.0 1522.0,182.0 1355.0,182.0 1369.0,167.0" fill="#DCE3EC"/>
+<text x="1453.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">모니터링</text>
+<rect x="71.0" y="200" width="274.0" height="74" rx="14" fill="#FFFFFF" stroke="#17A673" stroke-width="2"/>
+<rect x="71.0" y="200" width="274.0" height="8" rx="4" fill="#17A673" stroke="#17A673" stroke-width="0"/>
+<text x="208.0" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">build 작업</text>
+<text x="208.0" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">release.yml@main</text>
+<polyline points="208.0,276 208.0,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="367.0" y="200" width="274.0" height="74" rx="14" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<rect x="367.0" y="200" width="274.0" height="8" rx="4" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="504.0" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">Fulcio · Rekor</text>
+<text x="504.0" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">인증서 · 투명성 로그</text>
+<polyline points="504.0,276 504.0,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="663.0" y="200" width="274.0" height="74" rx="14" fill="#FFFFFF" stroke="#E9B52E" stroke-width="2"/>
+<rect x="663.0" y="200" width="274.0" height="8" rx="4" fill="#E9B52E" stroke="#E9B52E" stroke-width="0"/>
+<text x="800.0" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">레지스트리</text>
+<text x="800.0" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">image@sha256</text>
+<polyline points="800.0,276 800.0,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="959.0" y="200" width="274.0" height="74" rx="14" fill="#FFFFFF" stroke="#EE8434" stroke-width="2"/>
+<rect x="959.0" y="200" width="274.0" height="8" rx="4" fill="#EE8434" stroke="#EE8434" stroke-width="0"/>
+<text x="1096.0" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">deploy 작업</text>
+<text x="1096.0" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">prod 환경</text>
+<polyline points="1096.0,276 1096.0,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="1255.0" y="200" width="274.0" height="74" rx="14" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<rect x="1255.0" y="200" width="274.0" height="8" rx="4" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="1392.0" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">클러스터 입구</text>
+<text x="1392.0" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">policy-controller</text>
+<polyline points="1392.0,276 1392.0,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<polyline points="208.0,334.5 794.0,334.5" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="236.0" y="306.5" width="271.5" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="213.0" y="308.5" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="224.0" y="324.12" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+<text x="242.0" y="325.5" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">푸시 → digest 확정, 검사 게이트 통과</text>
+<polyline points="208.0,382.6818181818182 498.0,382.6818181818182" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="236.0" y="354.6818181818182" width="303.90000000000003" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="213.0" y="356.6818181818182" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="224.0" y="372.3018181818182" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<text x="242.0" y="373.6818181818182" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">OIDC 토큰으로 10분짜리 서명 인증서 요청</text>
+<polyline points="504.0,430.8636363636364 214.0,430.8636363636364" fill="none" stroke="#506782" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+<rect x="236.0" y="402.8636363636364" width="346.19999999999993" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="213.0" y="404.8636363636364" width="22" height="22" rx="11" fill="#506782" stroke="#FFFFFF" stroke-width="2"/>
+<text x="224.0" y="420.4836363636364" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+<text x="242.0" y="421.8636363636364" font-size="15" fill="#506782" font-weight="600" text-anchor="start">인증서: 신원 = …/release.yml@refs/heads/main</text>
+<polyline points="208.0,479.0454545454545 794.0,479.0454545454545" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="236.0" y="451.0454545454545" width="293.70000000000005" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="213.0" y="453.0454545454545" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="224.0" y="468.6654545454545" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">4</text>
+<text x="242.0" y="470.0454545454545" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">cosign sign → 서명 저장 (Rekor에 기록)</text>
+<polyline points="208.0,527.2272727272727 794.0,527.2272727272727" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="236.0" y="499.22727272727275" width="289.80000000000007" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="213.0" y="501.22727272727275" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="224.0" y="516.8472727272728" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">5</text>
+<text x="242.0" y="518.2272727272727" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">actions/attest → SLSA 출처 증명 저장</text>
+<polyline points="1096.0,575.4090909090909 806.0,575.4090909090909" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="828.0" y="547.4090909090909" width="526.7999999999998" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="805.0" y="549.4090909090909" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="816.0" y="565.0290909090909" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">6</text>
+<text x="834.0" y="566.4090909090909" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">cosign verify --certificate-identity … --certificate-oidc-issuer …</text>
+<rect x="914.6" y="605.590909090909" width="362.8" height="30" rx="9" fill="#E6F4F2" stroke="#098C83" stroke-width="1.5"/>
+<rect x="921.6" y="609.590909090909" width="22" height="22" rx="11" fill="#098C83" stroke="#FFFFFF" stroke-width="2"/>
+<text x="932.6" y="625.210909090909" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">7</text>
+<text x="950.6" y="625.590909090909" font-size="15" fill="#098C83" font-weight="700" text-anchor="start">신원 일치 → 통과 / 다른 저장소 서명 → 거부</text>
+<polyline points="1096.0,671.7727272727273 806.0,671.7727272727273" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="828.0" y="643.7727272727273" width="324.8999999999999" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="805.0" y="645.7727272727273" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="816.0" y="661.3927272727273" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">8</text>
+<text x="834.0" y="662.7727272727273" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">gh attestation verify oci://… -R org/repo</text>
+<polyline points="1096.0,719.9545454545455 1386.0,719.9545454545455" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1124.0" y="691.9545454545455" width="203.10000000000005" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="1101.0" y="693.9545454545455" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1112.0" y="709.5745454545455" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">9</text>
+<text x="1130.0" y="710.9545454545455" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">digest로 Deployment 적용</text>
+<polyline points="1392.0,768.1363636363636 806.0,768.1363636363636" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="828.0" y="740.1363636363636" width="382.79999999999995" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="805.0" y="742.1363636363636" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="816.0" y="757.7563636363636" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">10</text>
+<text x="834.0" y="759.1363636363636" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">출처 증명(predicateType slsa provenance v1) 확인</text>
+<rect x="1157.1000000000001" y="798.3181818181818" width="382.8999999999999" height="30" rx="9" fill="#FBEAEA" stroke="#B54444" stroke-width="1.5"/>
+<rect x="1164.1000000000001" y="802.3181818181818" width="22" height="22" rx="11" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1175.1000000000001" y="817.9381818181818" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">11</text>
+<text x="1193.1000000000001" y="818.3181818181818" font-size="15" fill="#B54444" font-weight="700" text-anchor="start">kubectl로 직접 올린 증명 없는 이미지 → 거부</text>
+</svg>

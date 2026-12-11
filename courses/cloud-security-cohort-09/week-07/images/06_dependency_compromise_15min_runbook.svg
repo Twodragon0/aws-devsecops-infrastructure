@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="940" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">06</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">의존성 침해 공지를 받은 뒤 처음 15분</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">트리거: settlement-worker가 쓰는 오픈소스 의존성의 악성 버전 공지 (강의용 가정)</text>
+<rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">SBOM이 digest별로 보관돼 있어야 ‘어디에 들어갔나’에 15분 안에 답할 수 있습니다.</text>
+<polygon points="60.0,152.0 241.0,152.0 255.0,167.0 241.0,182.0 60.0,182.0" fill="#DCE3EC"/>
+<text x="158.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">계획</text>
+<polygon points="245.0,152.0 426.0,152.0 440.0,167.0 426.0,182.0 245.0,182.0 259.0,167.0" fill="#DCE3EC"/>
+<text x="343.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">개발</text>
+<polygon points="430.0,152.0 611.0,152.0 625.0,167.0 611.0,182.0 430.0,182.0 444.0,167.0" fill="#DCE3EC"/>
+<text x="528.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">빌드</text>
+<polygon points="615.0,152.0 796.0,152.0 810.0,167.0 796.0,182.0 615.0,182.0 629.0,167.0" fill="#DCE3EC"/>
+<text x="713.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">테스트</text>
+<polygon points="800.0,152.0 981.0,152.0 995.0,167.0 981.0,182.0 800.0,182.0 814.0,167.0" fill="#DCE3EC"/>
+<text x="898.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">릴리스</text>
+<polygon points="985.0,152.0 1166.0,152.0 1180.0,167.0 1166.0,182.0 985.0,182.0 999.0,167.0" fill="#DCE3EC"/>
+<text x="1083.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">배포</text>
+<polygon points="1170.0,152.0 1351.0,152.0 1365.0,167.0 1351.0,182.0 1170.0,182.0 1184.0,167.0" fill="#E0637A"/>
+<text x="1268.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">운영</text>
+<polygon points="1355.0,152.0 1522.0,152.0 1536.0,167.0 1522.0,182.0 1355.0,182.0 1369.0,167.0" fill="#C8283E"/>
+<text x="1453.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">모니터링</text>
+<rect x="70" y="212" width="460" height="410" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="212" width="8" height="410" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="97" y="255" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">보안 당번</text>
+<rect x="94" y="276" width="412" height="96" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="114" y="314" font-size="20" fill="#2563EB" font-weight="800" text-anchor="start">공지 출처 · 영향 버전</text>
+<text x="114" y="350" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">패키지 이름과 버전 범위 확정</text>
+<rect x="94" y="388" width="412" height="96" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="114" y="426" font-size="20" fill="#2563EB" font-weight="800" text-anchor="start">digest별 SBOM 검색</text>
+<text x="114" y="462" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">영향받는 digest 목록</text>
+<rect x="94" y="500" width="412" height="96" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="114" y="538" font-size="20" fill="#2563EB" font-weight="800" text-anchor="start">배포 기록 대조</text>
+<text x="114" y="574" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">지금 운영에서 도는가</text>
+<rect x="370" y="226" width="140" height="36" rx="18" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="440" y="251" font-size="17" fill="#2563EB" font-weight="800" text-anchor="middle">0–5분</text>
+<rect x="565" y="212" width="460" height="410" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="565" y="212" width="8" height="410" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="592" y="255" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">플랫폼 담당자</text>
+<rect x="589" y="276" width="412" height="96" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="609" y="314" font-size="20" fill="#B54444" font-weight="800" text-anchor="start">새 배포 보류</text>
+<text x="609" y="350" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">prod 환경 배포 멈춤</text>
+<rect x="589" y="388" width="412" height="96" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="609" y="426" font-size="20" fill="#B54444" font-weight="800" text-anchor="start">영향 버전 차단 목록</text>
+<text x="609" y="462" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">같은 의존성이면 빌드 실패</text>
+<rect x="589" y="500" width="412" height="96" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="609" y="538" font-size="20" fill="#B54444" font-weight="800" text-anchor="start">설치한 워크플로 실행</text>
+<text x="609" y="574" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">시크릿 · 역할 · 토큰 권한 기록</text>
+<rect x="865" y="226" width="140" height="36" rx="18" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="935" y="251" font-size="17" fill="#B54444" font-weight="800" text-anchor="middle">5–10분</text>
+<rect x="1060" y="212" width="460" height="410" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1060" y="212" width="8" height="410" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="1087" y="255" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">서비스 담당 · 보안 당번</text>
+<rect x="1084" y="276" width="412" height="96" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1104" y="314" font-size="20" fill="#7046B5" font-weight="800" text-anchor="start">복구 경로 선택</text>
+<text x="1104" y="350" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">정상 digest 롤백 / 수정 빌드</text>
+<rect x="1084" y="388" width="412" height="96" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1104" y="426" font-size="20" fill="#7046B5" font-weight="800" text-anchor="start">같은 게이트로 배포</text>
+<text x="1104" y="462" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">서명 · 출처 검증 통과 후</text>
+<rect x="1084" y="500" width="412" height="96" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1104" y="538" font-size="20" fill="#7046B5" font-weight="800" text-anchor="start">증거 보존</text>
+<text x="1104" y="574" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">실행 로그 · 증명 · SBOM · 잠금 파일</text>
+<rect x="1360" y="226" width="140" height="36" rx="18" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1430" y="251" font-size="17" fill="#7046B5" font-weight="800" text-anchor="middle">10–15분</text>
+<rect x="70" y="644" width="715" height="192" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="644" width="8" height="192" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="98" y="686" font-size="23" fill="#098C83" font-weight="800" text-anchor="start">영향 버전 없는 정상 digest 있음</text>
+<text x="98" y="730" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">검증 게이트를 거쳐 그 digest로 롤백</text>
+<text x="98" y="768" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">수정 버전으로 새 digest 빌드 · 서명 후 교체</text>
+<text x="98" y="810" font-size="17" fill="#506782" font-weight="600" text-anchor="start">게이트를 건너뛰는 롤백은 공격자에게도 열린 길</text>
+<rect x="815" y="644" width="715" height="192" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="815" y="644" width="8" height="192" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="843" y="686" font-size="23" fill="#B54444" font-weight="800" text-anchor="start">15분 뒤: 자격 증명과 런타임</text>
+<text x="843" y="730" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">닿을 수 있던 비밀 값 교체 · 장기 키 폐기</text>
+<text x="843" y="768" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">의심 역할 활성 세션 취소 · CloudTrail 조회</text>
+<text x="843" y="810" font-size="17" fill="#506782" font-weight="600" text-anchor="start">런타임 침해 의심 시 6주차 런북으로 인계</text>
+</svg>

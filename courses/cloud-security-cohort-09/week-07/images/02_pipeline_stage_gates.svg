@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="940" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">02</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">파이프라인 단계와 중단 게이트</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">단계마다 하는 일과, 그 단계에서 배포를 멈추는 조건을 함께 적습니다</text>
+<rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">검사가 돌았다는 기록이 아니라, 결과가 나쁘면 멈췄다는 기록이 증거입니다.</text>
+<polygon points="60.0,152.0 241.0,152.0 255.0,167.0 241.0,182.0 60.0,182.0" fill="#DCE3EC"/>
+<text x="158.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">계획</text>
+<polygon points="245.0,152.0 426.0,152.0 440.0,167.0 426.0,182.0 245.0,182.0 259.0,167.0" fill="#2F9BB3"/>
+<text x="343.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">개발</text>
+<polygon points="430.0,152.0 611.0,152.0 625.0,167.0 611.0,182.0 430.0,182.0 444.0,167.0" fill="#17A673"/>
+<text x="528.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">빌드</text>
+<polygon points="615.0,152.0 796.0,152.0 810.0,167.0 796.0,182.0 615.0,182.0 629.0,167.0" fill="#8DB33A"/>
+<text x="713.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">테스트</text>
+<polygon points="800.0,152.0 981.0,152.0 995.0,167.0 981.0,182.0 800.0,182.0 814.0,167.0" fill="#E9B52E"/>
+<text x="898.5" y="172.4" font-size="15" fill="#3B2A00" font-weight="800" text-anchor="middle">릴리스</text>
+<polygon points="985.0,152.0 1166.0,152.0 1180.0,167.0 1166.0,182.0 985.0,182.0 999.0,167.0" fill="#EE8434"/>
+<text x="1083.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">배포</text>
+<polygon points="1170.0,152.0 1351.0,152.0 1365.0,167.0 1351.0,182.0 1170.0,182.0 1184.0,167.0" fill="#DCE3EC"/>
+<text x="1268.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">운영</text>
+<polygon points="1355.0,152.0 1522.0,152.0 1536.0,167.0 1522.0,182.0 1355.0,182.0 1369.0,167.0" fill="#DCE3EC"/>
+<text x="1453.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">모니터링</text>
+<rect x="60" y="206" width="340" height="270" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="206" width="8" height="270" rx="3" fill="#2F9BB3" stroke="#2F9BB3" stroke-width="0"/>
+<text x="86" y="250" font-size="24" fill="#152A44" font-weight="800" text-anchor="start">1 PR · 리뷰</text>
+<text x="88" y="298" font-size="17" fill="#506782" font-weight="600" text-anchor="start">PR 필수 · force push 차단</text>
+<text x="88" y="336" font-size="17" fill="#506782" font-weight="600" text-anchor="start">PR 검사에는 시크릿 없음</text>
+<rect x="82" y="382" width="298" height="72" rx="12" fill="#FBEAEA" stroke="#E7B9B9" stroke-width="1"/>
+<text x="100" y="411" font-size="15" fill="#B54444" font-weight="800" text-anchor="start">중단</text>
+<text x="100" y="440" font-size="17" fill="#152A44" font-weight="700" text-anchor="start">필수 검사 실패</text>
+<polyline points="404,341 431,341" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="435" y="206" width="340" height="270" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="435" y="206" width="8" height="270" rx="3" fill="#17A673" stroke="#17A673" stroke-width="0"/>
+<text x="461" y="250" font-size="24" fill="#152A44" font-weight="800" text-anchor="start">2 빌드</text>
+<text x="463" y="298" font-size="17" fill="#506782" font-weight="600" text-anchor="start">액션 전체 SHA · permissions {}</text>
+<text x="463" y="336" font-size="17" fill="#506782" font-weight="600" text-anchor="start">OIDC build 역할로 푸시</text>
+<rect x="457" y="382" width="298" height="72" rx="12" fill="#FBEAEA" stroke="#E7B9B9" stroke-width="1"/>
+<text x="475" y="411" font-size="15" fill="#B54444" font-weight="800" text-anchor="start">중단</text>
+<text x="475" y="440" font-size="17" fill="#152A44" font-weight="700" text-anchor="start">미고정 액션 · 권한 과다</text>
+<polyline points="779,341 806,341" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="810" y="206" width="340" height="270" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="810" y="206" width="8" height="270" rx="3" fill="#8DB33A" stroke="#8DB33A" stroke-width="0"/>
+<text x="836" y="250" font-size="24" fill="#152A44" font-weight="800" text-anchor="start">3 검사</text>
+<text x="838" y="298" font-size="17" fill="#506782" font-weight="600" text-anchor="start">SAST · 비밀 값 · SBOM</text>
+<text x="838" y="336" font-size="17" fill="#506782" font-weight="600" text-anchor="start">빌드한 digest를 스캔</text>
+<rect x="832" y="382" width="298" height="72" rx="12" fill="#FBEAEA" stroke="#E7B9B9" stroke-width="1"/>
+<text x="850" y="411" font-size="15" fill="#B54444" font-weight="800" text-anchor="start">중단</text>
+<text x="850" y="440" font-size="17" fill="#152A44" font-weight="700" text-anchor="start">임계값 초과 · 결과 없음</text>
+<polyline points="1154,341 1181,341" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1185" y="206" width="340" height="270" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1185" y="206" width="8" height="270" rx="3" fill="#E9B52E" stroke="#E9B52E" stroke-width="0"/>
+<text x="1211" y="250" font-size="24" fill="#152A44" font-weight="800" text-anchor="start">4 서명 · 증명</text>
+<text x="1213" y="298" font-size="17" fill="#506782" font-weight="600" text-anchor="start">통과한 digest에만 서명</text>
+<text x="1213" y="336" font-size="17" fill="#506782" font-weight="600" text-anchor="start">SLSA 출처 증명 생성</text>
+<rect x="1207" y="382" width="298" height="72" rx="12" fill="#FBEAEA" stroke="#E7B9B9" stroke-width="1"/>
+<text x="1225" y="411" font-size="15" fill="#B54444" font-weight="800" text-anchor="start">중단</text>
+<text x="1225" y="440" font-size="17" fill="#152A44" font-weight="700" text-anchor="start">서명 · 증명 생성 실패</text>
+<rect x="60" y="524" width="340" height="270" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="524" width="8" height="270" rx="3" fill="#EE8434" stroke="#EE8434" stroke-width="0"/>
+<text x="86" y="568" font-size="24" fill="#152A44" font-weight="800" text-anchor="start">5 승인</text>
+<text x="88" y="616" font-size="17" fill="#506782" font-weight="600" text-anchor="start">prod 환경 검토자 승인</text>
+<text x="88" y="654" font-size="17" fill="#506782" font-weight="600" text-anchor="start">self-review 금지 · 예외 기한</text>
+<rect x="82" y="700" width="298" height="72" rx="12" fill="#FBEAEA" stroke="#E7B9B9" stroke-width="1"/>
+<text x="100" y="729" font-size="15" fill="#B54444" font-weight="800" text-anchor="start">중단</text>
+<text x="100" y="758" font-size="17" fill="#152A44" font-weight="700" text-anchor="start">거절 · 만료된 예외</text>
+<polyline points="404,659 431,659" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="435" y="524" width="340" height="270" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="435" y="524" width="8" height="270" rx="3" fill="#EE8434" stroke="#EE8434" stroke-width="0"/>
+<text x="461" y="568" font-size="24" fill="#152A44" font-weight="800" text-anchor="start">6 배포 전 검증</text>
+<text x="463" y="616" font-size="17" fill="#506782" font-weight="600" text-anchor="start">cosign verify 신원 지정</text>
+<text x="463" y="654" font-size="17" fill="#506782" font-weight="600" text-anchor="start">gh attestation verify</text>
+<rect x="457" y="700" width="298" height="72" rx="12" fill="#FBEAEA" stroke="#E7B9B9" stroke-width="1"/>
+<text x="475" y="729" font-size="15" fill="#B54444" font-weight="800" text-anchor="start">중단</text>
+<text x="475" y="758" font-size="17" fill="#152A44" font-weight="700" text-anchor="start">신원 · 발급자 불일치</text>
+<polyline points="779,659 806,659" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="810" y="524" width="340" height="270" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="810" y="524" width="8" height="270" rx="3" fill="#EE8434" stroke="#EE8434" stroke-width="0"/>
+<text x="836" y="568" font-size="24" fill="#152A44" font-weight="800" text-anchor="start">7 배포</text>
+<text x="838" y="616" font-size="17" fill="#506782" font-weight="600" text-anchor="start">OIDC deploy 역할</text>
+<text x="838" y="654" font-size="17" fill="#506782" font-weight="600" text-anchor="start">digest로 배포</text>
+<rect x="832" y="700" width="298" height="72" rx="12" fill="#FBEAEA" stroke="#E7B9B9" stroke-width="1"/>
+<text x="850" y="729" font-size="15" fill="#B54444" font-weight="800" text-anchor="start">중단</text>
+<text x="850" y="758" font-size="17" fill="#152A44" font-weight="700" text-anchor="start">롤아웃 실패 → 롤백</text>
+<polyline points="1154,659 1181,659" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1185" y="524" width="340" height="270" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1185" y="524" width="8" height="270" rx="3" fill="#EE8434" stroke="#EE8434" stroke-width="0"/>
+<text x="1211" y="568" font-size="24" fill="#152A44" font-weight="800" text-anchor="start">8 클러스터 입구</text>
+<text x="1213" y="616" font-size="17" fill="#506782" font-weight="600" text-anchor="start">ClusterImagePolicy</text>
+<text x="1213" y="654" font-size="17" fill="#506782" font-weight="600" text-anchor="start">warn → 거부 전환</text>
+<rect x="1207" y="700" width="298" height="72" rx="12" fill="#FBEAEA" stroke="#E7B9B9" stroke-width="1"/>
+<text x="1225" y="729" font-size="15" fill="#B54444" font-weight="800" text-anchor="start">중단</text>
+<text x="1225" y="758" font-size="17" fill="#152A44" font-weight="700" text-anchor="start">증명 없음 · 정책 미일치</text>
+<polyline points="1355,478 1355,501 230,501 230,520" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="800" y="848" font-size="17" fill="#506782" font-weight="600" text-anchor="middle">빌드 역할과 배포 역할을 나누고, 배포 역할의 OIDC sub는 environment:prod로 제한합니다 (8절)</text>
+</svg>

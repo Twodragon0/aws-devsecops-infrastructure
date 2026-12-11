@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">02</text>
+<text x="150" y="70" font-size="37" fill="#FFFFFF" font-weight="800" text-anchor="start">S3 외부 공유 조사 시퀀스</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">조회·근거 확인 → 담당자 검토 → 승인된 변경 → 재검증</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">1~6단계는 읽기 전용 조사이며, 변경은 승인 후 진행합니다.</text>
+<rect x="88" y="180" width="224" height="60" rx="10" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="200" y="218" font-size="22" fill="#2563EB" font-weight="700" text-anchor="middle">운영자</text>
+<polyline points="200,241 200,773" fill="none" stroke="#AEC0D2" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="376" y="180" width="224" height="60" rx="10" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<text x="488" y="218" font-size="19" fill="#7046B5" font-weight="700" text-anchor="middle">Access Analyzer</text>
+<polyline points="488,241 488,773" fill="none" stroke="#AEC0D2" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="670" y="180" width="224" height="60" rx="10" fill="#FFFFFF" stroke="#C87512" stroke-width="2"/>
+<text x="782" y="218" font-size="22" fill="#C87512" font-weight="700" text-anchor="middle">S3</text>
+<polyline points="782,241 782,773" fill="none" stroke="#AEC0D2" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="968" y="180" width="224" height="60" rx="10" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="1080" y="218" font-size="22" fill="#098C83" font-weight="700" text-anchor="middle">CloudTrail</text>
+<polyline points="1080,241 1080,773" fill="none" stroke="#AEC0D2" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="1268" y="180" width="224" height="60" rx="10" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<text x="1380" y="218" font-size="22" fill="#B54444" font-weight="700" text-anchor="middle">담당자</text>
+<polyline points="1380,241 1380,773" fill="none" stroke="#AEC0D2" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<text x="344.0" y="275" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">1. 외부 공유 Finding 조회</text>
+<polyline points="200,285 488,285" fill="none" stroke="#2563EB" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="344.0" y="327" font-size="17" fill="#7046B5" font-weight="700" text-anchor="middle">2. 정책상 접근 가능성 확인</text>
+<polyline points="488,337 200,337" fill="none" stroke="#7046B5" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="491.0" y="379" font-size="17" fill="#C87512" font-weight="700" text-anchor="middle">3. 버킷 정책·공개 차단 확인</text>
+<polyline points="200,389 782,389" fill="none" stroke="#C87512" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="640.0" y="431" font-size="17" fill="#098C83" font-weight="700" text-anchor="middle">4. PutBucketPolicy 이력 조회</text>
+<polyline points="200,441 1080,441" fill="none" stroke="#098C83" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="640.0" y="483" font-size="17" fill="#098C83" font-weight="700" text-anchor="middle">5. 관리 이벤트 또는 기록 공백</text>
+<polyline points="1080,493 200,493" fill="none" stroke="#098C83" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="790.0" y="535" font-size="17" fill="#B54444" font-weight="700" text-anchor="middle">6. 정책·활동·승인 근거 제출</text>
+<polyline points="200,545 1380,545" fill="none" stroke="#B54444" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="790.0" y="587" font-size="17" fill="#B54444" font-weight="700" text-anchor="middle">7. 변경 승인 또는 보류</text>
+<polyline points="1380,597 200,597" fill="none" stroke="#B54444" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="491.0" y="639" font-size="17" fill="#C87512" font-weight="700" text-anchor="middle">8. 승인된 정책 변경</text>
+<polyline points="200,649 782,649" fill="none" stroke="#C87512" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="344.0" y="691" font-size="17" fill="#7046B5" font-weight="700" text-anchor="middle">9. Finding 상태 재확인</text>
+<polyline points="200,701 488,701" fill="none" stroke="#7046B5" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="790.0" y="743" font-size="17" fill="#B54444" font-weight="700" text-anchor="middle">10. 정상 요청·비용 재검증</text>
+<polyline points="200,753 1380,753" fill="none" stroke="#B54444" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="332" y="781" width="930" height="35" rx="8" fill="#FFF4DF" stroke="#FFF4DF" stroke-width="0"/>
+<text x="797" y="806" font-size="17" fill="#754E10" font-weight="700" text-anchor="middle">객체의 실제 사용 여부는 기존 S3 데이터 이벤트 등 별도 근거로 확인</text>
+</svg>

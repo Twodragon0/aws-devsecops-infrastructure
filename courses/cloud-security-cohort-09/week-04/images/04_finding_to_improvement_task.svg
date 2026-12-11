@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">04</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">Finding에서 개선 과제 카드까지</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">검사 단위로 묶고, 위험을 평가하고, 담당자·기한·증적을 붙입니다</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">바로 조치하지 못하는 위험은 숨기지 않고 타당성 검토와 승인 이력으로 남깁니다.</text>
+<rect x="70" y="172" width="420" height="548" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="172" width="8" height="548" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="97" y="215" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">① 결과 묶기</text>
+<text x="98" y="260" font-size="18" fill="#506782" font-weight="500" text-anchor="start">검사 1개 → 인증기준 여러 개</text>
+<text x="98" y="308" font-size="18" fill="#506782" font-weight="500" text-anchor="start">예: SSH 0.0.0.0/0 허용 검사</text>
+<text x="98" y="356" font-size="18" fill="#506782" font-weight="500" text-anchor="start">→ 2.6.1 · 2.6.2 · 2.6.6 · 2.10.2</text>
+<text x="98" y="404" font-size="18" fill="#506782" font-weight="500" text-anchor="start">과제는 검사(원인) 단위</text>
+<text x="98" y="452" font-size="18" fill="#506782" font-weight="500" text-anchor="start">증적은 인증기준 단위</text>
+<text x="98" y="500" font-size="18" fill="#506782" font-weight="500" text-anchor="start">MUTED는 승인된 예외만</text>
+<rect x="530" y="172" width="540" height="548" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="530" y="172" width="8" height="548" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="557" y="215" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">② 위험 평가 (영향도 × 가능성)</text>
+<text x="662" y="319.0" font-size="17" fill="#506782" font-weight="600" text-anchor="end">높음</text>
+<rect x="682" y="268" width="114" height="88" rx="6" fill="#F5B98C" stroke="#F5B98C" stroke-width="0"/>
+<text x="739.0" y="310" font-size="26" fill="#152A44" font-weight="800" text-anchor="middle">3</text>
+<text x="739.0" y="338" font-size="16" fill="#152A44" font-weight="700" text-anchor="middle">중간</text>
+<rect x="800" y="268" width="114" height="88" rx="6" fill="#C8561E" stroke="#C8561E" stroke-width="0"/>
+<text x="857.0" y="310" font-size="26" fill="#FFFFFF" font-weight="800" text-anchor="middle">6</text>
+<text x="857.0" y="338" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">높음</text>
+<rect x="918" y="268" width="114" height="88" rx="6" fill="#C8561E" stroke="#C8561E" stroke-width="0"/>
+<text x="975.0" y="310" font-size="26" fill="#FFFFFF" font-weight="800" text-anchor="middle">9</text>
+<text x="975.0" y="338" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">높음</text>
+<text x="662" y="411.0" font-size="17" fill="#506782" font-weight="600" text-anchor="end">중간</text>
+<rect x="682" y="360" width="114" height="88" rx="6" fill="#FCE9D9" stroke="#FCE9D9" stroke-width="0"/>
+<text x="739.0" y="402" font-size="26" fill="#152A44" font-weight="800" text-anchor="middle">2</text>
+<text x="739.0" y="430" font-size="16" fill="#152A44" font-weight="700" text-anchor="middle">낮음</text>
+<rect x="800" y="360" width="114" height="88" rx="6" fill="#F5B98C" stroke="#F5B98C" stroke-width="0"/>
+<text x="857.0" y="402" font-size="26" fill="#152A44" font-weight="800" text-anchor="middle">4</text>
+<text x="857.0" y="430" font-size="16" fill="#152A44" font-weight="700" text-anchor="middle">중간</text>
+<rect x="918" y="360" width="114" height="88" rx="6" fill="#C8561E" stroke="#C8561E" stroke-width="0"/>
+<text x="975.0" y="402" font-size="26" fill="#FFFFFF" font-weight="800" text-anchor="middle">6</text>
+<text x="975.0" y="430" font-size="16" fill="#FFFFFF" font-weight="700" text-anchor="middle">높음</text>
+<text x="662" y="503.0" font-size="17" fill="#506782" font-weight="600" text-anchor="end">낮음</text>
+<rect x="682" y="452" width="114" height="88" rx="6" fill="#FCE9D9" stroke="#FCE9D9" stroke-width="0"/>
+<text x="739.0" y="494" font-size="26" fill="#152A44" font-weight="800" text-anchor="middle">1</text>
+<text x="739.0" y="522" font-size="16" fill="#152A44" font-weight="700" text-anchor="middle">낮음</text>
+<rect x="800" y="452" width="114" height="88" rx="6" fill="#FCE9D9" stroke="#FCE9D9" stroke-width="0"/>
+<text x="857.0" y="494" font-size="26" fill="#152A44" font-weight="800" text-anchor="middle">2</text>
+<text x="857.0" y="522" font-size="16" fill="#152A44" font-weight="700" text-anchor="middle">낮음</text>
+<rect x="918" y="452" width="114" height="88" rx="6" fill="#F5B98C" stroke="#F5B98C" stroke-width="0"/>
+<text x="975.0" y="494" font-size="26" fill="#152A44" font-weight="800" text-anchor="middle">3</text>
+<text x="975.0" y="522" font-size="16" fill="#152A44" font-weight="700" text-anchor="middle">중간</text>
+<text x="662" y="254" font-size="17" fill="#152A44" font-weight="700" text-anchor="end">가능성</text>
+<text x="739.0" y="568" font-size="17" fill="#506782" font-weight="600" text-anchor="middle">낮음</text>
+<text x="857.0" y="568" font-size="17" fill="#506782" font-weight="600" text-anchor="middle">중간</text>
+<text x="975.0" y="568" font-size="17" fill="#506782" font-weight="600" text-anchor="middle">높음</text>
+<text x="857.0" y="598" font-size="17" fill="#152A44" font-weight="700" text-anchor="middle">영향도 →</text>
+<text x="557" y="648" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">처리 방식: 조치 · 수용 · 이전 · 회피</text>
+<text x="557" y="684" font-size="17" fill="#506782" font-weight="600" text-anchor="start">수용은 목표 위험수준과 경영진 승인 근거가 필요합니다</text>
+<rect x="1110" y="172" width="420" height="548" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1110" y="172" width="8" height="548" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="1137" y="215" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">③ 개선 과제 카드</text>
+<text x="1138" y="260" font-size="18" fill="#506782" font-weight="500" text-anchor="start">과제ID · CheckId · 관련 항목</text>
+<text x="1138" y="308" font-size="18" fill="#506782" font-weight="500" text-anchor="start">자원 · 소유자 · 노출 경로</text>
+<text x="1138" y="356" font-size="18" fill="#506782" font-weight="500" text-anchor="start">위험도 · 처리 방식</text>
+<text x="1138" y="404" font-size="18" fill="#506782" font-weight="500" text-anchor="start">담당자 · 승인자 · 기한</text>
+<text x="1138" y="452" font-size="18" fill="#506782" font-weight="500" text-anchor="start">재점검 기준 · 증적 위치</text>
+<text x="1138" y="500" font-size="18" fill="#506782" font-weight="500" text-anchor="start">상태: 계획 → 조치 → 재점검</text>
+<rect x="92" y="620" width="376" height="76" rx="10" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="280" y="652" font-size="17" fill="#2563EB" font-weight="800" text-anchor="middle">실습 데이터: SSH 검사 FAIL 8행</text>
+<text x="280" y="680" font-size="17" fill="#2563EB" font-weight="800" text-anchor="middle">→ 개선 과제 1개 (자원 2 · 기준 4)</text>
+<rect x="1132" y="620" width="376" height="76" rx="10" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1320" y="652" font-size="17" fill="#098C83" font-weight="800" text-anchor="middle">완료 = 재점검 결과</text>
+<text x="1320" y="680" font-size="17" fill="#098C83" font-weight="800" text-anchor="middle">+ 증적 위치 + 승인 기록</text>
+<polyline points="494,446 526,446" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="1074,446 1106,446" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="70" y="742" width="1460" height="60" rx="12" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="800.0" y="779.2" font-size="20" fill="#754E10" font-weight="700" text-anchor="middle">단기간에 조치할 수 없는 취약점의 타당성 검토·승인 이력이 없으면 ISMS-P 2.11.2 결함 사례에 해당합니다</text>
+</svg>

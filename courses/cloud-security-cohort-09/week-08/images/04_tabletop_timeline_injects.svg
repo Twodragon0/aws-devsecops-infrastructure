@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="940" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">04</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">탁상 훈련 타임라인: 주입 이벤트 I1–I10</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">강의용 가정 시나리오 · 모든 값은 모의 값 · 시각은 KST (훈련일 D)</text>
+<rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">AI 요약은 가설입니다. 배치 일정과 서명 목록이라는 원본 두 개가 그 요약을 뒤집었습니다.</text>
+<polygon points="60.0,152.0 241.0,152.0 255.0,167.0 241.0,182.0 60.0,182.0" fill="#DCE3EC"/>
+<text x="158.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">계획</text>
+<polygon points="245.0,152.0 426.0,152.0 440.0,167.0 426.0,182.0 245.0,182.0 259.0,167.0" fill="#DCE3EC"/>
+<text x="343.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">개발</text>
+<polygon points="430.0,152.0 611.0,152.0 625.0,167.0 611.0,182.0 430.0,182.0 444.0,167.0" fill="#DCE3EC"/>
+<text x="528.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">빌드</text>
+<polygon points="615.0,152.0 796.0,152.0 810.0,167.0 796.0,182.0 615.0,182.0 629.0,167.0" fill="#DCE3EC"/>
+<text x="713.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">테스트</text>
+<polygon points="800.0,152.0 981.0,152.0 995.0,167.0 981.0,182.0 800.0,182.0 814.0,167.0" fill="#DCE3EC"/>
+<text x="898.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">릴리스</text>
+<polygon points="985.0,152.0 1166.0,152.0 1180.0,167.0 1166.0,182.0 985.0,182.0 999.0,167.0" fill="#DCE3EC"/>
+<text x="1083.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">배포</text>
+<polygon points="1170.0,152.0 1351.0,152.0 1365.0,167.0 1351.0,182.0 1170.0,182.0 1184.0,167.0" fill="#E0637A"/>
+<text x="1268.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">운영</text>
+<polygon points="1355.0,152.0 1522.0,152.0 1536.0,167.0 1522.0,182.0 1355.0,182.0 1369.0,167.0" fill="#C8283E"/>
+<text x="1453.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">모니터링</text>
+<text x="60" y="237" font-size="17" fill="#506782" font-weight="700" text-anchor="start">단계 (카드 위 색 띠)</text>
+<rect x="260" y="210" width="120.78" height="38" rx="19" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="320.39" y="236" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">탐지 I1–I3</text>
+<polyline points="388.78,229 414.78,229" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="424.78" y="210" width="120.78" height="38" rx="19" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<text x="485.16999999999996" y="236" font-size="17" fill="#7046B5" font-weight="700" text-anchor="middle">분류 I4–I5</text>
+<polyline points="553.56,229 579.56,229" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="589.56" y="210" width="120.78" height="38" rx="19" fill="#FFFFFF" stroke="#C87512" stroke-width="2"/>
+<text x="649.9499999999999" y="236" font-size="17" fill="#C87512" font-weight="700" text-anchor="middle">승인 I6–I7</text>
+<polyline points="718.3399999999999,229 744.3399999999999,229" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="754.3399999999999" y="210" width="160.56000000000003" height="38" rx="19" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<text x="834.6199999999999" y="236" font-size="17" fill="#B54444" font-weight="700" text-anchor="middle">판정·대응 I8–I9</text>
+<polyline points="922.9,229 948.9,229" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="958.9" y="210" width="100.04" height="38" rx="19" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="1008.92" y="236" font-size="17" fill="#098C83" font-weight="700" text-anchor="middle">복구 I10</text>
+<rect x="60" y="276" width="282" height="236" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="276" width="282" height="8" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="80" y="324" font-size="22" fill="#2563EB" font-weight="800" text-anchor="start">I1 01:58</text>
+<text x="80" y="360" font-size="16" fill="#506782" font-weight="700" text-anchor="start">감사 로그</text>
+<text x="80" y="408" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">dddd… 직접 배포</text>
+<text x="80" y="448" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">정책 warn · 경고만</text>
+<rect x="356" y="276" width="282" height="236" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="356" y="276" width="282" height="8" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="376" y="324" font-size="22" fill="#2563EB" font-weight="800" text-anchor="start">I2 02:10</text>
+<text x="376" y="360" font-size="16" fill="#506782" font-weight="700" text-anchor="start">GuardDuty Medium</text>
+<text x="376" y="408" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">새 실행 파일 실행</text>
+<text x="376" y="448" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">규칙 불일치 · 경로 없음</text>
+<rect x="652" y="276" width="282" height="236" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="652" y="276" width="282" height="8" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="672" y="324" font-size="22" fill="#2563EB" font-weight="800" text-anchor="start">I3 02:16</text>
+<text x="672" y="360" font-size="16" fill="#506782" font-weight="700" text-anchor="start">GuardDuty High</text>
+<text x="672" y="408" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">버킷 GetObject 4,800건</text>
+<text x="672" y="448" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">증거 수집 → 02:17 승인 요청</text>
+<rect x="948" y="276" width="282" height="236" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="948" y="276" width="282" height="8" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="968" y="324" font-size="22" fill="#7046B5" font-weight="800" text-anchor="start">I4 02:19</text>
+<text x="968" y="360" font-size="16" fill="#506782" font-weight="700" text-anchor="start">AI 요약</text>
+<text x="968" y="408" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">“정상 배치 · 서명 통과”</text>
+<text x="968" y="448" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">→ 원본 확인: 둘 다 틀림</text>
+<rect x="1244" y="276" width="282" height="236" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1244" y="276" width="282" height="8" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="1264" y="324" font-size="22" fill="#7046B5" font-weight="800" text-anchor="start">I5 02:24</text>
+<text x="1264" y="360" font-size="16" fill="#506782" font-weight="700" text-anchor="start">공격 시퀀스</text>
+<text x="1264" y="408" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">Critical · 실행 2건째(중복)</text>
+<text x="1264" y="448" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">사고 선언 · 지휘자 지정</text>
+<rect x="60" y="538" width="282" height="236" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="538" width="282" height="8" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="80" y="586" font-size="22" fill="#C87512" font-weight="800" text-anchor="start">I6 02:27</text>
+<text x="80" y="622" font-size="16" fill="#506782" font-weight="700" text-anchor="start">승인 검토</text>
+<text x="80" y="670" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">역할 차단 · 파드 격리</text>
+<text x="80" y="710" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">02:17 요청 · 02:47 만료</text>
+<rect x="356" y="538" width="282" height="236" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="356" y="538" width="282" height="8" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="376" y="586" font-size="22" fill="#C87512" font-weight="800" text-anchor="start">I7 02:31</text>
+<text x="376" y="622" font-size="16" fill="#506782" font-weight="700" text-anchor="start">정산 리드</text>
+<text x="376" y="670" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">“07:00 이후 차단”</text>
+<text x="376" y="710" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">의견 기록 · 지휘자 결정</text>
+<rect x="652" y="538" width="282" height="236" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="652" y="538" width="282" height="8" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="672" y="586" font-size="22" fill="#B54444" font-weight="800" text-anchor="start">I8 02:40</text>
+<text x="672" y="622" font-size="16" fill="#506782" font-weight="700" text-anchor="start">learning-dev</text>
+<text x="672" y="670" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">승인된 외부 점검</text>
+<text x="672" y="710" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">예정된 활동 · 범위 억제</text>
+<rect x="948" y="538" width="282" height="236" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="948" y="538" width="282" height="8" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="968" y="586" font-size="22" fill="#B54444" font-weight="800" text-anchor="start">I9 02:45</text>
+<text x="968" y="622" font-size="16" fill="#506782" font-weight="700" text-anchor="start">차단 실행</text>
+<text x="968" y="670" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">AccessDenied 312건</text>
+<text x="968" y="710" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">새 GetObject 0건</text>
+<rect x="1244" y="538" width="282" height="236" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1244" y="538" width="282" height="8" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="1264" y="586" font-size="22" fill="#098C83" font-weight="800" text-anchor="start">I10 03:40</text>
+<text x="1264" y="622" font-size="16" fill="#506782" font-weight="700" text-anchor="start">복구</text>
+<text x="1264" y="670" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">정상 digest eeee…</text>
+<text x="1264" y="710" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">정책 거부 · 배치 재실행</text>
+<rect x="60" y="802" width="1480" height="44" rx="12" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="800.0" y="830.48" font-size="18" fill="#754E10" font-weight="700" text-anchor="middle">기록 한 줄 = 시각 · 결정자 · 근거(이벤트 ID) · 자동화가 한 일 · 반대 의견</text>
+</svg>

@@ -1,0 +1,4 @@
+자원 ARN,계정,리전,유형,이름,소유자(Owner),환경(Environment),데이터 등급,외부 노출,Resource Explorer 검색,Config 기록,SSM 관리 노드,Inspector 대상,Prowler 점검,확인 시각,비고
+예: arn:aws:ec2:ap-northeast-2:123456789012:instance/i-0example,123456789012,ap-northeast-2,AWS::EC2::Instance,web-01,platform-team,prod,내부,ALB 경유,O,O,O,O,O,2026-11-21 10:30 KST,모의 데이터
+예: arn:aws:s3:::example-logs,123456789012,ap-northeast-2,AWS::S3::Bucket,example-logs,미지정,prod,기밀(로그),차단,O,O,해당 없음,해당 없음,O,2026-11-21 10:32 KST,모의 데이터 · Owner 태그 누락 → 개선 과제 후보
+예: arn:aws:ec2:us-east-1:123456789012:instance/i-0legacy,123456789012,us-east-1,AWS::EC2::Instance,legacy-batch,미지정,미지정,미분류,확인 필요,X(인덱스 없음),X(기록 범위 밖),X,미확인,미실행,2026-11-21 10:35 KST,모의 데이터 · 점검 범위 밖 리전 → 범위 확정 필요
