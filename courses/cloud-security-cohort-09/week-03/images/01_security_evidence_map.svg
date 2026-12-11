@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">01</text>
+<text x="150" y="70" font-size="37" fill="#FFFFFF" font-weight="800" text-anchor="start">AWS 보안: 설정에서 근거까지</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">보안 서비스가 답하는 질문을 분리해 한 장의 운영표로</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">Finding, 활동 기록, 설정 검사는 서로 다른 근거입니다.</text>
+<rect x="67" y="188" width="460" height="555" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="67" y="188" width="8" height="555" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="94" y="231" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">누가 접근할 수 있나?</text>
+<text x="95" y="276" font-size="19" fill="#506782" font-weight="500" text-anchor="start">IAM 역할·정책: 허용 범위</text>
+<text x="95" y="320" font-size="19" fill="#506782" font-weight="500" text-anchor="start">Access Analyzer: 외부 공유 가능성</text>
+<text x="95" y="364" font-size="19" fill="#506782" font-weight="500" text-anchor="start">S3: 정책·공개 접근 차단</text>
+<text x="95" y="408" font-size="19" fill="#506782" font-weight="500" text-anchor="start">기록: 자원·주체·담당자</text>
+<rect x="570" y="188" width="460" height="555" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="570" y="188" width="8" height="555" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="597" y="231" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">무슨 일이 있었나?</text>
+<text x="598" y="276" font-size="19" fill="#506782" font-weight="500" text-anchor="start">CloudTrail: 관리 API 이벤트</text>
+<text x="598" y="320" font-size="19" fill="#506782" font-weight="500" text-anchor="start">Event history: 리전별 최근 90일</text>
+<text x="598" y="364" font-size="19" fill="#506782" font-weight="500" text-anchor="start">S3 객체 접근: 데이터 이벤트 필요</text>
+<text x="598" y="408" font-size="19" fill="#506782" font-weight="500" text-anchor="start">기록: 시각·작업·로그 공백</text>
+<rect x="1073" y="188" width="460" height="555" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1073" y="188" width="8" height="555" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="1100" y="231" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">무엇을 검토하나?</text>
+<text x="1101" y="276" font-size="19" fill="#506782" font-weight="500" text-anchor="start">Security Hub CSPM: 통제 Finding</text>
+<text x="1101" y="320" font-size="19" fill="#506782" font-weight="500" text-anchor="start">Prowler: 독립 스캔 결과</text>
+<text x="1101" y="364" font-size="19" fill="#506782" font-weight="500" text-anchor="start">선택 연동: Security Hub로 전송</text>
+<text x="1101" y="408" font-size="19" fill="#506782" font-weight="500" text-anchor="start">GuardDuty: 의심 활동 Finding</text>
+<text x="1101" y="452" font-size="19" fill="#506782" font-weight="500" text-anchor="start">Inspector: 워크로드 취약점</text>
+<text x="1101" y="496" font-size="19" fill="#506782" font-weight="500" text-anchor="start">담당자: 범위·중복·오탐 검토</text>
+<text x="1101" y="540" font-size="19" fill="#506782" font-weight="500" text-anchor="start">기록: 조치·정상 동작 재검증</text>
+<rect x="91" y="572" width="412" height="114" rx="12" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="113" y="612" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">판단 기준</text>
+<text x="113" y="654" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">정책상 접근 가능성 확인</text>
+<rect x="594" y="572" width="412" height="114" rx="12" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="616" y="612" font-size="18" fill="#7046B5" font-weight="800" text-anchor="start">로그 공백</text>
+<text x="616" y="654" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">기록 없음 ≠ 접근 없음</text>
+<rect x="1097" y="572" width="412" height="114" rx="12" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1119" y="612" font-size="18" fill="#098C83" font-weight="800" text-anchor="start">운영 결정</text>
+<text x="1119" y="654" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">출처별 결과·영향 검토 후 조치</text>
+<rect x="139" y="755" width="1320" height="51" rx="10" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="800" y="789" font-size="21" fill="#754E10" font-weight="700" text-anchor="middle">Access Analyzer Finding ≠ 실제 접근 증거   |   보안 점수 ≠ 인증 충족 보증</text>
+</svg>

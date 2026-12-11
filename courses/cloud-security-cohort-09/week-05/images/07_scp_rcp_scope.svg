@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 940 780" width="940" height="780" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="940" height="780" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="940" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">07</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">SCP와 RCP는 어디에 적용될까?</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">운영 OU의 주문·정산 계정에서 정책 검토하기</text>
+<rect x="53" y="707" width="834" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="740" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="740" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">두 정책은 권한의 상한을 정합니다. 기존 IAM·리소스 정책도 함께 확인합니다.</text>
+<rect x="53" y="167" width="834" height="116" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="53" y="167" width="8" height="116" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="80" y="210" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">AWS Organizations · 운영 OU</text>
+<text x="81" y="255" font-size="23" fill="#506782" font-weight="500" text-anchor="start">주문 계정과 정산 계정의 실제 소속 및 정책 연결을 확인</text>
+<polyline points="470,287 470,321 252,321 252,349" fill="none" stroke="#506782" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="470,321 687,321 687,349" fill="none" stroke="#506782" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="53" y="354" width="399" height="213" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="53" y="354" width="8" height="213" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="80" y="397" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">SCP · 요청 주체</text>
+<text x="81" y="442" font-size="24" fill="#506782" font-weight="500" text-anchor="start">IAM 사용자·역할(root 포함)</text>
+<text x="81" y="480" font-size="24" fill="#506782" font-weight="500" text-anchor="start">주문 계정 역할의 감사 설정</text>
+<text x="81" y="518" font-size="24" fill="#506782" font-weight="500" text-anchor="start">변경 요청이 허용되는지 확인</text>
+<rect x="487" y="354" width="400" height="213" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="487" y="354" width="8" height="213" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="514" y="397" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">RCP · 접근 대상</text>
+<text x="515" y="442" font-size="24" fill="#506782" font-weight="500" text-anchor="start">지원 대상 멤버 계정 리소스</text>
+<text x="515" y="480" font-size="24" fill="#506782" font-weight="500" text-anchor="start">정산 버킷에 대한 외부 주체의</text>
+<text x="515" y="518" font-size="24" fill="#506782" font-weight="500" text-anchor="start">접근이 허용되는지 확인</text>
+<text x="53" y="614" font-size="21" fill="#506782" font-weight="700" text-anchor="start">SCP · 관리 계정의 주체와 서비스 연결 역할은 적용 범위에서 제외</text>
+<text x="53" y="651" font-size="21" fill="#506782" font-weight="700" text-anchor="start">RCP · 서비스와 작업이 RCP를 지원하는지 먼저 확인</text>
+</svg>

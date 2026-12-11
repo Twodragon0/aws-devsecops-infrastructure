@@ -1,0 +1,8 @@
+CHECK_ID;CHECK_TITLE;STATUS;MUTED;SEVERITY;RESOURCE_UID;REGION
+ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_22;Security group does not allow ingress from 0.0.0.0/0 or ::/0 to TCP port 22 (SSH);FAIL;False;high;arn:aws:ec2:ap-northeast-2:123456789012:security-group/sg-0aaa1111example;ap-northeast-2
+ec2_securitygroup_allow_ingress_from_internet_to_tcp_port_22;Security group does not allow ingress from 0.0.0.0/0 or ::/0 to TCP port 22 (SSH);FAIL;False;high;arn:aws:ec2:ap-northeast-2:123456789012:security-group/sg-0bbb2222example;ap-northeast-2
+cloudtrail_s3_dataevents_read_enabled;CloudTrail trail records S3 object-level read events for all S3 buckets;FAIL;False;low;arn:aws:cloudtrail:ap-northeast-2:123456789012:trail;ap-northeast-2
+organizations_tags_policies_enabled_and_attached;AWS Organization has tag policies enabled and attached;FAIL;False;low;arn:aws:organizations::123456789012:organization/o-example;ap-northeast-2
+s3_bucket_level_public_access_block;S3 bucket has Block Public Access with IgnorePublicAcls and RestrictPublicBuckets enabled at bucket or account level;FAIL;True;high;arn:aws:s3:::example-static-site;ap-northeast-2
+iam_root_mfa_enabled;Root account has MFA enabled;PASS;False;critical;arn:aws:iam::123456789012:root;ap-northeast-2
+inspector2_is_enabled;Inspector2 is enabled for Amazon EC2 instances, ECR container images, Lambda functions, and Lambda code;PASS;False;medium;arn:aws:inspector2:ap-northeast-2:123456789012:inspector2;ap-northeast-2

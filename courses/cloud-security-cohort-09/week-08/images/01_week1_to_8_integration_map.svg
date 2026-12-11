@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">01</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">1~8주차 통합 지도: 일곱 주의 산출물이 설계서 한 장으로</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">경계 → 아키텍처 → 운영표 → 개선 과제 → 계정·로그 → 런타임 → 파이프라인 → 운영 자동화</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">마지막 주는 새 도구가 아니라 지난 산출물 사이의 연결(누가, 얼마나 기다리나)을 채웁니다.</text>
+<rect x="60" y="170" width="196" height="400" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="170" width="8" height="400" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="87" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">1주차</text>
+<text x="88" y="258" font-size="19" fill="#506782" font-weight="500" text-anchor="start">네트워크와</text>
+<text x="88" y="292" font-size="19" fill="#506782" font-weight="500" text-anchor="start">신뢰 경계</text>
+<rect x="74" y="314" width="168" height="2" rx="0" fill="#D7E2EF" stroke="#D7E2EF" stroke-width="0"/>
+<text x="82" y="352" font-size="16" fill="#2563EB" font-weight="800" text-anchor="start">설계서에 넣을 것</text>
+<text x="82" y="394" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">진입점·인증</text>
+<text x="82" y="428" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">경계·격리선</text>
+<rect x="82" y="508" width="120.30000000000003" height="38" rx="19" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="142.15" y="534" font-size="15" fill="#2563EB" font-weight="700" text-anchor="middle">티스토리 712</text>
+<polyline points="158,574 158,604" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="273" y="170" width="196" height="400" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="273" y="170" width="8" height="400" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="300" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">2주차</text>
+<text x="301" y="258" font-size="19" fill="#506782" font-weight="500" text-anchor="start">AWS</text>
+<text x="301" y="292" font-size="19" fill="#506782" font-weight="500" text-anchor="start">아키텍처</text>
+<rect x="287" y="314" width="168" height="2" rx="0" fill="#D7E2EF" stroke="#D7E2EF" stroke-width="0"/>
+<text x="295" y="352" font-size="16" fill="#098C83" font-weight="800" text-anchor="start">설계서에 넣을 것</text>
+<text x="295" y="394" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">역할·S3·탐지</text>
+<text x="295" y="428" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">출처 주소록</text>
+<rect x="295" y="508" width="120.30000000000003" height="38" rx="19" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="355.15000000000003" y="534" font-size="15" fill="#098C83" font-weight="700" text-anchor="middle">티스토리 713</text>
+<polyline points="371,574 371,604" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="486" y="170" width="196" height="400" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="486" y="170" width="8" height="400" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="513" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">3주차</text>
+<text x="514" y="258" font-size="19" fill="#506782" font-weight="500" text-anchor="start">보안·FinOps</text>
+<text x="514" y="292" font-size="19" fill="#506782" font-weight="500" text-anchor="start">운영표</text>
+<rect x="500" y="314" width="168" height="2" rx="0" fill="#D7E2EF" stroke="#D7E2EF" stroke-width="0"/>
+<text x="508" y="352" font-size="16" fill="#C87512" font-weight="800" text-anchor="start">설계서에 넣을 것</text>
+<text x="508" y="394" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">탐지·로그</text>
+<text x="508" y="428" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">비용 담당</text>
+<rect x="508" y="508" width="120.30000000000003" height="38" rx="19" fill="#FFFFFF" stroke="#C87512" stroke-width="2"/>
+<text x="568.15" y="534" font-size="15" fill="#C87512" font-weight="700" text-anchor="middle">티스토리 714</text>
+<polyline points="584,574 584,604" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="699" y="170" width="196" height="400" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="699" y="170" width="8" height="400" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="726" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">4주차</text>
+<text x="727" y="258" font-size="19" fill="#506782" font-weight="500" text-anchor="start">개선 과제와</text>
+<text x="727" y="292" font-size="19" fill="#506782" font-weight="500" text-anchor="start">증적</text>
+<rect x="713" y="314" width="168" height="2" rx="0" fill="#D7E2EF" stroke="#D7E2EF" stroke-width="0"/>
+<text x="721" y="352" font-size="16" fill="#7046B5" font-weight="800" text-anchor="start">설계서에 넣을 것</text>
+<text x="721" y="394" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">W4-001</text>
+<text x="721" y="428" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">W4-002 카드</text>
+<rect x="721" y="508" width="120.30000000000003" height="38" rx="19" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<text x="781.15" y="534" font-size="15" fill="#7046B5" font-weight="700" text-anchor="middle">티스토리 715</text>
+<polyline points="797,574 797,604" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="912" y="170" width="196" height="400" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="912" y="170" width="8" height="400" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="939" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">5주차</text>
+<text x="940" y="258" font-size="19" fill="#506782" font-weight="500" text-anchor="start">계정·로그</text>
+<text x="940" y="292" font-size="19" fill="#506782" font-weight="500" text-anchor="start">기준</text>
+<rect x="926" y="314" width="168" height="2" rx="0" fill="#D7E2EF" stroke="#D7E2EF" stroke-width="0"/>
+<text x="934" y="352" font-size="16" fill="#B54444" font-weight="800" text-anchor="start">설계서에 넣을 것</text>
+<text x="934" y="394" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">W5-001</text>
+<text x="934" y="428" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">중앙 로그</text>
+<rect x="934" y="508" width="120.30000000000003" height="38" rx="19" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<text x="994.15" y="534" font-size="15" fill="#B54444" font-weight="700" text-anchor="middle">티스토리 716</text>
+<polyline points="1010,574 1010,604" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1125" y="170" width="196" height="400" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1125" y="170" width="8" height="400" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="1152" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">6주차</text>
+<text x="1153" y="258" font-size="19" fill="#506782" font-weight="500" text-anchor="start">컨테이너</text>
+<text x="1153" y="292" font-size="19" fill="#506782" font-weight="500" text-anchor="start">런타임 보안</text>
+<rect x="1139" y="314" width="168" height="2" rx="0" fill="#D7E2EF" stroke="#D7E2EF" stroke-width="0"/>
+<text x="1147" y="352" font-size="16" fill="#B54444" font-weight="800" text-anchor="start">설계서에 넣을 것</text>
+<text x="1147" y="394" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">W6-001</text>
+<text x="1147" y="428" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">격리·보존 순서</text>
+<rect x="1147" y="508" width="120.30000000000003" height="38" rx="19" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<text x="1207.15" y="534" font-size="15" fill="#B54444" font-weight="700" text-anchor="middle">티스토리 717</text>
+<polyline points="1223,574 1223,604" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1338" y="170" width="196" height="400" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1338" y="170" width="8" height="400" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="1365" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">7주차</text>
+<text x="1366" y="258" font-size="19" fill="#506782" font-weight="500" text-anchor="start">파이프라인과</text>
+<text x="1366" y="292" font-size="19" fill="#506782" font-weight="500" text-anchor="start">공급망 무결성</text>
+<rect x="1352" y="314" width="168" height="2" rx="0" fill="#D7E2EF" stroke="#D7E2EF" stroke-width="0"/>
+<text x="1360" y="352" font-size="16" fill="#B54444" font-weight="800" text-anchor="start">설계서에 넣을 것</text>
+<text x="1360" y="394" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">W7-001</text>
+<text x="1360" y="428" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">게이트·정상 digest</text>
+<rect x="1360" y="508" width="120.30000000000003" height="38" rx="19" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<text x="1420.15" y="534" font-size="15" fill="#B54444" font-weight="700" text-anchor="middle">티스토리 718</text>
+<polyline points="1436,574 1436,604" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="60" y="610" width="1480" height="186" rx="18" fill="#FDF3F3" stroke="#B54444" stroke-width="2"/>
+<text x="84" y="652" font-size="23" fill="#B54444" font-weight="800" text-anchor="start">8주차 W8-001: 보안 운영 자동화와 통합 설계 (이번 글)</text>
+<rect x="84" y="676" width="340" height="100" rx="12" fill="#FFFFFF" stroke="#E7B9B9" stroke-width="1"/>
+<text x="102" y="714" font-size="19" fill="#152A44" font-weight="800" text-anchor="start">① 통합 보안 설계서</text>
+<text x="102" y="752" font-size="15" fill="#506782" font-weight="600" text-anchor="start">층별 통제 · 로그 · 담당 · 근거</text>
+<polyline points="426,726 444,726" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="448" y="676" width="340" height="100" rx="12" fill="#FFFFFF" stroke="#E7B9B9" stroke-width="1"/>
+<text x="466" y="714" font-size="19" fill="#152A44" font-weight="800" text-anchor="start">② 자동화와 승인 경계</text>
+<text x="466" y="752" font-size="15" fill="#506782" font-weight="600" text-anchor="start">자동 · 승인 후 자동 · 사람만</text>
+<polyline points="790,726 808,726" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="812" y="676" width="340" height="100" rx="12" fill="#FFFFFF" stroke="#E7B9B9" stroke-width="1"/>
+<text x="830" y="714" font-size="19" fill="#152A44" font-weight="800" text-anchor="start">③ 탁상 훈련 기록</text>
+<text x="830" y="752" font-size="15" fill="#506782" font-weight="600" text-anchor="start">탐지 → 분류 → 승인 → 대응 → 복구</text>
+<polyline points="1154,726 1172,726" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1176" y="676" width="340" height="100" rx="12" fill="#FFFFFF" stroke="#E7B9B9" stroke-width="1"/>
+<text x="1194" y="714" font-size="19" fill="#152A44" font-weight="800" text-anchor="start">④ 후속 개선 계획</text>
+<text x="1194" y="752" font-size="15" fill="#506782" font-weight="600" text-anchor="start">우선순위 · 담당 · 비용 · 남은 위험</text>
+</svg>

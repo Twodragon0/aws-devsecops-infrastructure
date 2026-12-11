@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">09</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">Pod · Deployment · ReplicaSet · 레이블: 자가 복구와 분리</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">실습 B 실측 이름 그대로 · ReplicaSet은 레이블 셀렉터로 Pod 수를 맞춥니다</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">레이블을 바꾼 Pod는 남고 대체 Pod가 생깁니다. 격리 런북의 셀렉터 레이블 변경이 이 원리입니다.</text>
+<rect x="60" y="168" width="330" height="120" rx="14" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="168" width="8" height="120" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="86" y="208" font-size="22" fill="#2563EB" font-weight="800" text-anchor="start">Deployment</text>
+<text x="86" y="240" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">hello-web · replicas: 2</text>
+<text x="86" y="268" font-size="15" fill="#506782" font-weight="600" text-anchor="start">버전 관리 · 롤링 업데이트</text>
+<polyline points="225,292 225,316" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="60" y="320" width="330" height="148" rx="14" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="320" width="8" height="148" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="86" y="360" font-size="22" fill="#098C83" font-weight="800" text-anchor="start">ReplicaSet</text>
+<text x="86" y="394" font-size="16" fill="#152A44" font-weight="700" text-anchor="start">selector: app=hello-web</text>
+<text x="86" y="424" font-size="15" fill="#506782" font-weight="600" text-anchor="start">이 레이블의 Pod가 2개가</text>
+<text x="86" y="450" font-size="15" fill="#506782" font-weight="600" text-anchor="start">되도록 만들거나 지움</text>
+<polyline points="394,394 424,394" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="430" y="168" width="352" height="336" rx="14" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="606" y="204" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">1  적용 직후</text>
+<rect x="441" y="222" width="330" height="82" rx="12" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="459" y="256" font-size="15" fill="#152A44" font-weight="800" text-anchor="start">hello-web-df5b5955b-km4g9</text>
+<text x="459" y="286" font-size="15" fill="#098C83" font-weight="700" text-anchor="start">app=hello-web</text>
+<rect x="441" y="314" width="330" height="82" rx="12" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="459" y="348" font-size="15" fill="#152A44" font-weight="800" text-anchor="start">hello-web-df5b5955b-n6p6h</text>
+<text x="459" y="378" font-size="15" fill="#098C83" font-weight="700" text-anchor="start">app=hello-web</text>
+<polyline points="784,336 800,336" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="802" y="168" width="352" height="336" rx="14" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="978" y="204" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">2  km4g9 삭제</text>
+<rect x="813" y="222" width="330" height="82" rx="12" fill="#FBEAEA" stroke="#B54444" stroke-width="2"/>
+<text x="831" y="256" font-size="15" fill="#B54444" font-weight="800" text-anchor="start">hello-web-df5b5955b-km4g9</text>
+<text x="831" y="286" font-size="15" fill="#B54444" font-weight="700" text-anchor="start">삭제됨</text>
+<text x="1125" y="256" font-size="14" fill="#B54444" font-weight="800" text-anchor="end">delete</text>
+<rect x="813" y="314" width="330" height="82" rx="12" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="831" y="348" font-size="15" fill="#152A44" font-weight="800" text-anchor="start">hello-web-df5b5955b-n6p6h</text>
+<text x="831" y="378" font-size="15" fill="#098C83" font-weight="700" text-anchor="start">app=hello-web</text>
+<rect x="813" y="406" width="330" height="82" rx="12" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="831" y="440" font-size="15" fill="#152A44" font-weight="800" text-anchor="start">hello-web-df5b5955b-fk94d</text>
+<text x="831" y="470" font-size="15" fill="#098C83" font-weight="700" text-anchor="start">app=hello-web</text>
+<text x="1125" y="440" font-size="14" fill="#098C83" font-weight="800" text-anchor="end">새로 1s</text>
+<polyline points="1156,336 1172,336" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1174" y="168" width="352" height="336" rx="14" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1350" y="204" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">3  fk94d 레이블 변경</text>
+<rect x="1185" y="222" width="330" height="82" rx="12" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<text x="1203" y="256" font-size="15" fill="#152A44" font-weight="800" text-anchor="start">hello-web-df5b5955b-fk94d</text>
+<text x="1203" y="286" font-size="15" fill="#7046B5" font-weight="700" text-anchor="start">app=hello-web-debug</text>
+<text x="1497" y="256" font-size="14" fill="#7046B5" font-weight="800" text-anchor="end">분리됨</text>
+<rect x="1185" y="314" width="330" height="82" rx="12" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="1203" y="348" font-size="15" fill="#152A44" font-weight="800" text-anchor="start">hello-web-df5b5955b-n6p6h</text>
+<text x="1203" y="378" font-size="15" fill="#098C83" font-weight="700" text-anchor="start">app=hello-web</text>
+<rect x="1185" y="406" width="330" height="82" rx="12" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="1203" y="440" font-size="15" fill="#152A44" font-weight="800" text-anchor="start">hello-web-df5b5955b-md67f</text>
+<text x="1203" y="470" font-size="15" fill="#098C83" font-weight="700" text-anchor="start">app=hello-web</text>
+<text x="1497" y="440" font-size="14" fill="#098C83" font-weight="800" text-anchor="end">새로 4s</text>
+<text x="985" y="532" font-size="17" fill="#7046B5" font-weight="800" text-anchor="middle">3에서 분리된 Pod는 증거와 함께 남아 조사하고, 서비스는 대체 Pod가 이어 갑니다</text>
+<rect x="60" y="552" width="700" height="252" rx="14" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<text x="84" y="592" font-size="21" fill="#152A44" font-weight="800" text-anchor="start">Pod 단계(phase)</text>
+<rect x="84" y="614" width="98.34" height="38" rx="19" fill="#FFFFFF" stroke="#C87512" stroke-width="2"/>
+<text x="133.17000000000002" y="640" font-size="17" fill="#C87512" font-weight="700" text-anchor="middle">Pending</text>
+<polyline points="186.34,633 206.34,633" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="212.34" y="614" width="98.34" height="38" rx="19" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="261.51" y="640" font-size="17" fill="#098C83" font-weight="700" text-anchor="middle">Running</text>
+<polyline points="314.68,633 334.68,633" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="340.68" y="614" width="117.38000000000001" height="38" rx="19" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="399.37" y="640" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">Succeeded</text>
+<text x="492.06" y="640" font-size="16" fill="#506782" font-weight="700" text-anchor="middle">또는</text>
+<rect x="526.06" y="614" width="88.82000000000001" height="38" rx="19" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<text x="570.4699999999999" y="640" font-size="17" fill="#B54444" font-weight="700" text-anchor="middle">Failed</text>
+<text x="84" y="698" font-size="16" fill="#506782" font-weight="600" text-anchor="start">Unknown: 노드와 통신이 안 될 때</text>
+<text x="84" y="736" font-size="17" fill="#152A44" font-weight="800" text-anchor="start">STATUS 열은 단계가 아닙니다</text>
+<text x="84" y="770" font-size="16" fill="#506782" font-weight="600" text-anchor="start">ImagePullBackOff · CrashLoopBackOff는 표시용 값</text>
+<rect x="790" y="552" width="750" height="252" rx="14" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<text x="814" y="592" font-size="21" fill="#152A44" font-weight="800" text-anchor="start">자주 만나는 오류와 읽을 곳 (실측)</text>
+<rect x="814" y="612" width="702" height="82" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="834" y="646" font-size="18" fill="#C87512" font-weight="800" text-anchor="start">ImagePullBackOff</text>
+<text x="1070" y="646" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">단계 Pending · Events: not found</text>
+<text x="1070" y="676" font-size="15" fill="#506782" font-weight="600" text-anchor="start">→ 이미지 이름 · 태그 · 인증</text>
+<rect x="814" y="706" width="702" height="82" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="834" y="740" font-size="18" fill="#B54444" font-weight="800" text-anchor="start">CrashLoopBackOff</text>
+<text x="1070" y="740" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">단계 Running · Exit Code 1</text>
+<text x="1070" y="770" font-size="15" fill="#506782" font-weight="600" text-anchor="start">→ Last State · kubectl logs</text>
+</svg>

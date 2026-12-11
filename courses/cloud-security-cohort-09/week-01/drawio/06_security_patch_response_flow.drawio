@@ -1,0 +1,67 @@
+<mxfile host="app.diagrams.net" modified="2026-10-13T14:00:00.000Z" agent="Mozilla/5.0" version="21.0.0" type="device">
+  <diagram id="diag_06_patch" name="Security_Patch_Response_Flow">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="400" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="보안 담당자를 위한 긴급 보안 취약점 대응 5단계 표준 프로세스" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=22;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="50" y="25" width="1100" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="KISA 보호나라 긴급 취약점(네트워크 장비 RCE, 엔드포인트 S/W 등) 발령 시 엔터프라이즈 조치 절차" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=13;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="50" y="60" width="1100" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="s1" value="1단계: 위협 인지 및 수집
+
+• KISA 보호나라 보안공지 확인
+• CVE 식별자 및 CVSS 점수 분석
+• 공격 벡터 (PoC 공개 여부 확인)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=1.5;fontColor=#1E40AF;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="50" y="105" width="205" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="s2" value="2단계: 인프라 자산 식별
+
+• 조직 내 취약 버전 장비 전수 조사
+• 외부 인터넷 노출 여부 점검 (Shodan)
+• 영향받는 호스트 및 인스턴스 리스트업" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=1.5;fontColor=#1E40AF;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="275" y="105" width="205" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="s3" value="3단계: 긴급 임시 완화 조치
+
+• 관리자 콘솔 사설망/VPN 제한
+• WAF 룰셋 긴급 차단 룰 적용
+• 불필요한 공인 IP 바인딩 해제" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;strokeWidth=1.5;fontColor=#92400E;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="500" y="105" width="205" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="s4" value="4단계: 패치 검증 및 배포
+
+• 스테이징 환경에서 호환성 테스트
+• 백업 및 롤백 플랜 사전 수립
+• 승인된 정기/긴급 점검시간 펌웨어 업데이트" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.5;fontColor=#14532D;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="725" y="105" width="205" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="s5" value="5단계: 사후 점검 및 재발 방지
+
+• 패치 적용 버전 재검증 및 스캔
+• 침해 흔적(IoC) 로그 역추적
+• 자산 관리 DB 및 보안 정책 갱신" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#94A3B8;strokeWidth=1.5;fontColor=#334155;fontSize=11;align=left;spacingLeft=10;" vertex="1" parent="1">
+          <mxGeometry x="945" y="105" width="205" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="es1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#3B82F6;strokeWidth=2;endArrow=classic;endFill=1;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#3B82F6;strokeWidth=2;endArrow=classic;endFill=1;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#F59E0B;strokeWidth=2;endArrow=classic;endFill=1;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="es4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#16A34A;strokeWidth=2;endArrow=classic;endFill=1;" edge="1" parent="1" source="s4" target="s5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="box_case" value="🚨 최근 핵심 주의 사례: 1) 네트워크 장비(Fortinet 등) 관리자 콘솔 원격코드실행(RCE) 취약점 ➔ 펌웨어 최신화 및 접근 IP 화이트리스트 필수
+2) PC 보안 모듈(AnySign 등) 구버전 취약점 ➔ 사내 엔드포인트 PC 전수 점검 및 미사용 잔존 모듈 즉시 삭제" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;strokeWidth=1.5;fontColor=#991B1B;fontSize=11;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="50" y="270" width="1100" height="65" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">02</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">자산 식별: 점검 범위는 자산 목록이 정한다</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">계정·리전 → 클라우드 리소스 → 워크로드 내부를 따로 확인합니다</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">자산 목록에 없는 자원은 어떤 도구에서도 PASS도 FAIL도 받지 못합니다.</text>
+<rect x="70" y="172" width="464" height="400" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="172" width="8" height="400" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="97" y="215" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">계정·리전 범위</text>
+<text x="98" y="260" font-size="19" fill="#506782" font-weight="500" text-anchor="start">Organizations 계정·OU 목록</text>
+<text x="98" y="310" font-size="19" fill="#506782" font-weight="500" text-anchor="start">활성·옵트인 리전 목록</text>
+<text x="98" y="360" font-size="19" fill="#506782" font-weight="500" text-anchor="start">Control Tower 등록 상태</text>
+<text x="98" y="410" font-size="19" fill="#506782" font-weight="500" text-anchor="start">점검 제외 계정의 사유·승인</text>
+<rect x="568" y="172" width="464" height="400" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="568" y="172" width="8" height="400" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="595" y="215" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">클라우드 리소스</text>
+<text x="596" y="260" font-size="19" fill="#506782" font-weight="500" text-anchor="start">Resource Explorer 검색·태그</text>
+<text x="596" y="310" font-size="19" fill="#506782" font-weight="500" text-anchor="start">Config 리소스 인벤토리</text>
+<text x="596" y="360" font-size="19" fill="#506782" font-weight="500" text-anchor="start">Config 고급 쿼리·집계기</text>
+<text x="596" y="410" font-size="19" fill="#506782" font-weight="500" text-anchor="start">태그: Owner · Environment</text>
+<rect x="1066" y="172" width="464" height="400" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1066" y="172" width="8" height="400" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="1093" y="215" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">워크로드 내부</text>
+<text x="1094" y="260" font-size="19" fill="#506782" font-weight="500" text-anchor="start">SSM Inventory 설치 SW</text>
+<text x="1094" y="310" font-size="19" fill="#506782" font-weight="500" text-anchor="start">Inspector 패키지·이미지</text>
+<text x="1094" y="360" font-size="19" fill="#506782" font-weight="500" text-anchor="start">관리 노드 수 ↔ 전체 EC2</text>
+<text x="1094" y="410" font-size="19" fill="#506782" font-weight="500" text-anchor="start">에이전트 없는 사각지대</text>
+<rect x="92" y="492" width="420" height="56" rx="10" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="302" y="528" font-size="19" fill="#2563EB" font-weight="800" text-anchor="middle">질문: 모든 계정·리전을 보고 있나?</text>
+<rect x="590" y="492" width="420" height="56" rx="10" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="800" y="528" font-size="19" fill="#098C83" font-weight="800" text-anchor="middle">질문: 인덱스·기록 범위 밖은 없나?</text>
+<rect x="1088" y="492" width="420" height="56" rx="10" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1298" y="528" font-size="19" fill="#7046B5" font-weight="800" text-anchor="middle">질문: 관리 노드가 아닌 서버는?</text>
+<polyline points="538,372 564,372" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="1036,372 1062,372" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="70" y="598" width="1460" height="122" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<text x="100" y="640" font-size="22" fill="#152A44" font-weight="800" text-anchor="start">자산 목록에 남길 필드</text>
+<rect x="100" y="660" width="107.76" height="38" rx="19" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="153.88" y="686" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">자원 ARN</text>
+<rect x="221.76" y="660" width="108.12" height="38" rx="19" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="275.82" y="686" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">계정·리전</text>
+<rect x="343.88" y="660" width="84.0" height="38" rx="19" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="385.88" y="686" font-size="18" fill="#098C83" font-weight="700" text-anchor="middle">소유자</text>
+<rect x="441.88" y="660" width="66.0" height="38" rx="19" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="474.88" y="686" font-size="18" fill="#098C83" font-weight="700" text-anchor="middle">환경</text>
+<rect x="521.88" y="660" width="126.12" height="38" rx="19" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<text x="584.94" y="686" font-size="18" fill="#7046B5" font-weight="700" text-anchor="middle">데이터 등급</text>
+<rect x="662.0" y="660" width="108.12" height="38" rx="19" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<text x="716.06" y="686" font-size="18" fill="#B54444" font-weight="700" text-anchor="middle">외부 노출</text>
+<rect x="784.12" y="660" width="186.24" height="38" rx="19" fill="#FFFFFF" stroke="#C87512" stroke-width="2"/>
+<text x="877.24" y="686" font-size="18" fill="#C87512" font-weight="700" text-anchor="middle">점검 도구 커버리지</text>
+<rect x="984.36" y="660" width="108.12" height="38" rx="19" fill="#FFFFFF" stroke="#506782" stroke-width="2"/>
+<text x="1038.42" y="686" font-size="18" fill="#506782" font-weight="700" text-anchor="middle">확인 시각</text>
+<rect x="70" y="742" width="1460" height="60" rx="12" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="800.0" y="779.2" font-size="20" fill="#754E10" font-weight="700" text-anchor="middle">ISMS-P 1.2.1 결함 사례: 온프레미스는 식별했지만 클라우드 등 외부 위탁 IT 서비스의 자산 식별이 누락된 경우</text>
+</svg>

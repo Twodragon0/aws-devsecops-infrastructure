@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">10</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">멀티 계정 감사 로그 구성도</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">번호 순서대로 설명합니다 · 계정·버킷 이름은 수업용 가상 값 · (선택)은 선택 구성</text>
+<rect x="53" y="927" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="960" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="960" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">정책(②)은 위에서 아래로, 로그(③④)는 계정에서 로그 아카이브로, 탐지(⑤⑥)는 아카이브에서 SIEM으로 흐릅니다.</text>
+<rect x="70" y="172" width="230" height="132" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="172" width="8" height="132" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="97" y="215" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">외부 IdP</text>
+<text x="98" y="260" font-size="17" fill="#506782" font-weight="500" text-anchor="start">예: Okta</text>
+<text x="98" y="288" font-size="17" fill="#506782" font-weight="500" text-anchor="start">SAML · SCIM</text>
+<rect x="70" y="330" width="230" height="540" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<text x="90" y="368" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">범례</text>
+<rect x="86" y="388" width="28" height="28" rx="14" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="100" y="407.88" font-size="16.099999999999998" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+<text x="124" y="408" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">IdP → Identity</text>
+<text x="124" y="432" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">Center 연동</text>
+<rect x="86" y="466" width="28" height="28" rx="14" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="100" y="485.88" font-size="16.099999999999998" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<text x="124" y="486" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">OU(보안 OU 포함)에</text>
+<text x="124" y="510" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">SCP · RCP 부착</text>
+<rect x="86" y="544" width="28" height="28" rx="14" fill="#7046B5" stroke="#FFFFFF" stroke-width="2"/>
+<text x="100" y="563.88" font-size="16.099999999999998" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+<text x="124" y="564" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">조직 추적 → 로그 보관</text>
+<rect x="86" y="598" width="28" height="28" rx="14" fill="#C87512" stroke="#FFFFFF" stroke-width="2"/>
+<text x="100" y="617.88" font-size="16.099999999999998" fill="#FFFFFF" font-weight="800" text-anchor="middle">4</text>
+<text x="124" y="618" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">계정 자체 추적</text>
+<text x="124" y="642" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">(데이터 이벤트) → 보관</text>
+<rect x="86" y="676" width="28" height="28" rx="14" fill="#098C83" stroke="#FFFFFF" stroke-width="2"/>
+<text x="100" y="695.88" font-size="16.099999999999998" fill="#FFFFFF" font-weight="800" text-anchor="middle">5</text>
+<text x="124" y="696" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">S3 → SNS → SQS</text>
+<text x="124" y="720" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">→ Splunk</text>
+<rect x="86" y="754" width="28" height="28" rx="14" fill="#7046B5" stroke="#FFFFFF" stroke-width="2"/>
+<text x="100" y="773.88" font-size="16.099999999999998" fill="#FFFFFF" font-weight="800" text-anchor="middle">6</text>
+<text x="124" y="774" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">S3 → Datadog</text>
+<text x="124" y="798" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">(Forwarder·자동 구독)</text>
+<rect x="86" y="832" width="28" height="28" rx="14" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="100" y="851.88" font-size="16.099999999999998" fill="#FFFFFF" font-weight="800" text-anchor="middle">7</text>
+<text x="124" y="852" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">경보 → 보안 당번</text>
+<rect x="330" y="160" width="840" height="720" rx="18" fill="#FBFCFE" stroke="#506782" stroke-width="2"/>
+<text x="352" y="192" font-size="20" fill="#506782" font-weight="800" text-anchor="start">AWS Organizations 루트</text>
+<rect x="350" y="208" width="800" height="116" rx="14" fill="#FFFFFF" stroke="#152A44" stroke-width="2"/>
+<text x="372" y="244" font-size="22" fill="#152A44" font-weight="800" text-anchor="start">관리 계정</text>
+<rect x="372" y="266" width="148.08000000000004" height="38" rx="19" fill="#FFFFFF" stroke="#152A44" stroke-width="2"/>
+<text x="446.04" y="292" font-size="16" fill="#152A44" font-weight="700" text-anchor="middle">Organizations</text>
+<rect x="530.08" y="266" width="146.16000000000003" height="38" rx="19" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="603.1600000000001" y="292" font-size="16" fill="#2563EB" font-weight="700" text-anchor="middle">Control Tower</text>
+<rect x="686.24" y="266" width="201.20000000000007" height="38" rx="19" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="786.84" y="292" font-size="16" fill="#2563EB" font-weight="700" text-anchor="middle">IAM Identity Center</text>
+<rect x="897.44" y="266" width="136.88" height="38" rx="19" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<text x="965.8800000000001" y="292" font-size="16" fill="#7046B5" font-weight="700" text-anchor="middle">조직 추적 생성</text>
+<rect x="350" y="372" width="200" height="492" rx="14" fill="#FFFFFF" stroke="#C87512" stroke-width="2"/>
+<text x="366" y="404" font-size="19" fill="#C87512" font-weight="800" text-anchor="start">Sandbox OU</text>
+<rect x="366" y="416" width="84" height="26" rx="13" fill="#FBEAEA" stroke="#B54444" stroke-width="1"/>
+<text x="408" y="434" font-size="13" fill="#B54444" font-weight="800" text-anchor="middle">SCP·RCP</text>
+<rect x="570" y="372" width="280" height="492" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="586" y="404" font-size="19" fill="#2563EB" font-weight="800" text-anchor="start">Workloads OU</text>
+<rect x="586" y="416" width="84" height="26" rx="13" fill="#FBEAEA" stroke="#B54444" stroke-width="1"/>
+<text x="628" y="434" font-size="13" fill="#B54444" font-weight="800" text-anchor="middle">SCP·RCP</text>
+<rect x="870" y="372" width="280" height="492" rx="14" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<text x="886" y="404" font-size="19" fill="#7046B5" font-weight="800" text-anchor="start">Security OU</text>
+<rect x="886" y="416" width="84" height="26" rx="13" fill="#FBEAEA" stroke="#B54444" stroke-width="1"/>
+<text x="928" y="434" font-size="13" fill="#B54444" font-weight="800" text-anchor="middle">SCP·RCP</text>
+<rect x="366" y="460" width="168" height="120" rx="10" fill="#FFF8F1" stroke="#C87512" stroke-width="1"/>
+<text x="380" y="492" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">learning-dev</text>
+<text x="380" y="522" font-size="14" fill="#506782" font-weight="600" text-anchor="start">실습 계정</text>
+<text x="380" y="548" font-size="14" fill="#506782" font-weight="600" text-anchor="start">자체 추적</text>
+<rect x="586" y="460" width="248" height="130" rx="10" fill="#EFF5FF" stroke="#2563EB" stroke-width="1"/>
+<text x="602" y="494" font-size="18" fill="#152A44" font-weight="800" text-anchor="start">주문 계정</text>
+<text x="602" y="526" font-size="14" fill="#506782" font-weight="600" text-anchor="start">CloudTrail 자체 추적</text>
+<text x="602" y="554" font-size="14" fill="#098C83" font-weight="700" text-anchor="start">선택자: 주문 버킷 포함</text>
+<rect x="586" y="610" width="248" height="130" rx="10" fill="#EFF5FF" stroke="#2563EB" stroke-width="1"/>
+<text x="602" y="644" font-size="18" fill="#152A44" font-weight="800" text-anchor="start">정산 계정</text>
+<text x="602" y="676" font-size="14" fill="#506782" font-weight="600" text-anchor="start">CloudTrail 자체 추적</text>
+<text x="602" y="704" font-size="14" fill="#B54444" font-weight="700" text-anchor="start">선택자: 정산 버킷 누락</text>
+<text x="586" y="784" font-size="14" fill="#506782" font-weight="600" text-anchor="start">강의 실습: learning-prod</text>
+<rect x="886" y="460" width="248" height="190" rx="10" fill="#F6F3FC" stroke="#7046B5" stroke-width="1"/>
+<text x="902" y="494" font-size="18" fill="#152A44" font-weight="800" text-anchor="start">로그 아카이브 계정</text>
+<rect x="902" y="512" width="216" height="50" rx="8" fill="#FFFFFF" stroke="#7046B5" stroke-width="1"/>
+<text x="1010" y="544" font-size="16" fill="#7046B5" font-weight="800" text-anchor="middle">중앙 S3 버킷</text>
+<text x="902" y="590" font-size="14" fill="#506782" font-weight="600" text-anchor="start">KMS 암호화(선택)</text>
+<text x="902" y="618" font-size="14" fill="#506782" font-weight="600" text-anchor="start">열람·삭제 권한 따로 검토</text>
+<rect x="886" y="678" width="248" height="130" rx="10" fill="#FFFFFF" stroke="#506782" stroke-width="1"/>
+<text x="902" y="712" font-size="18" fill="#152A44" font-weight="800" text-anchor="start">감사(Audit) 계정</text>
+<text x="902" y="742" font-size="14" fill="#506782" font-weight="600" text-anchor="start">조회·감사 역할</text>
+<text x="902" y="770" font-size="14" fill="#506782" font-weight="600" text-anchor="start">(선택) 보안 서비스 위임 관리자</text>
+<rect x="1210" y="160" width="320" height="104" rx="14" fill="#FFFFFF" stroke="#506782" stroke-width="2"/>
+<text x="1370" y="200" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">SIEM (택1 또는 병행)</text>
+<text x="1370" y="234" font-size="15" fill="#506782" font-weight="600" text-anchor="middle">같은 탐지 규칙을 양쪽에</text>
+<rect x="1210" y="300" width="320" height="170" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1210" y="300" width="8" height="170" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="1237" y="343" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">Splunk</text>
+<text x="1238" y="388" font-size="16" fill="#506782" font-weight="500" text-anchor="start">Add-on for AWS</text>
+<text x="1238" y="416" font-size="16" fill="#506782" font-weight="500" text-anchor="start">SQS-Based S3 입력</text>
+<text x="1238" y="444" font-size="16" fill="#506782" font-weight="500" text-anchor="start">aws:cloudtrail</text>
+<rect x="1210" y="500" width="320" height="170" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1210" y="500" width="8" height="170" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="1237" y="543" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">Datadog</text>
+<text x="1238" y="588" font-size="16" fill="#506782" font-weight="500" text-anchor="start">Cloud SIEM</text>
+<text x="1238" y="616" font-size="16" fill="#506782" font-weight="500" text-anchor="start">S3: Forwarder · 자동 구독</text>
+<text x="1238" y="644" font-size="16" fill="#506782" font-weight="500" text-anchor="start">(Firehose: CloudWatch Logs 경유)</text>
+<rect x="1210" y="720" width="320" height="150" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1210" y="720" width="8" height="150" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="1237" y="763" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">보안 당번</text>
+<text x="1238" y="808" font-size="16" fill="#506782" font-weight="500" text-anchor="start">15분 런북</text>
+<text x="1238" y="836" font-size="16" fill="#506782" font-weight="500" text-anchor="start">증적 ID를 카드에 기록</text>
+<polyline points="300,238 350,238" fill="none" stroke="#2563EB" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="311" y="202" width="28" height="28" rx="14" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="325" y="221.88" font-size="16.099999999999998" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+<polyline points="450,324 450,370" fill="none" stroke="#B54444" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+<polyline points="710,324 710,370" fill="none" stroke="#B54444" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+<polyline points="960,324 960,370" fill="none" stroke="#B54444" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+<rect x="566" y="334" width="28" height="28" rx="14" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="580" y="353.88" font-size="16.099999999999998" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<polyline points="1050,324 1050,458" fill="none" stroke="#7046B5" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1064" y="336" width="28" height="28" rx="14" fill="#7046B5" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1078" y="355.88" font-size="16.099999999999998" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+<polyline points="834,525 884,525" fill="none" stroke="#C87512" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="834,675 860,675 860,628 884,628" fill="none" stroke="#C87512" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="844" y="484" width="28" height="28" rx="14" fill="#C87512" stroke="#FFFFFF" stroke-width="2"/>
+<text x="858" y="503.88" font-size="16.099999999999998" fill="#FFFFFF" font-weight="800" text-anchor="middle">4</text>
+<polyline points="1134,537 1172,537 1172,385 1208,385" fill="none" stroke="#098C83" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1176" y="446" width="28" height="28" rx="14" fill="#098C83" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1190" y="465.88" font-size="16.099999999999998" fill="#FFFFFF" font-weight="800" text-anchor="middle">5</text>
+<polyline points="1134,588 1208,588" fill="none" stroke="#7046B5" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1158" y="604" width="28" height="28" rx="14" fill="#7046B5" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1172" y="623.88" font-size="16.099999999999998" fill="#FFFFFF" font-weight="800" text-anchor="middle">6</text>
+<polyline points="1370,670 1370,718" fill="none" stroke="#B54444" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1386" y="680" width="28" height="28" rx="14" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1400" y="699.88" font-size="16.099999999999998" fill="#FFFFFF" font-weight="800" text-anchor="middle">7</text>
+<polyline points="1530,385 1548,385 1548,795 1532,795" fill="none" stroke="#B54444" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+</svg>

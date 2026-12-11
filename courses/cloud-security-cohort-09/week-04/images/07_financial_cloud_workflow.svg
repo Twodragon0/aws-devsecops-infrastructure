@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 1040" width="820" height="1040" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="820" height="1040" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="820" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">07</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">금융권 클라우드 도입 절차</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">전자금융감독규정 제14조의2 · 금융회사 및 전자금융업자</text>
+<rect x="53" y="967" width="714" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="1000" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="1000" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">CSP 평가 범위와 회사 자체 통제의 근거를 함께 남깁니다.</text>
+<text x="53" y="186" font-size="27" fill="#152A44" font-weight="800" text-anchor="start">도입 전에 준비할 기록</text>
+<rect x="53" y="215" width="342" height="163" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="53" y="215" width="8" height="163" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="80" y="258" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">① 이용업무 중요도 평가</text>
+<text x="81" y="303" font-size="23" fill="#506782" font-weight="500" text-anchor="start">서비스 중단·고객 영향</text>
+<text x="81" y="339" font-size="23" fill="#506782" font-weight="500" text-anchor="start">CSP 종속 위험</text>
+<rect x="425" y="215" width="342" height="163" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="425" y="215" width="8" height="163" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="452" y="258" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">② CSP 건전성·안전성</text>
+<text x="453" y="303" font-size="21" fill="#506782" font-weight="500" text-anchor="start">자체 평가 또는 대표평가 활용</text>
+<text x="453" y="339" font-size="21" fill="#506782" font-weight="500" text-anchor="start">서비스·리전 범위 확인</text>
+<polyline points="399,296 420,296" fill="none" stroke="#506782" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="596,382 596,407" fill="none" stroke="#506782" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="425" y="412" width="342" height="163" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="425" y="412" width="8" height="163" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="452" y="455" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">③ 연속성·안전성 조치</text>
+<text x="453" y="500" font-size="21" fill="#506782" font-weight="500" text-anchor="start">복구 계획과 보안 통제</text>
+<text x="453" y="536" font-size="21" fill="#506782" font-weight="500" text-anchor="start">금융회사가 맡은 조치의 증적</text>
+<rect x="53" y="412" width="342" height="163" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="53" y="412" width="8" height="163" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="80" y="455" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">④ 위원회 심의·의결</text>
+<text x="81" y="500" font-size="21" fill="#506782" font-weight="500" text-anchor="start">정보보호위원회 심의 자료</text>
+<text x="81" y="536" font-size="21" fill="#506782" font-weight="500" text-anchor="start">의결 기록</text>
+<polyline points="421,490 399,490" fill="none" stroke="#506782" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="224,579 224,619" fill="none" stroke="#506782" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="53" y="625" width="714" height="137" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="53" y="625" width="8" height="137" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="80" y="668" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">⑤ 보고 사유가 생기면 금융감독원장에게 보고</text>
+<text x="81" y="713" font-size="22" fill="#506782" font-weight="500" text-anchor="start">신규 계약·기존 계약으로 신규 업무 처리 등</text>
+<text x="81" y="745" font-size="22" fill="#506782" font-weight="500" text-anchor="start">보고 사유 발생일부터 3개월 이내 · 별지 제6호서식</text>
+<rect x="53" y="795" width="714" height="137" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="53" y="795" width="8" height="137" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="80" y="838" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">별도 요청 시 · CPC 자료제출</text>
+<text x="81" y="883" font-size="22" fill="#506782" font-weight="500" text-anchor="start">감독·검사 자료요구의 범위와 기한 확인</text>
+<text x="81" y="915" font-size="22" fill="#506782" font-weight="500" text-anchor="start">제출본과 접수 이력 보관</text>
+</svg>

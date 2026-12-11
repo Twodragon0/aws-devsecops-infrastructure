@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">02</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">단계별 컨테이너 점검표: 빌드 · 배포 · 실행</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">단계마다 통제 하나와, 그 통제가 동작한다는 증거 하나를 적습니다</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">탐지가 잘 된다고 빌드·배포의 빈칸이 메워지지는 않습니다. 세 칸을 모두 채워야 카드를 닫습니다.</text>
+<rect x="70" y="170" width="460" height="630" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="170" width="8" height="630" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<rect x="96" y="190" width="54" height="54" rx="14" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="123" y="227" font-size="26" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+<text x="168" y="222" font-size="28" fill="#152A44" font-weight="800" text-anchor="start">빌드</text>
+<text x="168" y="252" font-size="17" fill="#506782" font-weight="600" text-anchor="start">이미지를 정한다</text>
+<text x="98" y="302" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">통제</text>
+<rect x="96" y="318" width="408" height="52" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<rect x="110" y="334" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="144" y="351" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">작은 베이스 이미지</text>
+<rect x="96" y="382" width="408" height="52" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<rect x="110" y="398" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="144" y="415" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">비root 사용자 (USER · runAsNonRoot)</text>
+<rect x="96" y="446" width="408" height="52" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<rect x="110" y="462" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="144" y="479" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">digest 고정 · ECR 태그 변경 불가</text>
+<rect x="96" y="510" width="408" height="52" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<rect x="110" y="526" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="144" y="543" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">향상된 스캔 · SBOM · cosign 서명</text>
+<text x="98" y="610" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">증거</text>
+<text x="98" y="650" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">· 릴리스 기록의 digest</text>
+<text x="98" y="690" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">· 스캔 결과 · SBOM 파일</text>
+<polyline points="534,470 561,470" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="98" y="776" font-size="16" fill="#506782" font-weight="600" text-anchor="start">담당자 · 재점검 기한도 함께</text>
+<rect x="565" y="170" width="460" height="630" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="565" y="170" width="8" height="630" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<rect x="591" y="190" width="54" height="54" rx="14" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="618" y="227" font-size="26" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<text x="663" y="222" font-size="28" fill="#152A44" font-weight="800" text-anchor="start">배포</text>
+<text x="663" y="252" font-size="17" fill="#506782" font-weight="600" text-anchor="start">입구에서 거른다</text>
+<text x="593" y="302" font-size="18" fill="#098C83" font-weight="800" text-anchor="start">통제</text>
+<rect x="591" y="318" width="408" height="52" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<rect x="605" y="334" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="639" y="351" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">네임스페이스 PSA 레이블</text>
+<rect x="591" y="382" width="408" height="52" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<rect x="605" y="398" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="639" y="415" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">enforce: restricted (파드에 적용)</text>
+<rect x="591" y="446" width="408" height="52" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<rect x="605" y="462" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="639" y="479" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">warn · audit로 위반 먼저 정리</text>
+<rect x="591" y="510" width="408" height="52" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<rect x="605" y="526" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="639" y="543" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">서명 검증은 별도 정책 엔진 (선택)</text>
+<text x="593" y="610" font-size="18" fill="#098C83" font-weight="800" text-anchor="start">증거</text>
+<text x="593" y="650" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">· 레이블 · dry-run 결과</text>
+<text x="593" y="690" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">· ReplicaSet 이벤트 · 경고</text>
+<polyline points="1029,470 1056,470" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="593" y="776" font-size="16" fill="#506782" font-weight="600" text-anchor="start">담당자 · 재점검 기한도 함께</text>
+<rect x="1060" y="170" width="460" height="630" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1060" y="170" width="8" height="630" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<rect x="1086" y="190" width="54" height="54" rx="14" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="1113" y="227" font-size="26" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+<text x="1158" y="222" font-size="28" fill="#152A44" font-weight="800" text-anchor="start">실행</text>
+<text x="1158" y="252" font-size="17" fill="#506782" font-weight="600" text-anchor="start">보고, 막고, 되돌린다</text>
+<text x="1088" y="302" font-size="18" fill="#C87512" font-weight="800" text-anchor="start">통제</text>
+<rect x="1086" y="318" width="408" height="52" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<rect x="1100" y="334" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#C87512" stroke-width="2"/>
+<text x="1134" y="351" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">Falco 규칙 · GuardDuty 런타임</text>
+<rect x="1086" y="382" width="408" height="52" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<rect x="1100" y="398" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#C87512" stroke-width="2"/>
+<text x="1134" y="415" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">EKS 감사 로그 · CloudTrail</text>
+<rect x="1086" y="446" width="408" height="52" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<rect x="1100" y="462" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#C87512" stroke-width="2"/>
+<text x="1134" y="479" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">격리 런북: 레이블 + 차단 정책</text>
+<rect x="1086" y="510" width="408" height="52" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<rect x="1100" y="526" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#C87512" stroke-width="2"/>
+<text x="1134" y="543" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">복구: 승인 digest · 세션 취소</text>
+<text x="1088" y="610" font-size="18" fill="#C87512" font-weight="800" text-anchor="start">증거</text>
+<text x="1088" y="650" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">· 시험 알림 수신 기록</text>
+<text x="1088" y="690" font-size="18" fill="#152A44" font-weight="600" text-anchor="start">· 격리 시험 결과</text>
+<text x="1088" y="776" font-size="16" fill="#506782" font-weight="600" text-anchor="start">담당자 · 재점검 기한도 함께</text>
+</svg>

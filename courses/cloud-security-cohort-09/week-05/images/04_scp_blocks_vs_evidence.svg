@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">04</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">SCP가 막는 것과, 따로 입증해야 하는 것</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">추적 변경 거부(관리 이벤트)  ≠  중요 버킷 읽기 기록(S3 데이터 이벤트)</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">변경 거부 한 건은 그 요청의 결과만 설명합니다. 읽기 기록은 선택자 · 시험 읽기 · 도착 기록으로 입증합니다.</text>
+<rect x="70" y="168" width="720" height="632" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="168" width="8" height="632" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="98" y="212" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">SCP가 거부하는 추적 변경</text>
+<text x="98" y="246" font-size="17" fill="#506782" font-weight="600" text-anchor="start">멤버 계정 주체 · 자기 계정이 관리하는 추적</text>
+<rect x="98" y="268" width="664" height="50" rx="10" fill="#EFF5FF" stroke="#C9DAF5" stroke-width="1"/>
+<text x="118" y="301" font-size="19" fill="#2563EB" font-weight="800" text-anchor="start">cloudtrail:StopLogging</text>
+<text x="742" y="301" font-size="18" fill="#152A44" font-weight="600" text-anchor="end">기록 중지</text>
+<rect x="98" y="330" width="664" height="50" rx="10" fill="#EFF5FF" stroke="#C9DAF5" stroke-width="1"/>
+<text x="118" y="363" font-size="19" fill="#2563EB" font-weight="800" text-anchor="start">cloudtrail:DeleteTrail</text>
+<text x="742" y="363" font-size="18" fill="#152A44" font-weight="600" text-anchor="end">추적 삭제</text>
+<rect x="98" y="392" width="664" height="50" rx="10" fill="#EFF5FF" stroke="#C9DAF5" stroke-width="1"/>
+<text x="118" y="425" font-size="19" fill="#2563EB" font-weight="800" text-anchor="start">cloudtrail:UpdateTrail</text>
+<text x="742" y="425" font-size="18" fill="#152A44" font-weight="600" text-anchor="end">목적지 등 설정 변경</text>
+<rect x="98" y="454" width="664" height="50" rx="10" fill="#EFF5FF" stroke="#C9DAF5" stroke-width="1"/>
+<text x="118" y="487" font-size="19" fill="#2563EB" font-weight="800" text-anchor="start">cloudtrail:PutEventSelectors</text>
+<text x="742" y="487" font-size="18" fill="#152A44" font-weight="600" text-anchor="end">이벤트 선택자 변경</text>
+<text x="98" y="552" font-size="18" fill="#098C83" font-weight="800" text-anchor="start">예외 (aws:PrincipalArn)</text>
+<text x="98" y="584" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">AWSControlTowerExecution · ExampleSecurityBreakGlass</text>
+<text x="98" y="630" font-size="18" fill="#B54444" font-weight="800" text-anchor="start">SCP 적용 밖</text>
+<text x="98" y="662" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">관리 계정 주체 · 서비스 연결 역할</text>
+<text x="98" y="708" font-size="18" fill="#C87512" font-weight="800" text-anchor="start">이 SCP 범위 밖 (별도 검토)</text>
+<text x="98" y="740" font-size="17" fill="#152A44" font-weight="600" text-anchor="start">로그 버킷 정책 · KMS 키 권한</text>
+<text x="98" y="776" font-size="16" fill="#506782" font-weight="600" text-anchor="start">조직 추적은 멤버 계정에서 조회만, 수정·중지 불가</text>
+<rect x="830" y="168" width="700" height="632" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="830" y="168" width="8" height="632" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="858" y="212" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">SCP로 증명되지 않는 것</text>
+<text x="858" y="246" font-size="17" fill="#506782" font-weight="600" text-anchor="start">중요 버킷의 s3:GetObject 읽기 기록</text>
+<rect x="858" y="268" width="644" height="76" rx="10" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="1180" y="300" font-size="19" fill="#754E10" font-weight="800" text-anchor="middle">추적 기본값: 객체 단위 데이터 이벤트 미기록</text>
+<text x="1180" y="330" font-size="17" fill="#754E10" font-weight="600" text-anchor="middle">선택자에 넣은 버킷·작업만 기록 · 소급 생성 없음</text>
+<text x="858" y="392" font-size="19" fill="#C87512" font-weight="800" text-anchor="start">읽기 기록을 입증하는 세 가지 근거</text>
+<rect x="858" y="416" width="644" height="76" rx="12" fill="#FFF8F1" stroke="#F1D6B8" stroke-width="1"/>
+<rect x="876" y="432" width="44" height="44" rx="22" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="898" y="462" font-size="22" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+<text x="940" y="462" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">선택자</text>
+<text x="1090" y="462" font-size="18" fill="#506782" font-weight="600" text-anchor="start">대상 버킷과 읽기 작업을 포함</text>
+<rect x="858" y="508" width="644" height="76" rx="12" fill="#FFF8F1" stroke="#F1D6B8" stroke-width="1"/>
+<rect x="876" y="524" width="44" height="44" rx="22" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="898" y="554" font-size="22" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<text x="940" y="554" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">시험 읽기</text>
+<text x="1090" y="554" font-size="18" fill="#506782" font-weight="600" text-anchor="start">승인된 주체 · 시험 시각 기록</text>
+<rect x="858" y="600" width="644" height="76" rx="12" fill="#FFF8F1" stroke="#F1D6B8" stroke-width="1"/>
+<rect x="876" y="616" width="44" height="44" rx="22" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="898" y="646" font-size="22" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+<text x="940" y="646" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">도착 기록</text>
+<text x="1090" y="646" font-size="18" fill="#506782" font-weight="600" text-anchor="start">중앙 보관 위치의 같은 GetObject</text>
+<text x="858" y="724" font-size="17" fill="#506782" font-weight="600" text-anchor="start">데이터 이벤트는 추가 요금 · 수집량과 보존 기간을</text>
+<text x="858" y="754" font-size="17" fill="#506782" font-weight="600" text-anchor="start">3주차 운영표 담당자와 함께 정합니다</text>
+</svg>

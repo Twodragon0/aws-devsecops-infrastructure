@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">02</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">계정 지도: 정책이 실제로 닿는 계정을 표시합니다</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">AWS Organizations 루트 → OU → 계정 · 블로그 예시(주문·정산 운영 계정)</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">OU 이름만 읽지 말고 실제 소속 OU, Control Tower 등록, 통제 활성화를 계정마다 확인합니다.</text>
+<rect x="560" y="166" width="480" height="62" rx="14" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<text x="800" y="206" font-size="22" fill="#FFFFFF" font-weight="800" text-anchor="middle">AWS Organizations 루트</text>
+<polyline points="800,228 800,252 240,252 240,272" fill="none" stroke="#506782" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="800,252 670,252 670,272" fill="none" stroke="#506782" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="800,252 1230,252 1230,272" fill="none" stroke="#506782" stroke-width="2.5" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="70" y="278" width="340" height="300" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="278" width="8" height="300" rx="3" fill="#506782" stroke="#506782" stroke-width="0"/>
+<text x="97" y="321" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">관리 계정</text>
+<text x="98" y="366" font-size="18" fill="#506782" font-weight="500" text-anchor="start">루트 직속 · 업무 워크로드 없음</text>
+<text x="98" y="406" font-size="18" fill="#506782" font-weight="500" text-anchor="start">조직 정책·조직 추적 관리</text>
+<rect x="92" y="430" width="296" height="124" rx="10" fill="#F1F6FC" stroke="#D5E2EF" stroke-width="1"/>
+<text x="110" y="466" font-size="19" fill="#B54444" font-weight="800" text-anchor="start">SCP 적용 밖</text>
+<text x="110" y="500" font-size="17" fill="#506782" font-weight="600" text-anchor="start">관리 계정 주체</text>
+<text x="110" y="530" font-size="17" fill="#506782" font-weight="600" text-anchor="start">서비스 연결 역할(모든 계정)</text>
+<rect x="440" y="278" width="460" height="300" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="440" y="278" width="8" height="300" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="467" y="321" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">Security OU</text>
+<rect x="467" y="346" width="410" height="92" rx="12" fill="#F6F3FC" stroke="#7046B5" stroke-width="2"/>
+<text x="487" y="382" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">로그 아카이브 계정</text>
+<text x="487" y="416" font-size="16" fill="#506782" font-weight="600" text-anchor="start">중앙 로그 사본 · 열람·삭제 권한 따로 검토</text>
+<rect x="467" y="458" width="410" height="92" rx="12" fill="#F6F3FC" stroke="#7046B5" stroke-width="2"/>
+<text x="487" y="494" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">감사(Audit) 계정</text>
+<text x="487" y="528" font-size="16" fill="#506782" font-weight="600" text-anchor="start">조회·감사 역할 운영</text>
+<rect x="930" y="278" width="600" height="300" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="930" y="278" width="8" height="300" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="957" y="321" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">운영 OU (Workloads)</text>
+<rect x="1300" y="296" width="143.22" height="38" rx="19" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<text x="1371.61" y="322" font-size="17" fill="#B54444" font-weight="700" text-anchor="middle">SCP 부착 지점</text>
+<rect x="957" y="346" width="270" height="92" rx="12" fill="#EFF5FF" stroke="#2563EB" stroke-width="2"/>
+<text x="977" y="382" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">주문 계정</text>
+<text x="977" y="416" font-size="16" fill="#506782" font-weight="600" text-anchor="start">자체 추적 · 주문 버킷</text>
+<rect x="1243" y="346" width="270" height="92" rx="12" fill="#EFF5FF" stroke="#2563EB" stroke-width="2"/>
+<text x="1263" y="382" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">정산 계정</text>
+<text x="1263" y="416" font-size="16" fill="#506782" font-weight="600" text-anchor="start">자체 추적 · 정산 버킷</text>
+<rect x="957" y="458" width="556" height="92" rx="12" fill="#FFFFFF" stroke="#506782" stroke-width="2"/>
+<text x="977" y="494" font-size="19" fill="#152A44" font-weight="800" text-anchor="start">새 계정이 들어오면</text>
+<text x="977" y="528" font-size="16" fill="#506782" font-weight="600" text-anchor="start">OU 배치 · Control Tower 등록 · 통제 활성화를 다시 확인</text>
+<polyline points="1100,582 1100,612 670,612 670,584" fill="none" stroke="#7046B5" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+<text x="885" y="640" font-size="17" fill="#7046B5" font-weight="700" text-anchor="middle">로그 사본 전달</text>
+<rect x="70" y="668" width="1460" height="124" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<text x="100" y="708" font-size="22" fill="#152A44" font-weight="800" text-anchor="start">계정마다 표시할 항목</text>
+<rect x="100" y="728" width="138.0" height="38" rx="19" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="169.0" y="754" font-size="18" fill="#2563EB" font-weight="700" text-anchor="middle">실제 소속 OU</text>
+<rect x="252.0" y="728" width="244.92000000000002" height="38" rx="19" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="374.46000000000004" y="754" font-size="18" fill="#098C83" font-weight="700" text-anchor="middle">Control Tower 관리 범위</text>
+<rect x="510.92" y="728" width="186.24" height="38" rx="19" fill="#FFFFFF" stroke="#C87512" stroke-width="2"/>
+<text x="604.04" y="754" font-size="18" fill="#C87512" font-weight="700" text-anchor="middle">원하는 통제 활성화</text>
+<rect x="711.1600000000001" y="728" width="90.12" height="38" rx="19" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<text x="756.22" y="754" font-size="18" fill="#7046B5" font-weight="700" text-anchor="middle">소유 팀</text>
+<rect x="815.2800000000001" y="728" width="126.12" height="38" rx="19" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<text x="878.3400000000001" y="754" font-size="18" fill="#7046B5" font-weight="700" text-anchor="middle">로그 목적지</text>
+</svg>

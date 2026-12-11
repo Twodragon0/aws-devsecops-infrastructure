@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="940" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">09</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">시퀀스: GuardDuty → EventBridge → Automation 승인 → 역할 차단</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">같은 흐름을 AWS 서비스로: 규칙이 고르고, 런북이 증거를 모으고, aws:approve에서 사람을 기다립니다</text>
+<rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">승인 제한 시간은 기본 7일이 아니라 30분처럼 짧게. 넘으면 Abort하고 상태 변경 이벤트로 대리 승인자를 부릅니다.</text>
+<polygon points="60.0,152.0 241.0,152.0 255.0,167.0 241.0,182.0 60.0,182.0" fill="#DCE3EC"/>
+<text x="158.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">계획</text>
+<polygon points="245.0,152.0 426.0,152.0 440.0,167.0 426.0,182.0 245.0,182.0 259.0,167.0" fill="#DCE3EC"/>
+<text x="343.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">개발</text>
+<polygon points="430.0,152.0 611.0,152.0 625.0,167.0 611.0,182.0 430.0,182.0 444.0,167.0" fill="#DCE3EC"/>
+<text x="528.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">빌드</text>
+<polygon points="615.0,152.0 796.0,152.0 810.0,167.0 796.0,182.0 615.0,182.0 629.0,167.0" fill="#DCE3EC"/>
+<text x="713.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">테스트</text>
+<polygon points="800.0,152.0 981.0,152.0 995.0,167.0 981.0,182.0 800.0,182.0 814.0,167.0" fill="#DCE3EC"/>
+<text x="898.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">릴리스</text>
+<polygon points="985.0,152.0 1166.0,152.0 1180.0,167.0 1166.0,182.0 985.0,182.0 999.0,167.0" fill="#DCE3EC"/>
+<text x="1083.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">배포</text>
+<polygon points="1170.0,152.0 1351.0,152.0 1365.0,167.0 1351.0,182.0 1170.0,182.0 1184.0,167.0" fill="#E0637A"/>
+<text x="1268.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">운영</text>
+<polygon points="1355.0,152.0 1522.0,152.0 1536.0,167.0 1522.0,182.0 1355.0,182.0 1369.0,167.0" fill="#C8283E"/>
+<text x="1453.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">모니터링</text>
+<rect x="70.99999999999999" y="200" width="224.66666666666666" height="74" rx="14" fill="#FFFFFF" stroke="#C8283E" stroke-width="2"/>
+<rect x="70.99999999999999" y="200" width="224.66666666666666" height="8" rx="4" fill="#C8283E" stroke="#C8283E" stroke-width="0"/>
+<text x="183.33333333333331" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">GuardDuty</text>
+<text x="183.33333333333331" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">Finding</text>
+<polyline points="183.33333333333331,276 183.33333333333331,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="317.66666666666663" y="200" width="224.66666666666666" height="74" rx="14" fill="#FFFFFF" stroke="#E9B52E" stroke-width="2"/>
+<rect x="317.66666666666663" y="200" width="224.66666666666666" height="8" rx="4" fill="#E9B52E" stroke="#E9B52E" stroke-width="0"/>
+<text x="429.99999999999994" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">EventBridge</text>
+<text x="429.99999999999994" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">규칙</text>
+<polyline points="429.99999999999994,276 429.99999999999994,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="564.3333333333333" y="200" width="224.66666666666666" height="74" rx="14" fill="#FFFFFF" stroke="#17A673" stroke-width="2"/>
+<rect x="564.3333333333333" y="200" width="224.66666666666666" height="8" rx="4" fill="#17A673" stroke="#17A673" stroke-width="0"/>
+<text x="676.6666666666666" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">SSM Automation</text>
+<text x="676.6666666666666" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">런북</text>
+<polyline points="676.6666666666666,276 676.6666666666666,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="811.0" y="200" width="224.66666666666666" height="74" rx="14" fill="#FFFFFF" stroke="#EE8434" stroke-width="2"/>
+<rect x="811.0" y="200" width="224.66666666666666" height="8" rx="4" fill="#EE8434" stroke="#EE8434" stroke-width="0"/>
+<text x="923.3333333333334" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">사고 지휘자</text>
+<text x="923.3333333333334" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">SNS 알림 · 승인</text>
+<polyline points="923.3333333333334,276 923.3333333333334,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="1057.6666666666665" y="200" width="224.66666666666666" height="74" rx="14" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<rect x="1057.6666666666665" y="200" width="224.66666666666666" height="8" rx="4" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="1169.9999999999998" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">IAM 역할</text>
+<text x="1169.9999999999998" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">settlement-worker</text>
+<polyline points="1169.9999999999998,276 1169.9999999999998,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="1304.3333333333333" y="200" width="224.66666666666666" height="74" rx="14" fill="#FFFFFF" stroke="#2F9BB3" stroke-width="2"/>
+<rect x="1304.3333333333333" y="200" width="224.66666666666666" height="8" rx="4" fill="#2F9BB3" stroke="#2F9BB3" stroke-width="0"/>
+<text x="1416.6666666666665" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">CloudTrail</text>
+<text x="1416.6666666666665" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">5주차 수집</text>
+<polyline points="1416.6666666666665,276 1416.6666666666665,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<polyline points="183.33333333333331,332.2916666666667 423.99999999999994,332.2916666666667" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="211.33333333333331" y="304.2916666666667" width="365.9999999999999" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="188.33333333333331" y="306.2916666666667" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="199.33333333333331" y="321.9116666666667" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+<text x="217.33333333333331" y="323.2916666666667" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">Exfiltration:S3/AnomalousBehavior (High 8.0)</text>
+<rect x="277.3999999999999" y="358.45833333333337" width="305.20000000000005" height="30" rx="9" fill="#E6F4F2" stroke="#098C83" stroke-width="1.5"/>
+<rect x="284.3999999999999" y="362.45833333333337" width="22" height="22" rx="11" fill="#098C83" stroke="#FFFFFF" stroke-width="2"/>
+<text x="295.3999999999999" y="378.0783333333334" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<text x="313.3999999999999" y="378.45833333333337" font-size="15" fill="#098C83" font-weight="700" text-anchor="start">severity &gt; 6.9 · accountId 일치</text>
+<polyline points="429.99999999999994,420.625 670.6666666666666,420.625" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="457.99999999999994" y="392.625" width="251.4000000000001" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="434.99999999999994" y="394.625" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="445.99999999999994" y="410.245" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+<text x="463.99999999999994" y="411.625" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">런북 시작 (FindingId, RoleName)</text>
+<polyline points="676.6666666666666,464.7916666666667 917.3333333333334,464.7916666666667" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="704.6666666666666" y="436.7916666666667" width="334.1999999999999" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="681.6666666666666" y="438.7916666666667" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="692.6666666666666" y="454.4116666666667" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">4</text>
+<text x="710.6666666666666" y="455.7916666666667" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">aws:approve → SNS Automation-ir-approval</text>
+<polyline points="923.3333333333334,508.9583333333333 1410.6666666666665,508.9583333333333" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="951.3333333333334" y="480.9583333333333" width="220.8" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="928.3333333333334" y="482.9583333333333" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="939.3333333333334" y="498.5783333333333" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">5</text>
+<text x="957.3333333333334" y="499.9583333333333" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">근거 2건을 원본 로그에서 확인</text>
+<polyline points="923.3333333333334,553.125 682.6666666666666,553.125" fill="none" stroke="#506782" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+<rect x="704.6666666666666" y="525.125" width="139.5" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="681.6666666666666" y="527.125" width="22" height="22" rx="11" fill="#506782" stroke="#FFFFFF" stroke-width="2"/>
+<text x="692.6666666666666" y="542.745" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">6</text>
+<text x="710.6666666666666" y="544.125" font-size="15" fill="#506782" font-weight="600" text-anchor="start">Approve (30분 안)</text>
+<polyline points="676.6666666666666,597.2916666666666 1163.9999999999998,597.2916666666666" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="704.6666666666666" y="569.2916666666666" width="247.50000000000009" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="681.6666666666666" y="571.2916666666666" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="692.6666666666666" y="586.9116666666666" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">7</text>
+<text x="710.6666666666666" y="588.2916666666666" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">AttachRolePolicy AWSDenyAll</text>
+<polyline points="1169.9999999999998,641.4583333333333 1410.6666666666665,641.4583333333333" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1197.9999999999998" y="613.4583333333333" width="207.6" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="1174.9999999999998" y="615.4583333333333" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1185.9999999999998" y="631.0783333333333" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">8</text>
+<text x="1203.9999999999998" y="632.4583333333333" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">정책 연결 · 거부된 요청 기록</text>
+<rect x="532.7666666666667" y="667.6249999999999" width="287.80000000000007" height="30" rx="9" fill="#FBEAEA" stroke="#B54444" stroke-width="1.5"/>
+<rect x="539.7666666666667" y="671.6249999999999" width="22" height="22" rx="11" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="550.7666666666667" y="687.2449999999999" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">9</text>
+<text x="568.7666666666667" y="687.6249999999999" font-size="15" fill="#B54444" font-weight="700" text-anchor="start">30분 초과면 onFailure: Abort</text>
+<polyline points="429.99999999999994,729.7916666666666 917.3333333333334,729.7916666666666" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="457.99999999999994" y="701.7916666666666" width="351.6" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="434.99999999999994" y="703.7916666666666" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="445.99999999999994" y="719.4116666666666" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">10</text>
+<text x="463.99999999999994" y="720.7916666666666" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">Automation 상태 변경 이벤트 → 대리 승인자 호출</text>
+<polyline points="923.3333333333334,773.9583333333333 1410.6666666666665,773.9583333333333" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="951.3333333333334" y="745.9583333333333" width="209.40000000000006" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="928.3333333333334" y="747.9583333333333" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="939.3333333333334" y="763.5783333333333" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">11</text>
+<text x="957.3333333333334" y="764.9583333333333" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">차단 뒤 GetObject 0건 확인</text>
+<polyline points="923.3333333333334,818.1249999999999 1163.9999999999998,818.1249999999999" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="951.3333333333334" y="790.1249999999999" width="228.90000000000003" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="928.3333333333334" y="792.1249999999999" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="939.3333333333334" y="807.7449999999999" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">12</text>
+<text x="957.3333333333334" y="809.1249999999999" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">복구: 사람이 AWSDenyAll 제거</text>
+</svg>

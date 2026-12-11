@@ -1,0 +1,181 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="940" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">07</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">한눈에 보는 보안 운영 자동화: 단계 · 질문 · 도구 · 누가 실행하나</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">위: 사고 대응 단계마다 무엇을 묻고 무엇으로 답하나  ·  아래: 같은 흐름을 노트북 실습과 AWS에서</text>
+<rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">자동화는 ‘자동 · 승인 후 자동 · 사람만’ 칸을 먼저 정한 뒤에 붙입니다. 칸이 없으면 엉뚱한 곳을 빠르게 고칩니다.</text>
+<rect x="60.0" y="154" width="487.3333333333333" height="30" rx="6" fill="#2E5A8A" stroke="#2E5A8A" stroke-width="0"/>
+<text x="303.66666666666663" y="175" font-size="16" fill="#FFFFFF" font-weight="800" text-anchor="middle">Detect  탐지 · 분류</text>
+<rect x="553.3333333333333" y="154" width="487.3333333333333" height="30" rx="6" fill="#2E5A8A" stroke="#2E5A8A" stroke-width="0"/>
+<text x="796.9999999999999" y="175" font-size="16" fill="#FFFFFF" font-weight="800" text-anchor="middle">Respond  승인 · 대응</text>
+<rect x="1046.6666666666665" y="154" width="240.66666666666666" height="30" rx="6" fill="#2E5A8A" stroke="#2E5A8A" stroke-width="0"/>
+<text x="1166.9999999999998" y="175" font-size="16" fill="#FFFFFF" font-weight="800" text-anchor="middle">Recover  복구</text>
+<rect x="1293.3333333333333" y="154" width="240.66666666666666" height="30" rx="6" fill="#2E5A8A" stroke="#2E5A8A" stroke-width="0"/>
+<text x="1413.6666666666665" y="175" font-size="16" fill="#FFFFFF" font-weight="800" text-anchor="middle">Identify  개선 (ID.IM)</text>
+<polygon points="60.0,190.0 302.7,190.0 316.7,207.0 302.7,224.0 60.0,224.0" fill="#C8283E"/>
+<text x="189.33333333333331" y="213" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle">탐지</text>
+<polygon points="306.7,190.0 549.3,190.0 563.3,207.0 549.3,224.0 306.7,224.0 320.7,207.0" fill="#E9B52E"/>
+<text x="435.99999999999994" y="213" font-size="17" fill="#3B2A00" font-weight="800" text-anchor="middle">분류</text>
+<polygon points="553.3,190.0 796.0,190.0 810.0,207.0 796.0,224.0 553.3,224.0 567.3,207.0" fill="#EE8434"/>
+<text x="682.6666666666666" y="213" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle">승인</text>
+<polygon points="800.0,190.0 1042.7,190.0 1056.7,207.0 1042.7,224.0 800.0,224.0 814.0,207.0" fill="#17A673"/>
+<text x="929.3333333333334" y="213" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle">대응</text>
+<polygon points="1046.7,190.0 1289.3,190.0 1303.3,207.0 1289.3,224.0 1046.7,224.0 1060.7,207.0" fill="#2F9BB3"/>
+<text x="1175.9999999999998" y="213" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle">복구</text>
+<polygon points="1293.3,190.0 1522.0,190.0 1536.0,207.0 1522.0,224.0 1293.3,224.0 1307.3,207.0" fill="#4E7A80"/>
+<text x="1422.6666666666665" y="213" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle">개선</text>
+<rect x="62.0" y="232" width="236.66666666666666" height="52" rx="6" fill="#DCE6F2" stroke="#9DB3D6" stroke-width="1"/>
+<text x="180.33333333333331" y="254" font-size="15" fill="#152A44" font-weight="800" text-anchor="middle">무슨 일이 났나</text>
+<text x="180.33333333333331" y="275" font-size="13" fill="#506782" font-weight="700" text-anchor="middle">신호 · 출처</text>
+<rect x="62.0" y="292" width="236.66666666666666" height="124" rx="8" fill="#FFFFFF" stroke="#C8283E" stroke-width="2"/>
+<text x="78.0" y="324" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">GuardDuty</text>
+<text x="78.0" y="358" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">Falco 실습</text>
+<rect x="74.0" y="382" width="212.66666666666666" height="26" rx="13" fill="#FFFFFF" stroke="#098C83" stroke-width="1.5"/>
+<text x="180.33333333333331" y="400" font-size="13" fill="#098C83" font-weight="800" text-anchor="middle">실행: 자동</text>
+<rect x="308.66666666666663" y="232" width="236.66666666666666" height="52" rx="6" fill="#DCE6F2" stroke="#9DB3D6" stroke-width="1"/>
+<text x="426.99999999999994" y="254" font-size="15" fill="#152A44" font-weight="800" text-anchor="middle">얼마나 심각, 누구 일</text>
+<text x="426.99999999999994" y="275" font-size="13" fill="#506782" font-weight="700" text-anchor="middle">심각도 · 담당</text>
+<rect x="308.66666666666663" y="292" width="236.66666666666666" height="124" rx="8" fill="#FFFFFF" stroke="#E9B52E" stroke-width="2"/>
+<text x="324.66666666666663" y="324" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">EventBridge 규칙</text>
+<text x="324.66666666666663" y="358" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">router.json 실습</text>
+<rect x="320.66666666666663" y="382" width="212.66666666666666" height="26" rx="13" fill="#FFFFFF" stroke="#098C83" stroke-width="1.5"/>
+<text x="426.99999999999994" y="400" font-size="13" fill="#098C83" font-weight="800" text-anchor="middle">실행: 자동</text>
+<rect x="555.3333333333333" y="232" width="236.66666666666666" height="52" rx="6" fill="#DCE6F2" stroke="#9DB3D6" stroke-width="1"/>
+<text x="673.6666666666666" y="254" font-size="15" fill="#152A44" font-weight="800" text-anchor="middle">멈춰도 되나</text>
+<text x="673.6666666666666" y="275" font-size="13" fill="#506782" font-weight="700" text-anchor="middle">영향 · 승인자 · 제한 시간</text>
+<rect x="555.3333333333333" y="292" width="236.66666666666666" height="124" rx="8" fill="#FFFFFF" stroke="#EE8434" stroke-width="2"/>
+<text x="571.3333333333333" y="324" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">aws:approve</text>
+<text x="571.3333333333333" y="358" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">approve 실습</text>
+<rect x="567.3333333333333" y="382" width="212.66666666666666" height="26" rx="13" fill="#FFFFFF" stroke="#B54444" stroke-width="1.5"/>
+<text x="673.6666666666666" y="400" font-size="13" fill="#B54444" font-weight="800" text-anchor="middle">실행: 사람</text>
+<rect x="802.0" y="232" width="236.66666666666666" height="52" rx="6" fill="#DCE6F2" stroke="#9DB3D6" stroke-width="1"/>
+<text x="920.3333333333334" y="254" font-size="15" fill="#152A44" font-weight="800" text-anchor="middle">막고 남긴다</text>
+<text x="920.3333333333334" y="275" font-size="13" fill="#506782" font-weight="700" text-anchor="middle">격리 · 증거 · 알림</text>
+<rect x="802.0" y="292" width="236.66666666666666" height="124" rx="8" fill="#FFFFFF" stroke="#17A673" stroke-width="2"/>
+<text x="818.0" y="324" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">Automation 런북</text>
+<text x="818.0" y="358" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">격리 레이블 실습</text>
+<rect x="814.0" y="382" width="212.66666666666666" height="26" rx="13" fill="#FFFFFF" stroke="#C87512" stroke-width="1.5"/>
+<text x="920.3333333333334" y="400" font-size="13" fill="#C87512" font-weight="800" text-anchor="middle">실행: 승인 후 자동</text>
+<rect x="1048.6666666666665" y="232" width="236.66666666666666" height="52" rx="6" fill="#DCE6F2" stroke="#9DB3D6" stroke-width="1"/>
+<text x="1166.9999999999998" y="254" font-size="15" fill="#152A44" font-weight="800" text-anchor="middle">정상으로 돌아왔나</text>
+<text x="1166.9999999999998" y="275" font-size="13" fill="#506782" font-weight="700" text-anchor="middle">정상 digest · 재검증</text>
+<rect x="1048.6666666666665" y="292" width="236.66666666666666" height="124" rx="8" fill="#FFFFFF" stroke="#2F9BB3" stroke-width="2"/>
+<text x="1064.6666666666665" y="324" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">7주차 게이트</text>
+<text x="1064.6666666666665" y="358" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">recover 실습</text>
+<rect x="1060.6666666666665" y="382" width="212.66666666666666" height="26" rx="13" fill="#FFFFFF" stroke="#B54444" stroke-width="1.5"/>
+<text x="1166.9999999999998" y="400" font-size="13" fill="#B54444" font-weight="800" text-anchor="middle">실행: 사람 확인</text>
+<rect x="1295.3333333333333" y="232" width="236.66666666666666" height="52" rx="6" fill="#DCE6F2" stroke="#9DB3D6" stroke-width="1"/>
+<text x="1413.6666666666665" y="254" font-size="15" fill="#152A44" font-weight="800" text-anchor="middle">다음엔 무엇을</text>
+<text x="1413.6666666666665" y="275" font-size="13" fill="#506782" font-weight="700" text-anchor="middle">카드 · 기한 · 비용</text>
+<rect x="1295.3333333333333" y="292" width="236.66666666666666" height="124" rx="8" fill="#FFFFFF" stroke="#4E7A80" stroke-width="2"/>
+<text x="1311.3333333333333" y="324" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">NIST 800-61r3</text>
+<text x="1311.3333333333333" y="358" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">W8-001</text>
+<rect x="1307.3333333333333" y="382" width="212.66666666666666" height="26" rx="13" fill="#FFFFFF" stroke="#B54444" stroke-width="1.5"/>
+<text x="1413.6666666666665" y="400" font-size="13" fill="#B54444" font-weight="800" text-anchor="middle">실행: 사람</text>
+<rect x="60" y="434" width="1480" height="410" rx="10" fill="#EAF0F7" stroke="#C5D3E4" stroke-width="1"/>
+<rect x="76" y="450" width="1448" height="186" rx="6" fill="#FFFFFF" stroke="#B9C6D6" stroke-width="1"/>
+<rect x="76" y="450" width="1448" height="32" rx="6" fill="#A9B4C2" stroke="#A9B4C2" stroke-width="0"/>
+<text x="800" y="472" font-size="16" fill="#152A44" font-weight="800" text-anchor="middle">노트북 실습 (minikube · Calico · Falco 0.45.2)</text>
+<rect x="92" y="498" width="224" height="120" rx="8" fill="#F6F9FD" stroke="#C8283E" stroke-width="2"/>
+<rect x="92" y="498" width="6" height="120" rx="2" fill="#C8283E" stroke="#C8283E" stroke-width="0"/>
+<text x="108" y="526" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">Falco 탐지</text>
+<text x="108" y="552" font-size="14" fill="#506782" font-weight="700" text-anchor="start">셸 실행 → JSON 이벤트</text>
+<text x="108" y="576" font-size="14" fill="#506782" font-weight="700" text-anchor="start">WARNING · digest 포함</text>
+<rect x="256" y="506" width="50" height="22" rx="11" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="281" y="522" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">자동</text>
+<polyline points="318,558 328,558" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="332" y="498" width="224" height="120" rx="8" fill="#F6F9FD" stroke="#E9B52E" stroke-width="2"/>
+<rect x="332" y="498" width="6" height="120" rx="2" fill="#E9B52E" stroke="#E9B52E" stroke-width="0"/>
+<text x="348" y="526" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">router.json</text>
+<text x="348" y="552" font-size="14" fill="#506782" font-weight="700" text-anchor="start">규칙 일치 → 등급 결정</text>
+<text x="348" y="576" font-size="14" fill="#506782" font-weight="700" text-anchor="start">규칙 밖 → unrouted 기록</text>
+<rect x="496" y="506" width="50" height="22" rx="11" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="521" y="522" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">자동</text>
+<polyline points="558,558 568,558" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="572" y="498" width="224" height="120" rx="8" fill="#F6F9FD" stroke="#E9B52E" stroke-width="2"/>
+<rect x="572" y="498" width="6" height="120" rx="2" fill="#E9B52E" stroke="#E9B52E" stroke-width="0"/>
+<text x="588" y="526" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">responder 자동</text>
+<text x="588" y="552" font-size="14" fill="#506782" font-weight="700" text-anchor="start">증거 4종 · 어노테이션 · 티켓</text>
+<text x="588" y="576" font-size="14" fill="#506782" font-weight="700" text-anchor="start">승인 요청(300초)</text>
+<rect x="736" y="506" width="50" height="22" rx="11" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="761" y="522" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">자동</text>
+<polyline points="798,558 808,558" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="812" y="498" width="224" height="120" rx="8" fill="#F6F9FD" stroke="#EE8434" stroke-width="2"/>
+<rect x="812" y="498" width="6" height="120" rx="2" fill="#EE8434" stroke="#EE8434" stroke-width="0"/>
+<text x="828" y="526" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">approve &lt;id&gt;</text>
+<text x="828" y="552" font-size="14" fill="#506782" font-weight="700" text-anchor="start">사람이 증거 확인 후</text>
+<text x="828" y="576" font-size="14" fill="#506782" font-weight="700" text-anchor="start">늦으면 Abort</text>
+<rect x="976" y="506" width="50" height="22" rx="11" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="1001" y="522" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">사람</text>
+<polyline points="1038,558 1048,558" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1052" y="498" width="224" height="120" rx="8" fill="#F6F9FD" stroke="#17A673" stroke-width="2"/>
+<rect x="1052" y="498" width="6" height="120" rx="2" fill="#17A673" stroke="#17A673" stroke-width="0"/>
+<text x="1068" y="526" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">격리</text>
+<text x="1068" y="552" font-size="14" fill="#506782" font-weight="700" text-anchor="start">quarantine=true 차단</text>
+<text x="1068" y="576" font-size="14" fill="#506782" font-weight="700" text-anchor="start">ReplicaSet에서 분리</text>
+<rect x="1216" y="506" width="50" height="22" rx="11" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="1241" y="522" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">승인</text>
+<polyline points="1278,558 1288,558" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1292" y="498" width="224" height="120" rx="8" fill="#F6F9FD" stroke="#2F9BB3" stroke-width="2"/>
+<rect x="1292" y="498" width="6" height="120" rx="2" fill="#2F9BB3" stroke="#2F9BB3" stroke-width="0"/>
+<text x="1308" y="526" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">recover · verify</text>
+<text x="1308" y="552" font-size="14" fill="#506782" font-weight="700" text-anchor="start">격리 파드 정리</text>
+<text x="1308" y="576" font-size="14" fill="#506782" font-weight="700" text-anchor="start">승인 digest 2/2</text>
+<rect x="1456" y="506" width="50" height="22" rx="11" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="1481" y="522" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">사람</text>
+<rect x="76" y="648" width="1448" height="186" rx="6" fill="#FFFFFF" stroke="#B9C6D6" stroke-width="1"/>
+<rect x="76" y="648" width="1448" height="32" rx="6" fill="#A9B4C2" stroke="#A9B4C2" stroke-width="0"/>
+<text x="800" y="670" font-size="16" fill="#152A44" font-weight="800" text-anchor="middle">AWS (같은 흐름)</text>
+<rect x="92" y="696" width="224" height="120" rx="8" fill="#F6F9FD" stroke="#C8283E" stroke-width="2"/>
+<rect x="92" y="696" width="6" height="120" rx="2" fill="#C8283E" stroke="#C8283E" stroke-width="0"/>
+<text x="108" y="724" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">GuardDuty</text>
+<text x="108" y="750" font-size="14" fill="#506782" font-weight="700" text-anchor="start">Finding 이벤트</text>
+<text x="108" y="774" font-size="14" fill="#506782" font-weight="700" text-anchor="start">High 7.0 이상</text>
+<rect x="256" y="704" width="50" height="22" rx="11" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="281" y="720" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">자동</text>
+<polyline points="318,756 328,756" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="332" y="696" width="224" height="120" rx="8" fill="#F6F9FD" stroke="#E9B52E" stroke-width="2"/>
+<rect x="332" y="696" width="6" height="120" rx="2" fill="#E9B52E" stroke="#E9B52E" stroke-width="0"/>
+<text x="348" y="724" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">EventBridge 규칙</text>
+<text x="348" y="750" font-size="14" fill="#506782" font-weight="700" text-anchor="start">severity &gt; 6.9</text>
+<text x="348" y="774" font-size="14" fill="#506782" font-weight="700" text-anchor="start">Medium → 티켓</text>
+<rect x="496" y="704" width="50" height="22" rx="11" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="521" y="720" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">자동</text>
+<polyline points="558,756 568,756" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="572" y="696" width="224" height="120" rx="8" fill="#F6F9FD" stroke="#E9B52E" stroke-width="2"/>
+<rect x="572" y="696" width="6" height="120" rx="2" fill="#E9B52E" stroke="#E9B52E" stroke-width="0"/>
+<text x="588" y="724" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">Automation 시작</text>
+<text x="588" y="750" font-size="14" fill="#506782" font-weight="700" text-anchor="start">증거 · 티켓 · 태그</text>
+<text x="588" y="774" font-size="14" fill="#506782" font-weight="700" text-anchor="start">aws:approve 알림</text>
+<rect x="736" y="704" width="50" height="22" rx="11" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="761" y="720" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">자동</text>
+<polyline points="798,756 808,756" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="812" y="696" width="224" height="120" rx="8" fill="#F6F9FD" stroke="#EE8434" stroke-width="2"/>
+<rect x="812" y="696" width="6" height="120" rx="2" fill="#EE8434" stroke="#EE8434" stroke-width="0"/>
+<text x="828" y="724" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">사고 지휘자 승인</text>
+<text x="828" y="750" font-size="14" fill="#506782" font-weight="700" text-anchor="start">원본 로그 2건 확인</text>
+<text x="828" y="774" font-size="14" fill="#506782" font-weight="700" text-anchor="start">30분 넘으면 Abort</text>
+<rect x="976" y="704" width="50" height="22" rx="11" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="1001" y="720" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">사람</text>
+<polyline points="1038,756 1048,756" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1052" y="696" width="224" height="120" rx="8" fill="#F6F9FD" stroke="#17A673" stroke-width="2"/>
+<rect x="1052" y="696" width="6" height="120" rx="2" fill="#17A673" stroke="#17A673" stroke-width="0"/>
+<text x="1068" y="724" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">역할 차단 · 격리</text>
+<text x="1068" y="750" font-size="14" fill="#506782" font-weight="700" text-anchor="start">AWSDenyAll 연결</text>
+<text x="1068" y="774" font-size="14" fill="#506782" font-weight="700" text-anchor="start">ContainEC2Instance</text>
+<rect x="1216" y="704" width="50" height="22" rx="11" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="1241" y="720" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">승인</text>
+<polyline points="1278,756 1288,756" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1292" y="696" width="224" height="120" rx="8" fill="#F6F9FD" stroke="#2F9BB3" stroke-width="2"/>
+<rect x="1292" y="696" width="6" height="120" rx="2" fill="#2F9BB3" stroke="#2F9BB3" stroke-width="0"/>
+<text x="1308" y="724" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">복구 확인</text>
+<text x="1308" y="750" font-size="14" fill="#506782" font-weight="700" text-anchor="start">GetObject 0건 확인</text>
+<text x="1308" y="774" font-size="14" fill="#506782" font-weight="700" text-anchor="start">정책 제거 · 정상 digest</text>
+<rect x="1456" y="704" width="50" height="22" rx="11" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="1481" y="720" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">사람</text>
+</svg>

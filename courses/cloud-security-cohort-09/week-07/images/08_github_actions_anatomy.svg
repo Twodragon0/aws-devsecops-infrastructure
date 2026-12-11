@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="940" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">08</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">GitHub Actions 읽는 법: 이벤트 → 워크플로 → 작업 → 단계 → 러너</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">작업은 기본으로 병렬, 단계는 같은 러너에서 순서대로 · uses는 남이 만든 코드를 내 작업 안에서 실행</text>
+<rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">uses 한 줄이 공급망입니다. 그 코드는 같은 작업의 토큰 · 자격 증명 · 소스에 닿을 수 있습니다.</text>
+<polygon points="60.0,152.0 241.0,152.0 255.0,167.0 241.0,182.0 60.0,182.0" fill="#DCE3EC"/>
+<text x="158.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">계획</text>
+<polygon points="245.0,152.0 426.0,152.0 440.0,167.0 426.0,182.0 245.0,182.0 259.0,167.0" fill="#DCE3EC"/>
+<text x="343.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">개발</text>
+<polygon points="430.0,152.0 611.0,152.0 625.0,167.0 611.0,182.0 430.0,182.0 444.0,167.0" fill="#17A673"/>
+<text x="528.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">빌드</text>
+<polygon points="615.0,152.0 796.0,152.0 810.0,167.0 796.0,182.0 615.0,182.0 629.0,167.0" fill="#8DB33A"/>
+<text x="713.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">테스트</text>
+<polygon points="800.0,152.0 981.0,152.0 995.0,167.0 981.0,182.0 800.0,182.0 814.0,167.0" fill="#E9B52E"/>
+<text x="898.5" y="172.4" font-size="15" fill="#3B2A00" font-weight="800" text-anchor="middle">릴리스</text>
+<polygon points="985.0,152.0 1166.0,152.0 1180.0,167.0 1166.0,182.0 985.0,182.0 999.0,167.0" fill="#EE8434"/>
+<text x="1083.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">배포</text>
+<polygon points="1170.0,152.0 1351.0,152.0 1365.0,167.0 1351.0,182.0 1170.0,182.0 1184.0,167.0" fill="#DCE3EC"/>
+<text x="1268.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">운영</text>
+<polygon points="1355.0,152.0 1522.0,152.0 1536.0,167.0 1522.0,182.0 1355.0,182.0 1369.0,167.0" fill="#DCE3EC"/>
+<text x="1453.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">모니터링</text>
+<rect x="60" y="206" width="700" height="632" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<text x="86" y="246" font-size="21" fill="#152A44" font-weight="800" text-anchor="start">.github/workflows/release.yml</text>
+<rect x="88" y="266" width="404" height="38" rx="8" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="100" y="292" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">on: push (branches: main)</text>
+<polyline points="500,285 526,285" fill="none" stroke="#2563EB" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="534" y="292" font-size="15" fill="#2563EB" font-weight="800" text-anchor="start">이벤트: 언제 시작하나</text>
+<rect x="88" y="318" width="404" height="38" rx="8" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="100" y="344" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">permissions: {}</text>
+<polyline points="500,337 526,337" fill="none" stroke="#B54444" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="534" y="344" font-size="15" fill="#B54444" font-weight="800" text-anchor="start">토큰 권한 0에서 시작</text>
+<rect x="88" y="370" width="404" height="38" rx="8" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="100" y="396" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">jobs:</text>
+<rect x="118" y="422" width="374" height="38" rx="8" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="130" y="448" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">build:  runs-on: ubuntu-latest</text>
+<polyline points="500,441 526,441" fill="none" stroke="#098C83" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="534" y="448" font-size="15" fill="#098C83" font-weight="800" text-anchor="start">작업 1 · 러너 한 대</text>
+<rect x="148" y="474" width="344" height="38" rx="8" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="160" y="500" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">- uses: actions/checkout@&lt;SHA&gt;</text>
+<polyline points="500,493 526,493" fill="none" stroke="#7046B5" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="534" y="500" font-size="15" fill="#7046B5" font-weight="800" text-anchor="start">단계: 액션 (남의 코드)</text>
+<rect x="148" y="526" width="344" height="38" rx="8" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="160" y="552" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">- run: ./ci/scan-source.sh</text>
+<polyline points="500,545 526,545" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="534" y="552" font-size="15" fill="#152A44" font-weight="800" text-anchor="start">단계: 셸 명령</text>
+<rect x="148" y="578" width="344" height="38" rx="8" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="160" y="604" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">- uses: docker/build-push-action@&lt;SHA&gt;</text>
+<polyline points="500,597 526,597" fill="none" stroke="#7046B5" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="534" y="604" font-size="15" fill="#7046B5" font-weight="800" text-anchor="start">단계: 액션</text>
+<rect x="118" y="630" width="374" height="38" rx="8" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="130" y="656" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">deploy:  needs: build</text>
+<polyline points="500,649 526,649" fill="none" stroke="#098C83" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="534" y="656" font-size="15" fill="#098C83" font-weight="800" text-anchor="start">작업 2 · build 뒤에</text>
+<rect x="148" y="682" width="344" height="38" rx="8" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="160" y="708" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">environment: prod</text>
+<polyline points="500,701 526,701" fill="none" stroke="#C87512" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="534" y="708" font-size="15" fill="#C87512" font-weight="800" text-anchor="start">승인 · 환경 시크릿</text>
+<rect x="148" y="734" width="344" height="38" rx="8" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="160" y="760" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">- run: cosign verify …</text>
+<polyline points="500,753 526,753" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="534" y="760" font-size="15" fill="#152A44" font-weight="800" text-anchor="start">단계: 검증 후 배포</text>
+<rect x="790" y="206" width="750" height="632" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<text x="816" y="246" font-size="21" fill="#152A44" font-weight="800" text-anchor="start">실행되면</text>
+<rect x="816" y="270" width="696" height="60" rx="12" fill="#E3ECFB" stroke="#2563EB" stroke-width="2"/>
+<text x="1164" y="308" font-size="18" fill="#2563EB" font-weight="800" text-anchor="middle">이벤트: main에 푸시 → 워크플로 실행 하나</text>
+<rect x="816" y="356" width="340" height="330" rx="14" fill="#F6F9FD" stroke="#098C83" stroke-width="2"/>
+<text x="836" y="392" font-size="20" fill="#098C83" font-weight="800" text-anchor="start">build 작업</text>
+<text x="836" y="420" font-size="14" fill="#506782" font-weight="600" text-anchor="start">러너 VM 한 대 · 끝나면 폐기</text>
+<rect x="836" y="440" width="300" height="44" rx="10" fill="#FFFFFF" stroke="#D5E2EF" stroke-width="1"/>
+<text x="856" y="469" font-size="16" fill="#152A44" font-weight="700" text-anchor="start">1. checkout</text>
+<rect x="836" y="498" width="300" height="44" rx="10" fill="#FFFFFF" stroke="#D5E2EF" stroke-width="1"/>
+<text x="856" y="527" font-size="16" fill="#152A44" font-weight="700" text-anchor="start">2. scan</text>
+<rect x="836" y="556" width="300" height="44" rx="10" fill="#FFFFFF" stroke="#D5E2EF" stroke-width="1"/>
+<text x="856" y="585" font-size="16" fill="#152A44" font-weight="700" text-anchor="start">3. build · push</text>
+<rect x="836" y="614" width="300" height="44" rx="10" fill="#FFFFFF" stroke="#D5E2EF" stroke-width="1"/>
+<text x="856" y="643" font-size="16" fill="#152A44" font-weight="700" text-anchor="start">4. sign · attest</text>
+<rect x="1172" y="356" width="340" height="330" rx="14" fill="#F6F9FD" stroke="#C87512" stroke-width="2"/>
+<text x="1192" y="392" font-size="20" fill="#C87512" font-weight="800" text-anchor="start">deploy 작업</text>
+<text x="1192" y="420" font-size="14" fill="#506782" font-weight="600" text-anchor="start">prod 승인 뒤에 러너가 시작</text>
+<rect x="1192" y="440" width="300" height="44" rx="10" fill="#FFFFFF" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1212" y="469" font-size="16" fill="#152A44" font-weight="700" text-anchor="start">1. cosign verify</text>
+<rect x="1192" y="498" width="300" height="44" rx="10" fill="#FFFFFF" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1212" y="527" font-size="16" fill="#152A44" font-weight="700" text-anchor="start">2. attestation verify</text>
+<rect x="1192" y="556" width="300" height="44" rx="10" fill="#FFFFFF" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1212" y="585" font-size="16" fill="#152A44" font-weight="700" text-anchor="start">3. digest로 배포</text>
+<polyline points="1158,510 1170,510" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="1164" y="708" font-size="16" fill="#506782" font-weight="700" text-anchor="middle">needs: build → deploy는 build가 성공해야 시작</text>
+<rect x="816" y="730" width="696" height="88" rx="12" fill="#FBEAEA" stroke="#E7B9B9" stroke-width="1"/>
+<text x="836" y="766" font-size="17" fill="#B54444" font-weight="800" text-anchor="start">같은 작업 안의 모든 단계가 공유하는 것</text>
+<text x="836" y="798" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">GITHUB_TOKEN · 설정된 AWS 자격 증명 · 체크아웃한 소스 · 작업 디렉터리</text>
+</svg>

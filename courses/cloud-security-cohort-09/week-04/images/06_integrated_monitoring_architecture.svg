@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">06</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">통합 보안 모니터링: 수집 → 중앙화 → 알림 → 대응</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">멀티 계정의 로그와 Finding을 모으고 담당자·런북까지 연결합니다</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">알림은 받는 사람, 판단 기준, 다음 행동이 정해져야 운영이 됩니다.</text>
+<rect x="60" y="170" width="340" height="560" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<text x="84" y="210" font-size="24" fill="#152A44" font-weight="800" text-anchor="start">워크로드 계정들</text>
+<rect x="84" y="236" width="292" height="60" rx="10" fill="#F6F9FD" stroke="#7046B5" stroke-width="2"/>
+<text x="230" y="274" font-size="19" fill="#152A44" font-weight="700" text-anchor="middle">CloudTrail 조직 추적</text>
+<rect x="84" y="315" width="292" height="60" rx="10" fill="#F6F9FD" stroke="#2563EB" stroke-width="2"/>
+<text x="230" y="353" font-size="19" fill="#152A44" font-weight="700" text-anchor="middle">AWS Config 기록</text>
+<rect x="84" y="394" width="292" height="60" rx="10" fill="#F6F9FD" stroke="#B54444" stroke-width="2"/>
+<text x="230" y="432" font-size="19" fill="#152A44" font-weight="700" text-anchor="middle">GuardDuty</text>
+<rect x="84" y="473" width="292" height="60" rx="10" fill="#F6F9FD" stroke="#C87512" stroke-width="2"/>
+<text x="230" y="511" font-size="19" fill="#152A44" font-weight="700" text-anchor="middle">Inspector</text>
+<rect x="84" y="552" width="292" height="60" rx="10" fill="#F6F9FD" stroke="#098C83" stroke-width="2"/>
+<text x="230" y="590" font-size="19" fill="#152A44" font-weight="700" text-anchor="middle">Security Hub</text>
+<rect x="84" y="631" width="292" height="60" rx="10" fill="#F6F9FD" stroke="#506782" stroke-width="2"/>
+<text x="230" y="669" font-size="19" fill="#152A44" font-weight="700" text-anchor="middle">VPC Flow Logs·앱 로그</text>
+<rect x="470" y="170" width="420" height="275" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="470" y="170" width="8" height="275" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="497" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">보안 도구 계정 (Audit)</text>
+<text x="498" y="258" font-size="18" fill="#506782" font-weight="500" text-anchor="start">위임 관리자: GuardDuty·Inspector</text>
+<text x="498" y="300" font-size="18" fill="#506782" font-weight="500" text-anchor="start">Security Hub 통합 보기</text>
+<text x="498" y="342" font-size="18" fill="#506782" font-weight="500" text-anchor="start">Config 집계기</text>
+<text x="498" y="384" font-size="18" fill="#506782" font-weight="500" text-anchor="start">Finding 분류·예외 처리</text>
+<rect x="470" y="470" width="420" height="260" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="470" y="470" width="8" height="260" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="497" y="513" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">로그 보관 계정 (Log Archive)</text>
+<text x="498" y="558" font-size="18" fill="#506782" font-weight="500" text-anchor="start">조직 CloudTrail → S3</text>
+<text x="498" y="600" font-size="18" fill="#506782" font-weight="500" text-anchor="start">Config 기록 전달</text>
+<text x="498" y="642" font-size="18" fill="#506782" font-weight="500" text-anchor="start">보존 기간·접근 최소화</text>
+<text x="498" y="684" font-size="18" fill="#506782" font-weight="500" text-anchor="start">로그 파일 무결성 검증</text>
+<rect x="960" y="170" width="300" height="165" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="960" y="170" width="8" height="165" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="987" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">EventBridge 규칙</text>
+<text x="988" y="258" font-size="18" fill="#506782" font-weight="500" text-anchor="start">심각도·유형 필터</text>
+<text x="988" y="298" font-size="18" fill="#506782" font-weight="500" text-anchor="start">샘플 Finding으로 검증</text>
+<rect x="960" y="362" width="300" height="165" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="960" y="362" width="8" height="165" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="987" y="405" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">알림·티켓</text>
+<text x="988" y="450" font-size="18" fill="#506782" font-weight="500" text-anchor="start">SNS · 채팅 · 이메일</text>
+<text x="988" y="490" font-size="18" fill="#506782" font-weight="500" text-anchor="start">티켓 자동 생성</text>
+<rect x="960" y="554" width="300" height="176" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="960" y="554" width="8" height="176" rx="3" fill="#506782" stroke="#506782" stroke-width="0"/>
+<text x="987" y="597" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">선택: SIEM</text>
+<text x="988" y="642" font-size="18" fill="#506782" font-weight="500" text-anchor="start">Security Lake (OCSF)</text>
+<text x="988" y="682" font-size="18" fill="#506782" font-weight="500" text-anchor="start">OpenSearch · Datadog</text>
+<rect x="1330" y="170" width="210" height="560" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1330" y="170" width="8" height="560" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="1357" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">담당자</text>
+<text x="1358" y="258" font-size="18" fill="#506782" font-weight="500" text-anchor="start">1차 판단 기준</text>
+<text x="1358" y="314" font-size="18" fill="#506782" font-weight="500" text-anchor="start">런북 링크</text>
+<text x="1358" y="370" font-size="18" fill="#506782" font-weight="500" text-anchor="start">에스컬레이션</text>
+<text x="1358" y="426" font-size="18" fill="#506782" font-weight="500" text-anchor="start">격리 승인 조건</text>
+<text x="1358" y="482" font-size="18" fill="#506782" font-weight="500" text-anchor="start">종결·재발 방지</text>
+<text x="1358" y="538" font-size="18" fill="#506782" font-weight="500" text-anchor="start">주간 리뷰</text>
+<text x="1358" y="594" font-size="18" fill="#506782" font-weight="500" text-anchor="start">정기 모의훈련</text>
+<polyline points="404,330 464,330" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="404,600 464,600" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="894,252 954,252" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="1110,339 1110,357" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<polyline points="894,640 954,640" fill="none" stroke="#506782" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+<polyline points="1264,444 1324,444" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="800" y="770" font-size="18" fill="#506782" font-weight="600" text-anchor="middle">Control Tower 기본 공유 계정: 관리 계정 · Log Archive · Audit (랜딩 존 4.0부터 Config·CloudTrail 통합은 선택)</text>
+</svg>

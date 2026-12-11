@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">04</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">런타임 탐지: 출처마다 보는 층이 다릅니다</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">Kubernetes API · 컨테이너 런타임 · AWS API · 실습 D의 모의 이벤트 E1~E5</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">Falco와 GuardDuty는 기본으로 파드를 멈추거나 지우지 않습니다. 알림 다음 행동은 런북이 정합니다.</text>
+<rect x="60" y="168" width="1480" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="168" width="8" height="176" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="88" y="216" font-size="23" fill="#152A44" font-weight="800" text-anchor="start">Kubernetes API</text>
+<text x="88" y="252" font-size="17" fill="#506782" font-weight="600" text-anchor="start">누가 어떤 API로 파드에 접근했나</text>
+<rect x="440" y="190" width="400" height="132" rx="12" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="460" y="230" font-size="19" fill="#2563EB" font-weight="800" text-anchor="start">GuardDuty EKS Protection</text>
+<text x="460" y="268" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">EKS 감사 로그를 독립 스트림으로 분석</text>
+<rect x="860" y="190" width="400" height="132" rx="12" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="880" y="230" font-size="19" fill="#2563EB" font-weight="800" text-anchor="start">Falco (k8saudit 플러그인)</text>
+<text x="880" y="268" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">감사 로그 이벤트에 규칙 적용</text>
+<rect x="1280" y="220" width="236" height="72" rx="12" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="1398" y="264" font-size="17" fill="#754E10" font-weight="800" text-anchor="middle">E1 exec 요청</text>
+<rect x="60" y="364" width="1480" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="364" width="8" height="176" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="88" y="412" font-size="23" fill="#152A44" font-weight="800" text-anchor="start">컨테이너 런타임 (노드)</text>
+<text x="88" y="448" font-size="17" fill="#506782" font-weight="600" text-anchor="start">컨테이너 안에서 무엇이 실행됐나</text>
+<rect x="440" y="386" width="400" height="132" rx="12" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="460" y="426" font-size="19" fill="#B54444" font-weight="800" text-anchor="start">Falco</text>
+<text x="460" y="464" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">커널 시스템 호출 + 우리가 정한 규칙</text>
+<rect x="860" y="386" width="400" height="132" rx="12" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="880" y="426" font-size="19" fill="#B54444" font-weight="800" text-anchor="start">GuardDuty Runtime Monitoring</text>
+<text x="880" y="464" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">에이전트: 파일 · 프로세스 · 명령줄 · 네트워크</text>
+<rect x="1280" y="416" width="236" height="72" rx="12" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="1398" y="460" font-size="17" fill="#754E10" font-weight="800" text-anchor="middle">E2~E4 셸 · 새 바이너리</text>
+<rect x="60" y="560" width="1480" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="560" width="8" height="176" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="88" y="608" font-size="23" fill="#152A44" font-weight="800" text-anchor="start">AWS API</text>
+<text x="88" y="644" font-size="17" fill="#506782" font-weight="600" text-anchor="start">파드 역할로 무엇을 읽었나</text>
+<rect x="440" y="582" width="400" height="132" rx="12" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="460" y="622" font-size="19" fill="#C87512" font-weight="800" text-anchor="start">CloudTrail</text>
+<text x="460" y="660" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">역할 세션의 API 호출</text>
+<rect x="860" y="582" width="400" height="132" rx="12" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="880" y="622" font-size="19" fill="#C87512" font-weight="800" text-anchor="start">S3 데이터 이벤트 (5주차)</text>
+<text x="880" y="660" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">선택한 버킷의 GetObject</text>
+<rect x="1280" y="612" width="236" height="72" rx="12" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="1398" y="656" font-size="17" fill="#754E10" font-weight="800" text-anchor="middle">E5 GetObject</text>
+<text x="800" y="788" font-size="16" fill="#506782" font-weight="600" text-anchor="middle">GuardDuty Runtime Monitoring은 Fargate에서 실행되는 EKS 파드를 지원하지 않습니다 · 예전 EKS Runtime Monitoring 설정은 자동 이전되지 않음</text>
+</svg>

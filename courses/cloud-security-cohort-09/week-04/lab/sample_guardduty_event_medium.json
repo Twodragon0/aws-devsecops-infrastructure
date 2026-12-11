@@ -1,0 +1,24 @@
+{
+  "version": "0",
+  "id": "00000000-0000-4000-8000-000000000002",
+  "detail-type": "GuardDuty Finding",
+  "source": "aws.guardduty",
+  "account": "123456789012",
+  "time": "2026-11-21T01:00:00Z",
+  "region": "ap-northeast-2",
+  "resources": [],
+  "detail": {
+    "schemaVersion": "2.0",
+    "accountId": "123456789012",
+    "region": "ap-northeast-2",
+    "id": "sample-week4-2",
+    "type": "Backdoor:EC2/DenialOfService.Tcp",
+    "severity": 5.0,
+    "title": "Week 4 lab sample event (모의 데이터, 실제 Finding 아님)",
+    "service": {
+      "additionalInfo": {
+        "sample": true
+      }
+    }
+  }
+}

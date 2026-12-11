@@ -80,6 +80,9 @@ graph TB
 
 ### 강의 주차별 상세 내용
 
+
+> 9기 주차별 티스토리 글의 원고·도식·슬라이드는 [`courses/cloud-security-cohort-09/`](courses/cloud-security-cohort-09/README.md)에 있습니다.
+
 | 주차 | 강의 주제 | 관련 프로젝트 | 블로그 링크 |
 |------|----------|-------------|-----------|
 | 1주차 | 인프라의 본질 (On-Premise vs Cloud) | `VPC/`, `EC2/` | [강의 링크](https://twodragon.tistory.com) |

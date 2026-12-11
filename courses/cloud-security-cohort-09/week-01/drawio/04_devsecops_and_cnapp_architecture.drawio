@@ -1,0 +1,119 @@
+<mxfile host="app.diagrams.net" modified="2026-10-13T14:00:00.000Z" agent="Mozilla/5.0" version="21.0.0" type="device">
+  <diagram id="diag_04_devsecops" name="DevSecOps_and_CNAPP">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1200" pageHeight="850" background="#FFFFFF" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" value="모던 보안 패러다임: DevSecOps (Shift Left) &amp; CNAPP 아키텍처" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=24;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="50" y="30" width="1100" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="subtitle" value="배포 병목 탈피! 개발 전 주기 자동화 보안 내재화와 클라우드 네이티브 보호 플랫폼" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=14;fontColor=#64748B;" vertex="1" parent="1">
+          <mxGeometry x="50" y="70" width="1100" height="25" as="geometry" />
+        </mxCell>
+        <mxCell id="box_pipe" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#CBD5E1;strokeWidth=2;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="105" width="1100" height="320" as="geometry" />
+        </mxCell>
+        <mxCell id="pipe_header" value="🔄 DevSecOps 파이프라인 (Shift Left 전략)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#1E293B;" vertex="1" parent="1">
+          <mxGeometry x="70" y="115" width="600" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="legacy_bar" value="❌ 기존 모델 (레거시): 개발(Dev) ──▶ 운영(Ops) ──▶ 🛑 [보안팀 경찰관 검수 - 배포 병목 &amp; 오픈 직전 재개발]" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEE2E2;strokeColor=#EF4444;fontColor=#991B1B;fontSize=11;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="150" width="1060" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p_1" value="1️⃣ Plan &amp; Code
+
+• IDE 실시간 보안 린터
+• Pre-commit Hook
+• 시크릿 유출 차단
+(Gitleaks, Trufflehog)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="70" y="195" width="195" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="p_2" value="2️⃣ Build (CI)
+
+• SAST (정적 코드 분석)
+(SonarQube, Semgrep)
+• SCA (오픈소스 의존성)
+(Snyk, Dependency-Check)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="285" y="195" width="195" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="p_3" value="3️⃣ Test &amp; Package
+
+• 컨테이너 취약점 스캔
+(Trivy, Grype)
+• DAST (동적 웹 분석)
+(OWASP ZAP)
+• SBOM 생성" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="500" y="195" width="195" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="p_4" value="4️⃣ Deploy (CD)
+
+• IaC 보안 템플릿 검사
+(Checkov, tfsec)
+• 서명 검증 (Cosign)
+• 배포 승인 가드레일" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="715" y="195" width="195" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="p_5" value="5️⃣ Monitor &amp; Run
+
+• 런타임 위협 탐지
+(Falco, eBPF)
+• API 비정상 행위 감시
+• 자동 격리 및 알림" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#3B82F6;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="930" y="195" width="200" height="140" as="geometry" />
+        </mxCell>
+        <mxCell id="shift_left_bar" value="⬅️⬅️⬅️ [Shift Left]: 보안을 파이프라인 가장 왼쪽(개발 초기)으로 이동하여 버그 수정 비용을 90% 이상 절감!" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#10B981;fontColor=#065F46;fontSize=12;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="70" y="350" width="1060" height="35" as="geometry" />
+        </mxCell>
+        <mxCell id="pe_1" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#3B82F6;strokeWidth=2;endArrow=classic;endFill=1;" edge="1" parent="1" source="p_1" target="p_2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe_2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#3B82F6;strokeWidth=2;endArrow=classic;endFill=1;" edge="1" parent="1" source="p_2" target="p_3">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe_3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#3B82F6;strokeWidth=2;endArrow=classic;endFill=1;" edge="1" parent="1" source="p_3" target="p_4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="pe_4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#3B82F6;strokeWidth=2;endArrow=classic;endFill=1;" edge="1" parent="1" source="p_4" target="p_5">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="box_cnapp" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=2;arcSize=4;" vertex="1" parent="1">
+          <mxGeometry x="50" y="440" width="1100" height="380" as="geometry" />
+        </mxCell>
+        <mxCell id="cnapp_header" value="🛡️ 클라우드 네이티브 보안 플랫폼: CNAPP (Cloud Native Application Protection Platform)" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;rounded=0;fontSize=16;fontStyle=1;fontColor=#0F172A;" vertex="1" parent="1">
+          <mxGeometry x="70" y="450" width="800" height="30" as="geometry" />
+        </mxCell>
+        <mxCell id="cnapp_cspm" value="🛡️ CSPM (클라우드 보안 태세 관리)
+Cloud Security Posture Management
+
+• 인프라 설정 오류(Misconfiguration) 실시간 탐지
+• S3 버킷 퍼블릭 오픈, 보안그룹 0.0.0.0/0 감시
+• CIS Benchmark, ISMS 규제 컴플라이언스 감사
+• 대표 도구: AWS Security Hub, Prowler, Wiz" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FEF3C7;strokeColor=#F59E0B;strokeWidth=2;fontColor=#92400E;fontSize=11;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="70" y="490" width="340" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="cnapp_cwpp" value="🔍 CWPP (클라우드 워크로드 보호)
+Cloud Workload Protection Platform
+
+• VM, K8s Pod, 서버리스 런타임 위협 보호
+• 컨테이너 런타임 내 악성 프로세스 및 역쉘 탐지
+• eBPF 커널 레벨 시스템 콜 실시간 모니터링
+• 대표 도구: Falco, Prisma Cloud, AWS GuardDuty" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DBEAFE;strokeColor=#3B82F6;strokeWidth=2;fontColor=#1E40AF;fontSize=11;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="430" y="490" width="340" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="cnapp_ciem" value="🔑 CIEM (클라우드 인프라 권한 관리)
+Cloud Infrastructure Entitlement Management
+
+• 과도하게 부여된 과잉 IAM 권한(Over-privileged) 식별
+• 사용되지 않는 미사용 권한(Unused Role) 자동 회수
+• 최소 권한 원칙(Least Privilege) 지속적 자동화
+• 대표 도구: AWS IAM Access Analyzer, Ermetic" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EDE9FE;strokeColor=#8B5CF6;strokeWidth=2;fontColor=#5B21B6;fontSize=11;align=left;spacingLeft=12;" vertex="1" parent="1">
+          <mxGeometry x="790" y="490" width="340" height="190" as="geometry" />
+        </mxCell>
+        <mxCell id="zt_bar" value="🏛️ [Zero Trust 핵심 원칙] &quot;Never Trust, Always Verify (아무도 신뢰하지 말고, 매 순간 검증하라)&quot;
+
+신원(Identity) + 기기 상태(Device Posture) + 접속 맥락(Context)을 매 요청마다 종합 평가하여 동적 최소 권한만 부여" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#1E293B;strokeColor=#0F172A;fontColor=#FFFFFF;fontSize=12;fontStyle=1;align=center;" vertex="1" parent="1">
+          <mxGeometry x="70" y="700" width="1060" height="95" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

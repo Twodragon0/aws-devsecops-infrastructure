@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">05</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">런타임 탐지 → 격리 → 보존 → 복구 흐름도</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">EKS 모범 사례 가이드의 순서: 격리하고 증거를 남긴 뒤, 수정본을 띄우고 나서 지웁니다</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">kubectl delete pod는 첫 행동이 아닙니다. 삭제는 증거 확보와 대체 파드 배포 뒤에 합니다.</text>
+<rect x="60" y="168" width="460" height="230" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="168" width="8" height="230" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="87" y="211" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">1 알림·확인</text>
+<text x="88" y="256" font-size="18" fill="#506782" font-weight="500" text-anchor="start">파드 · 노드 · digest · 프로세스</text>
+<text x="88" y="296" font-size="18" fill="#506782" font-weight="500" text-anchor="start">exec 감사 기록과 티켓 대조</text>
+<polyline points="524,283 556,283" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="560" y="168" width="460" height="230" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="560" y="168" width="8" height="230" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="587" y="211" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">2 격리</text>
+<text x="588" y="256" font-size="18" fill="#506782" font-weight="500" text-anchor="start">노드 cordon · 조사 중 표시 (먼저)</text>
+<text x="588" y="296" font-size="18" fill="#506782" font-weight="500" text-anchor="start">허용 정책 확인 → 차단 정책 · 조사 레이블</text>
+<text x="588" y="336" font-size="18" fill="#506782" font-weight="500" text-anchor="start">셀렉터 레이블 변경 → 대체 파드</text>
+<polyline points="1024,283 1056,283" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1060" y="168" width="460" height="230" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1060" y="168" width="8" height="230" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="1087" y="211" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">3 보존</text>
+<text x="1088" y="256" font-size="18" fill="#506782" font-weight="500" text-anchor="start">파드 정의 · 이벤트 · 로그</text>
+<text x="1088" y="296" font-size="18" fill="#506782" font-weight="500" text-anchor="start">노드 런타임 상태 · 메모리 · EBS</text>
+<text x="1088" y="336" font-size="18" fill="#506782" font-weight="500" text-anchor="start">CloudTrail로 역할의 읽기 확인</text>
+<rect x="60" y="458" width="460" height="230" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="458" width="8" height="230" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="87" y="501" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">4 복구</text>
+<text x="88" y="546" font-size="18" fill="#506782" font-weight="500" text-anchor="start">수정 이미지 또는 승인 digest 배포</text>
+<text x="88" y="586" font-size="18" fill="#506782" font-weight="500" text-anchor="start">대체 파드 확인 후 조사 파드 정리</text>
+<polyline points="524,573 556,573" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="560" y="458" width="460" height="230" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="560" y="458" width="8" height="230" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="587" y="501" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">5 자격 증명</text>
+<text x="588" y="546" font-size="18" fill="#506782" font-weight="500" text-anchor="start">역할 활성 세션 취소</text>
+<text x="588" y="586" font-size="18" fill="#506782" font-weight="500" text-anchor="start">파드가 읽을 수 있던 Secret 교체</text>
+<text x="588" y="626" font-size="18" fill="#506782" font-weight="500" text-anchor="start">정상 파드도 새 세션 필요</text>
+<polyline points="1024,573 1056,573" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1060" y="458" width="460" height="230" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1060" y="458" width="8" height="230" rx="3" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<text x="1087" y="501" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">6 재점검</text>
+<text x="1088" y="546" font-size="18" fill="#506782" font-weight="500" text-anchor="start">enforce 적용 · 스캔 필터 추가</text>
+<text x="1088" y="586" font-size="18" fill="#506782" font-weight="500" text-anchor="start">시험 알림 → 격리 재시험</text>
+<text x="1088" y="626" font-size="18" fill="#506782" font-weight="500" text-anchor="start">W6-001 카드 종료 판단</text>
+<polyline points="1290,402 1290,430 290,430 290,454" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="60" y="708" width="1480" height="92" rx="14" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<text x="84" y="744" font-size="18" fill="#B54444" font-weight="800" text-anchor="start">격리의 한계</text>
+<rect x="84" y="754" width="168.88" height="38" rx="19" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="168.44" y="780" font-size="16" fill="#2563EB" font-weight="700" text-anchor="middle">지원 플러그인 필요</text>
+<rect x="264.88" y="754" width="168.88" height="38" rx="19" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<text x="349.32" y="780" font-size="16" fill="#7046B5" font-weight="700" text-anchor="middle">허용 정책은 합집합</text>
+<rect x="445.76" y="754" width="211.76" height="38" rx="19" fill="#FFFFFF" stroke="#C87512" stroke-width="2"/>
+<text x="551.64" y="780" font-size="16" fill="#C87512" font-weight="700" text-anchor="middle">기존 연결은 남을 수 있음</text>
+<rect x="669.52" y="754" width="254.0" height="38" rx="19" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="796.52" y="780" font-size="16" fill="#098C83" font-weight="700" text-anchor="middle">VPC CNI: 같은 노드 규칙 공유</text>
+<rect x="935.52" y="754" width="204.72" height="38" rx="19" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<text x="1037.8799999999999" y="780" font-size="16" fill="#B54444" font-weight="700" text-anchor="middle">호스트 침해 → 보안 그룹</text>
+</svg>

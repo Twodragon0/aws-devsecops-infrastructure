@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">01</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">1~5주차 흐름: 지난 자료가 이번 실습에 쓰이는 자리</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">네트워크 경계 → 아키텍처 → 운영표 → 개선 과제 → 여러 계정의 감사 로그</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">4주차 카드 W4-002를 5주차에 여러 계정으로 넓힙니다. 계정마다 판정이 다르면 행을 나눕니다.</text>
+<rect x="70" y="176" width="272" height="470" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="176" width="8" height="470" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="97" y="219" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">1주차</text>
+<text x="98" y="264" font-size="23" fill="#506782" font-weight="500" text-anchor="start">네트워크와</text>
+<text x="98" y="304" font-size="23" fill="#506782" font-weight="500" text-anchor="start">신뢰 경계</text>
+<rect x="88" y="352" width="236" height="2" rx="0" fill="#D7E2EF" stroke="#D7E2EF" stroke-width="0"/>
+<text x="98" y="396" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">이번 주에 쓰는 것</text>
+<text x="98" y="442" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">서비스 운영자와</text>
+<text x="98" y="480" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">로그 보관 담당 경계</text>
+<rect x="98" y="576" width="132.34000000000003" height="38" rx="19" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="164.17000000000002" y="602" font-size="17" fill="#2563EB" font-weight="700" text-anchor="middle">티스토리 712</text>
+<polyline points="346,411 363,411" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="367" y="176" width="272" height="470" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="367" y="176" width="8" height="470" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="394" y="219" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">2주차</text>
+<text x="395" y="264" font-size="23" fill="#506782" font-weight="500" text-anchor="start">AWS 아키텍처</text>
+<rect x="385" y="352" width="236" height="2" rx="0" fill="#D7E2EF" stroke="#D7E2EF" stroke-width="0"/>
+<text x="395" y="396" font-size="18" fill="#098C83" font-weight="800" text-anchor="start">이번 주에 쓰는 것</text>
+<text x="395" y="442" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">역할·버킷·로그</text>
+<text x="395" y="480" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">목적지를 계정별로</text>
+<rect x="395" y="576" width="132.34000000000003" height="38" rx="19" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="461.17" y="602" font-size="17" fill="#098C83" font-weight="700" text-anchor="middle">티스토리 713</text>
+<polyline points="643,411 660,411" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="664" y="176" width="272" height="470" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="664" y="176" width="8" height="470" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="691" y="219" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">3주차</text>
+<text x="692" y="264" font-size="23" fill="#506782" font-weight="500" text-anchor="start">보안·FinOps</text>
+<text x="692" y="304" font-size="23" fill="#506782" font-weight="500" text-anchor="start">운영표</text>
+<rect x="682" y="352" width="236" height="2" rx="0" fill="#D7E2EF" stroke="#D7E2EF" stroke-width="0"/>
+<text x="692" y="396" font-size="18" fill="#C87512" font-weight="800" text-anchor="start">이번 주에 쓰는 것</text>
+<text x="692" y="442" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">데이터 이벤트 수집량</text>
+<text x="692" y="480" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">보존 기간 검토 담당</text>
+<rect x="692" y="576" width="132.34000000000003" height="38" rx="19" fill="#FFFFFF" stroke="#C87512" stroke-width="2"/>
+<text x="758.1700000000001" y="602" font-size="17" fill="#C87512" font-weight="700" text-anchor="middle">티스토리 714</text>
+<polyline points="940,411 957,411" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="961" y="176" width="272" height="470" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="961" y="176" width="8" height="470" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="988" y="219" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">4주차</text>
+<text x="989" y="264" font-size="23" fill="#506782" font-weight="500" text-anchor="start">개선 과제와 증적</text>
+<rect x="979" y="352" width="236" height="2" rx="0" fill="#D7E2EF" stroke="#D7E2EF" stroke-width="0"/>
+<text x="989" y="396" font-size="18" fill="#7046B5" font-weight="800" text-anchor="start">이번 주에 쓰는 것</text>
+<text x="989" y="442" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">W4-002: 중요 버킷</text>
+<text x="989" y="480" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">읽기 기록 없음</text>
+<rect x="989" y="576" width="132.34000000000003" height="38" rx="19" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<text x="1055.17" y="602" font-size="17" fill="#7046B5" font-weight="700" text-anchor="middle">티스토리 715</text>
+<polyline points="1237,411 1254,411" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1258" y="176" width="272" height="470" rx="18" fill="#FDF3F3" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1258" y="176" width="8" height="470" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="1285" y="219" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">5주차</text>
+<text x="1286" y="264" font-size="23" fill="#506782" font-weight="500" text-anchor="start">Control Tower</text>
+<text x="1286" y="304" font-size="23" fill="#506782" font-weight="500" text-anchor="start">SCP 거버넌스</text>
+<rect x="1276" y="352" width="236" height="2" rx="0" fill="#D7E2EF" stroke="#D7E2EF" stroke-width="0"/>
+<text x="1286" y="396" font-size="18" fill="#B54444" font-weight="800" text-anchor="start">이번 주에 쓰는 것</text>
+<text x="1286" y="442" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">W5-001: 계정별</text>
+<text x="1286" y="480" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">판정과 재점검</text>
+<rect x="1286" y="576" width="86.78" height="38" rx="19" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<text x="1329.39" y="602" font-size="17" fill="#B54444" font-weight="700" text-anchor="middle">이번 글</text>
+<rect x="70" y="680" width="1460" height="110" rx="12" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="800.0" y="743.28" font-size="23" fill="#754E10" font-weight="700" text-anchor="middle">질문: 한 계정의 로그 중지 거부 알림만 보고 두 계정 모두 읽기 기록을 남긴다고 말할 수 있을까?</text>
+</svg>

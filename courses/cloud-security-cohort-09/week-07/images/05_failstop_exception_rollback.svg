@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="940" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">05</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">중단 · 예외 · 롤백 판정</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">게이트 결과를 받으면 위에서부터 차례로 묻습니다 (수업용 예시 기준)</text>
+<rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">예외는 기한이 있는 기록이고, 롤백도 같은 검증 게이트를 거칩니다.</text>
+<polygon points="60.0,152.0 241.0,152.0 255.0,167.0 241.0,182.0 60.0,182.0" fill="#DCE3EC"/>
+<text x="158.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">계획</text>
+<polygon points="245.0,152.0 426.0,152.0 440.0,167.0 426.0,182.0 245.0,182.0 259.0,167.0" fill="#DCE3EC"/>
+<text x="343.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">개발</text>
+<polygon points="430.0,152.0 611.0,152.0 625.0,167.0 611.0,182.0 430.0,182.0 444.0,167.0" fill="#DCE3EC"/>
+<text x="528.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">빌드</text>
+<polygon points="615.0,152.0 796.0,152.0 810.0,167.0 796.0,182.0 615.0,182.0 629.0,167.0" fill="#8DB33A"/>
+<text x="713.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">테스트</text>
+<polygon points="800.0,152.0 981.0,152.0 995.0,167.0 981.0,182.0 800.0,182.0 814.0,167.0" fill="#E9B52E"/>
+<text x="898.5" y="172.4" font-size="15" fill="#3B2A00" font-weight="800" text-anchor="middle">릴리스</text>
+<polygon points="985.0,152.0 1166.0,152.0 1180.0,167.0 1166.0,182.0 985.0,182.0 999.0,167.0" fill="#DCE3EC"/>
+<text x="1083.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">배포</text>
+<polygon points="1170.0,152.0 1351.0,152.0 1365.0,167.0 1351.0,182.0 1170.0,182.0 1184.0,167.0" fill="#DCE3EC"/>
+<text x="1268.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">운영</text>
+<polygon points="1355.0,152.0 1522.0,152.0 1536.0,167.0 1522.0,182.0 1355.0,182.0 1369.0,167.0" fill="#DCE3EC"/>
+<text x="1453.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">모니터링</text>
+<rect x="60" y="204" width="520" height="108" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="204" width="8" height="108" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="86" y="248" font-size="21" fill="#152A44" font-weight="800" text-anchor="start">① 검사기 오류 · 결과 없음?</text>
+<text x="88" y="284" font-size="16" fill="#506782" font-weight="600" text-anchor="start">시간 초과 · 결과 파일 누락 · 출력 값 이상</text>
+<polyline points="584,258 656,258" fill="none" stroke="#B54444" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="616" y="244" font-size="15" fill="#B54444" font-weight="800" text-anchor="middle">예</text>
+<rect x="660" y="222" width="290" height="72" rx="12" fill="#FBEAEA" stroke="#B54444" stroke-width="2"/>
+<text x="805" y="266" font-size="18" fill="#B54444" font-weight="800" text-anchor="middle">중단 (fail closed)</text>
+<polyline points="320,314 320,342" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="336" y="334" font-size="15" fill="#152A44" font-weight="800" text-anchor="start">아니오</text>
+<rect x="60" y="346" width="520" height="108" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="346" width="8" height="108" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="86" y="390" font-size="21" fill="#152A44" font-weight="800" text-anchor="start">② 예외 불가 항목?</text>
+<text x="88" y="426" font-size="16" fill="#506782" font-weight="600" text-anchor="start">비밀 값 · 악성 패키지 · 서명/증명 실패</text>
+<polyline points="584,400 656,400" fill="none" stroke="#B54444" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="616" y="386" font-size="15" fill="#B54444" font-weight="800" text-anchor="middle">예</text>
+<rect x="660" y="364" width="290" height="72" rx="12" fill="#FBEAEA" stroke="#B54444" stroke-width="2"/>
+<text x="805" y="408" font-size="18" fill="#B54444" font-weight="800" text-anchor="middle">중단 · 원인 제거 후 재빌드</text>
+<polyline points="320,456 320,484" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="336" y="476" font-size="15" fill="#152A44" font-weight="800" text-anchor="start">아니오</text>
+<rect x="60" y="488" width="520" height="108" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="488" width="8" height="108" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="86" y="532" font-size="21" fill="#152A44" font-weight="800" text-anchor="start">③ 임계값 초과?</text>
+<text x="88" y="568" font-size="16" fill="#506782" font-weight="600" text-anchor="start">수정본 있는 Critical/High 1건 이상</text>
+<polyline points="584,542 656,542" fill="none" stroke="#098C83" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="616" y="528" font-size="15" fill="#098C83" font-weight="800" text-anchor="middle">아니오</text>
+<rect x="660" y="506" width="290" height="72" rx="12" fill="#E6F4F2" stroke="#098C83" stroke-width="2"/>
+<text x="805" y="550" font-size="18" fill="#098C83" font-weight="800" text-anchor="middle">승인 단계로</text>
+<polyline points="320,598 320,626" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="336" y="618" font-size="15" fill="#152A44" font-weight="800" text-anchor="start">예</text>
+<rect x="60" y="630" width="520" height="108" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="630" width="8" height="108" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="86" y="674" font-size="21" fill="#152A44" font-weight="800" text-anchor="start">④ 유효한 예외 기록?</text>
+<text x="88" y="710" font-size="16" fill="#506782" font-weight="600" text-anchor="start">범위 · 승인자(≠요청자) · 만료 전</text>
+<polyline points="584,684 656,684" fill="none" stroke="#C87512" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="616" y="670" font-size="15" fill="#C87512" font-weight="800" text-anchor="middle">예</text>
+<rect x="660" y="648" width="290" height="72" rx="12" fill="#FFF4DF" stroke="#C87512" stroke-width="2"/>
+<text x="805" y="692" font-size="18" fill="#C87512" font-weight="800" text-anchor="middle">통과 · 만료일 재점검</text>
+<polyline points="320,738 320,766" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<text x="336" y="758" font-size="15" fill="#152A44" font-weight="800" text-anchor="start">아니오</text>
+<rect x="60" y="770" width="890" height="66" rx="12" fill="#FBEAEA" stroke="#B54444" stroke-width="2"/>
+<text x="505" y="812" font-size="19" fill="#B54444" font-weight="800" text-anchor="middle">중단 → 예외 요청: Critical 최대 7일 · High 최대 30일</text>
+<rect x="990" y="204" width="550" height="632" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="990" y="204" width="8" height="632" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="1016" y="248" font-size="23" fill="#152A44" font-weight="800" text-anchor="start">롤백: 확인된 정상 digest</text>
+<text x="1018" y="282" font-size="16" fill="#506782" font-weight="600" text-anchor="start">‘어제 버전’이 아니라 세 조건을 모두 만족하는 digest</text>
+<rect x="1014" y="310" width="502" height="60" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<rect x="1030" y="330" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="1064" y="347" font-size="17" fill="#152A44" font-weight="700" text-anchor="start">운영에 배포된 이력이 있다</text>
+<rect x="1014" y="386" width="502" height="60" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<rect x="1030" y="406" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="1064" y="423" font-size="17" fill="#152A44" font-weight="700" text-anchor="start">지금 다시 서명 · 출처 검증을 통과한다</text>
+<rect x="1014" y="462" width="502" height="60" rx="10" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<rect x="1030" y="482" width="20" height="20" rx="4" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="1064" y="499" font-size="17" fill="#152A44" font-weight="700" text-anchor="start">현재 취약점 데이터로 중단 조건에 안 걸린다</text>
+<rect x="1014" y="552" width="502" height="72" rx="12" fill="#E6F4F2" stroke="#098C83" stroke-width="2"/>
+<text x="1265" y="596" font-size="19" fill="#098C83" font-weight="800" text-anchor="middle">같은 검증 게이트를 거쳐 배포</text>
+<rect x="1014" y="644" width="502" height="168" rx="12" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="1034" y="682" font-size="17" fill="#754E10" font-weight="800" text-anchor="start">정상 digest도 침해 의존성을 담고 있다면</text>
+<text x="1034" y="722" font-size="17" fill="#754E10" font-weight="700" text-anchor="start">롤백하지 않습니다</text>
+<text x="1034" y="758" font-size="17" fill="#754E10" font-weight="700" text-anchor="start">수정본 빌드(roll forward)</text>
+<text x="1034" y="794" font-size="17" fill="#754E10" font-weight="700" text-anchor="start">또는 서비스 리드가 기능 중단 결정</text>
+</svg>

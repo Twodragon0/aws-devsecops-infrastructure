@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">08</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">제로트러스트 거버넌스 지도: 이번 주는 어디일까?</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">참고: QueryPie Zero Trust Framework V4 구성도를 수업용으로 단순화해 다시 그림 · 제품명은 예시</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">AWS Organizations·Control Tower·SCP·RCP는 &#x27;클라우드 계정 가드레일&#x27; 층입니다. 모든 층은 로그로 증명합니다.</text>
+<rect x="70" y="170" width="420" height="146" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="170" width="8" height="146" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="97" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start"></text>
+<text x="98" y="258" font-size="18" fill="#506782" font-weight="500" text-anchor="start">IdP + SSO · MFA</text>
+<text x="98" y="288" font-size="18" fill="#506782" font-weight="500" text-anchor="start">IAM Identity Center 연동</text>
+<rect x="95" y="188" width="34" height="34" rx="17" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="112" y="212.14" font-size="19.549999999999997" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+<text x="142" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">신원</text>
+<rect x="70" y="330" width="420" height="146" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="330" width="8" height="146" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="97" y="373" font-size="25" fill="#152A44" font-weight="800" text-anchor="start"></text>
+<text x="98" y="418" font-size="18" fill="#506782" font-weight="500" text-anchor="start">MDM 등록 · EDR 상태</text>
+<text x="98" y="448" font-size="18" fill="#506782" font-weight="500" text-anchor="start">등록된 기기만 접속</text>
+<rect x="95" y="348" width="34" height="34" rx="17" fill="#098C83" stroke="#FFFFFF" stroke-width="2"/>
+<text x="112" y="372.14" font-size="19.549999999999997" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<text x="142" y="373" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">기기 신뢰</text>
+<rect x="70" y="490" width="420" height="146" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="490" width="8" height="146" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="97" y="533" font-size="25" fill="#152A44" font-weight="800" text-anchor="start"></text>
+<text x="98" y="578" font-size="18" fill="#506782" font-weight="500" text-anchor="start">평면 VPN 대신 ZTNA</text>
+<text x="98" y="608" font-size="18" fill="#506782" font-weight="500" text-anchor="start">SSL 검사 · DLP</text>
+<rect x="95" y="508" width="34" height="34" rx="17" fill="#7046B5" stroke="#FFFFFF" stroke-width="2"/>
+<text x="112" y="532.14" font-size="19.549999999999997" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+<text x="142" y="533" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">네트워크 접근</text>
+<text x="280" y="670" font-size="18" fill="#506782" font-weight="700" text-anchor="middle">사용자·기기 쪽: 세션마다 확인</text>
+<rect x="540" y="170" width="490" height="146" rx="18" fill="#FDF3F3" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="540" y="170" width="8" height="146" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="567" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start"></text>
+<text x="568" y="258" font-size="18" fill="#506782" font-weight="500" text-anchor="start">Organizations · Control Tower</text>
+<text x="568" y="288" font-size="18" fill="#506782" font-weight="500" text-anchor="start">SCP · RCP  ← 이번 주</text>
+<rect x="565" y="188" width="34" height="34" rx="17" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="582" y="212.14" font-size="19.549999999999997" fill="#FFFFFF" font-weight="800" text-anchor="middle">4</text>
+<text x="612" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">클라우드 계정 가드레일</text>
+<rect x="1040" y="170" width="490" height="146" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1040" y="170" width="8" height="146" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="1067" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start"></text>
+<text x="1068" y="258" font-size="18" fill="#506782" font-weight="500" text-anchor="start">자원마다 ACL · 특권 접근</text>
+<text x="1068" y="288" font-size="18" fill="#506782" font-weight="500" text-anchor="start">DB·서버 접근 통제(예: DAC/SAC)</text>
+<rect x="1065" y="188" width="34" height="34" rx="17" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1082" y="212.14" font-size="19.549999999999997" fill="#FFFFFF" font-weight="800" text-anchor="middle">5</text>
+<text x="1112" y="213" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">자원 접근 통제</text>
+<rect x="540" y="330" width="490" height="146" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="540" y="330" width="8" height="146" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="567" y="373" font-size="25" fill="#152A44" font-weight="800" text-anchor="start"></text>
+<text x="568" y="418" font-size="18" fill="#506782" font-weight="500" text-anchor="start">CNAPP: CSPM · CWPP</text>
+<text x="568" y="448" font-size="18" fill="#506782" font-weight="500" text-anchor="start">CIEM · DSPM</text>
+<rect x="565" y="348" width="34" height="34" rx="17" fill="#098C83" stroke="#FFFFFF" stroke-width="2"/>
+<text x="582" y="372.14" font-size="19.549999999999997" fill="#FFFFFF" font-weight="800" text-anchor="middle">6</text>
+<text x="612" y="373" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">클라우드 보안 상태</text>
+<rect x="1040" y="330" width="490" height="146" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1040" y="330" width="8" height="146" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="1067" y="373" font-size="25" fill="#152A44" font-weight="800" text-anchor="start"></text>
+<text x="1068" y="418" font-size="18" fill="#506782" font-weight="500" text-anchor="start">CASB · SSPM</text>
+<text x="1068" y="448" font-size="18" fill="#506782" font-weight="500" text-anchor="start">협업 도구 설정 점검</text>
+<rect x="1065" y="348" width="34" height="34" rx="17" fill="#7046B5" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1082" y="372.14" font-size="19.549999999999997" fill="#FFFFFF" font-weight="800" text-anchor="middle">7</text>
+<text x="1112" y="373" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">SaaS</text>
+<rect x="540" y="490" width="490" height="146" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="540" y="490" width="8" height="146" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="567" y="533" font-size="25" fill="#152A44" font-weight="800" text-anchor="start"></text>
+<text x="568" y="578" font-size="18" fill="#506782" font-weight="500" text-anchor="start">Anti-bot · API 방화벽 · WAF</text>
+<text x="568" y="608" font-size="18" fill="#506782" font-weight="500" text-anchor="start">IPS · DDoS  (1주차 Cloudflare)</text>
+<rect x="565" y="508" width="34" height="34" rx="17" fill="#C87512" stroke="#FFFFFF" stroke-width="2"/>
+<text x="582" y="532.14" font-size="19.549999999999997" fill="#FFFFFF" font-weight="800" text-anchor="middle">8</text>
+<text x="612" y="533" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">엣지</text>
+<rect x="1040" y="490" width="490" height="146" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1040" y="490" width="8" height="146" rx="3" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<text x="1067" y="533" font-size="25" fill="#152A44" font-weight="800" text-anchor="start"></text>
+<text x="1068" y="578" font-size="18" fill="#506782" font-weight="500" text-anchor="start">SAST · 시크릿 · SCA · IaC</text>
+<text x="1068" y="608" font-size="18" fill="#506782" font-weight="500" text-anchor="start">컨테이너 스캔 · DAST (6~7주차)</text>
+<rect x="1065" y="508" width="34" height="34" rx="17" fill="#152A44" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1082" y="532.14" font-size="19.549999999999997" fill="#FFFFFF" font-weight="800" text-anchor="middle">9</text>
+<text x="1112" y="533" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">개발 파이프라인</text>
+<text x="1035" y="670" font-size="18" fill="#506782" font-weight="700" text-anchor="middle">자원 쪽: 요청이 닿는 곳마다 정책 집행</text>
+<rect x="70" y="692" width="1460" height="110" rx="16" fill="#EEF6F5" stroke="#098C83" stroke-width="2"/>
+<rect x="93" y="728" width="38" height="38" rx="19" fill="#098C83" stroke="#FFFFFF" stroke-width="2"/>
+<text x="112" y="754.98" font-size="21.849999999999998" fill="#FFFFFF" font-weight="800" text-anchor="middle">10</text>
+<text x="146" y="738" font-size="24" fill="#152A44" font-weight="800" text-anchor="start">로그 · SIEM: 위 아홉 층이 실제로 동작했는지 기록으로 증명</text>
+<text x="146" y="776" font-size="19" fill="#506782" font-weight="600" text-anchor="start">CloudTrail · 데이터 이벤트 → 중앙 보관 → Datadog / Splunk 탐지 → 런북 → ISMS-P 증적</text>
+</svg>

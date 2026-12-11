@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" width="1600" height="1000" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="1000" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">05</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">제로트러스트 핵심 요소 × AWS 점검 근거 × CNAPP</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">KISA 제로트러스트 가이드라인 2.0의 6개 핵심 요소로 1~4주차 통제를 다시 정렬합니다</text>
+<rect x="53" y="927" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="960" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="960" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">제로트러스트와 CNAPP는 제품 이름이 아니라 무엇을 근거로 계속 검증하는지에 대한 지도입니다.</text>
+<rect x="70" y="168" width="1460" height="52" rx="10" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<text x="90" y="202" font-size="20" fill="#FFFFFF" font-weight="800" text-anchor="start">핵심 요소</text>
+<text x="350" y="202" font-size="20" fill="#FFFFFF" font-weight="800" text-anchor="start">AWS에서 확인할 통제</text>
+<text x="830" y="202" font-size="20" fill="#FFFFFF" font-weight="800" text-anchor="start">점검 근거·도구</text>
+<text x="1310" y="202" font-size="20" fill="#FFFFFF" font-weight="800" text-anchor="start">CNAPP 기능</text>
+<rect x="70" y="232" width="1460" height="88" rx="12" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="1"/>
+<rect x="70" y="232" width="8" height="88" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="96" y="285" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">식별자·신원</text>
+<text x="350" y="285" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">IAM Identity Center·MFA·최소 권한</text>
+<text x="830" y="285" font-size="19" fill="#506782" font-weight="600" text-anchor="start">Access Analyzer 미사용·외부 접근</text>
+<text x="1310" y="285" font-size="19" fill="#2563EB" font-weight="800" text-anchor="start">CIEM</text>
+<rect x="70" y="332" width="1460" height="88" rx="12" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="1"/>
+<rect x="70" y="332" width="8" height="88" rx="3" fill="#506782" stroke="#506782" stroke-width="0"/>
+<text x="96" y="385" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">기기 및 엔드포인트</text>
+<text x="350" y="385" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">관리 단말·기기 상태 기반 접근</text>
+<text x="830" y="385" font-size="19" fill="#506782" font-weight="600" text-anchor="start">Verified Access 신뢰 정보·MDM 기록</text>
+<text x="1310" y="385" font-size="19" fill="#506782" font-weight="800" text-anchor="start">범위 밖 (EDR·MDM)</text>
+<rect x="70" y="432" width="1460" height="88" rx="12" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="1"/>
+<rect x="70" y="432" width="8" height="88" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="96" y="485" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">네트워크</text>
+<text x="350" y="485" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">SG·NACL·VPC Endpoint 정책</text>
+<text x="830" y="485" font-size="19" fill="#506782" font-weight="600" text-anchor="start">Prowler 네트워크 검사·Flow Logs</text>
+<text x="1310" y="485" font-size="19" fill="#098C83" font-weight="800" text-anchor="start">CSPM</text>
+<rect x="70" y="532" width="1460" height="88" rx="12" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="1"/>
+<rect x="70" y="532" width="8" height="88" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="96" y="585" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">시스템</text>
+<text x="350" y="585" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">Session Manager·패치·IMDSv2</text>
+<text x="830" y="585" font-size="19" fill="#506782" font-weight="600" text-anchor="start">SSM Inventory·Patch Compliance</text>
+<text x="1310" y="585" font-size="19" fill="#7046B5" font-weight="800" text-anchor="start">CSPM · CWPP</text>
+<rect x="70" y="632" width="1460" height="88" rx="12" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="1"/>
+<rect x="70" y="632" width="8" height="88" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="96" y="685" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">애플리케이션·워크로드</text>
+<text x="350" y="685" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">이미지·함수 취약점·WAF·런타임</text>
+<text x="830" y="685" font-size="19" fill="#506782" font-weight="600" text-anchor="start">Inspector·GuardDuty Runtime</text>
+<text x="1310" y="685" font-size="19" fill="#C87512" font-weight="800" text-anchor="start">CWPP · ASPM</text>
+<rect x="70" y="732" width="1460" height="88" rx="12" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="1"/>
+<rect x="70" y="732" width="8" height="88" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="96" y="785" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">데이터</text>
+<text x="350" y="785" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">S3 공개 차단·KMS·버전 관리</text>
+<text x="830" y="785" font-size="19" fill="#506782" font-weight="600" text-anchor="start">Macie·CloudTrail 데이터 이벤트</text>
+<text x="1310" y="785" font-size="19" fill="#B54444" font-weight="800" text-anchor="start">DSPM</text>
+<rect x="70" y="846" width="1460" height="56" rx="12" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="800.0" y="881.2" font-size="20" fill="#754E10" font-weight="700" text-anchor="middle">이번 주 기록: 요소별 현재 성숙도 단계와 그 판단 근거 · 다음 단계로 가기 위한 과제 1개</text>
+</svg>

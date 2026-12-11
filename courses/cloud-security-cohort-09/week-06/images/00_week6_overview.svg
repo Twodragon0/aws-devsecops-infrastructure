@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="900" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">00</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">6주차 한눈에 보기</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">컨테이너·Kubernetes 기초 → minikube로 Pod 실습 → 빌드·배포·실행 보안</text>
+<rect x="53" y="827" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="860" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="860" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">결과물: minikube 실습 기록, 단계별 점검표, 탐지·격리·복구 흐름도, W6-001 카드.</text>
+<rect x="70" y="168" width="1460" height="112" rx="16" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="800" y="214" font-size="22" fill="#754E10" font-weight="800" text-anchor="middle">이번 주 질문</text>
+<text x="800" y="258" font-size="30" fill="#754E10" font-weight="800" text-anchor="middle">셸 실행 알림이 온 파드, 지우면 끝일까? 먼저 파드가 무엇인지부터</text>
+<rect x="70" y="312" width="222" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="70" y="312" width="222" height="10" rx="4" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="160" y="341" width="42" height="42" rx="21" fill="#152A44" stroke="#FFFFFF" stroke-width="2"/>
+<text x="181" y="370.82" font-size="24.15" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+<text x="181" y="424" font-size="27" fill="#152A44" font-weight="800" text-anchor="middle">컨테이너</text>
+<text x="181" y="464" font-size="18" fill="#506782" font-weight="600" text-anchor="middle">격리된 프로세스</text>
+<polyline points="294,400 314,400" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="316" y="312" width="222" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="316" y="312" width="222" height="10" rx="4" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<rect x="406" y="341" width="42" height="42" rx="21" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="427" y="370.82" font-size="24.15" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<text x="427" y="424" font-size="27" fill="#152A44" font-weight="800" text-anchor="middle">Kubernetes</text>
+<text x="427" y="464" font-size="18" fill="#506782" font-weight="600" text-anchor="middle">컨트롤 플레인 · 노드</text>
+<polyline points="540,400 560,400" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="562" y="312" width="222" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="562" y="312" width="222" height="10" rx="4" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<rect x="652" y="341" width="42" height="42" rx="21" fill="#098C83" stroke="#FFFFFF" stroke-width="2"/>
+<text x="673" y="370.82" font-size="24.15" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+<text x="673" y="424" font-size="27" fill="#152A44" font-weight="800" text-anchor="middle">minikube</text>
+<text x="673" y="464" font-size="18" fill="#506782" font-weight="600" text-anchor="middle">로컬 클러스터 실습</text>
+<polyline points="786,400 806,400" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="808" y="312" width="222" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="808" y="312" width="222" height="10" rx="4" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<rect x="898" y="341" width="42" height="42" rx="21" fill="#7046B5" stroke="#FFFFFF" stroke-width="2"/>
+<text x="919" y="370.82" font-size="24.15" fill="#FFFFFF" font-weight="800" text-anchor="middle">4</text>
+<text x="919" y="424" font-size="27" fill="#152A44" font-weight="800" text-anchor="middle">Pod 다루기</text>
+<text x="919" y="464" font-size="18" fill="#506782" font-weight="600" text-anchor="middle">Deployment · 레이블</text>
+<polyline points="1032,400 1052,400" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1054" y="312" width="222" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1054" y="312" width="222" height="10" rx="4" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<rect x="1144" y="341" width="42" height="42" rx="21" fill="#C87512" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1165" y="370.82" font-size="24.15" fill="#FFFFFF" font-weight="800" text-anchor="middle">5</text>
+<text x="1165" y="424" font-size="27" fill="#152A44" font-weight="800" text-anchor="middle">빌드 · 배포</text>
+<text x="1165" y="464" font-size="18" fill="#506782" font-weight="600" text-anchor="middle">digest · PSA</text>
+<polyline points="1278,400 1298,400" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1300" y="312" width="222" height="176" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1300" y="312" width="222" height="10" rx="4" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<rect x="1390" y="341" width="42" height="42" rx="21" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1411" y="370.82" font-size="24.15" fill="#FFFFFF" font-weight="800" text-anchor="middle">6</text>
+<text x="1411" y="424" font-size="27" fill="#152A44" font-weight="800" text-anchor="middle">실행 · 대응</text>
+<text x="1411" y="464" font-size="18" fill="#506782" font-weight="600" text-anchor="middle">탐지 · 격리 · 복구</text>
+<text x="550.0" y="512" font-size="17" fill="#098C83" font-weight="800" text-anchor="middle">기초와 실습 (블록 1 · 2)</text>
+<text x="1288.0" y="512" font-size="17" fill="#B54444" font-weight="800" text-anchor="middle">보안 (블록 3 · 4 · 5)</text>
+<rect x="70" y="530" width="1460" height="276" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<text x="100" y="574" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">수업이 끝나면 할 수 있는 것</text>
+<rect x="104" y="593" width="36" height="36" rx="18" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="122" y="618.56" font-size="20.7" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+<text x="156" y="620" font-size="24" fill="#152A44" font-weight="700" text-anchor="start">컨테이너와 VM의 차이, Kubernetes 구성 요소를 설명한다</text>
+<rect x="104" y="641" width="36" height="36" rx="18" fill="#098C83" stroke="#FFFFFF" stroke-width="2"/>
+<text x="122" y="666.56" font-size="20.7" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<text x="156" y="668" font-size="24" fill="#152A44" font-weight="700" text-anchor="start">minikube에 Pod·Deployment를 띄우고 자가 복구와 레이블 분리를 확인한다</text>
+<rect x="104" y="689" width="36" height="36" rx="18" fill="#C87512" stroke="#FFFFFF" stroke-width="2"/>
+<text x="122" y="714.56" font-size="20.7" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+<text x="156" y="716" font-size="24" fill="#152A44" font-weight="700" text-anchor="start">빌드·배포·실행 단계마다 통제와 증거를 적는다</text>
+<rect x="104" y="737" width="36" height="36" rx="18" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="122" y="762.56" font-size="20.7" fill="#FFFFFF" font-weight="800" text-anchor="middle">4</text>
+<text x="156" y="764" font-size="24" fill="#152A44" font-weight="700" text-anchor="start">알림을 받으면 지우기 전에 격리하고 보존하는 15분 런북을 쓴다</text>
+</svg>
