@@ -168,7 +168,13 @@ cmd_timeout_demo() {
   out=$(APPROVAL_TIMEOUT=5 responder respond)
   echo "$out"
   id=$(printf '%s\n' "$out" | sed -n 's/.*승인 요청 \([0-9a-f]\{10\}\):.*/\1/p' | tail -1)
-  [ -n "$id" ] || die "새 승인 요청이 만들어지지 않았다(같은 파드의 요청이 대기 중이면 먼저 approve/reject)"
+  if [ -z "$id" ]; then
+    echo "대기 중인 승인 요청(파드당 하나만 만든다):"
+    grep -l '"status": "pending"' "$OUT"/approvals/*.json 2>/dev/null | while read -r f; do
+      printf '  ./run-lab.sh reject %s\n' "$(basename "$f" .json)"
+    done
+    die "새 승인 요청이 만들어지지 않았다. 위 요청을 approve 또는 reject한 뒤 timeout-demo를 다시 실행한다(inject-prompt 뒤에 흔히 생긴다)"
+  fi
   echo "7초 기다린 뒤 승인을 시도한다"
   sleep 7
   if responder approve "$id"; then die "제한 시간이 지났는데 승인이 실행됐다 (예상과 다름)"; fi
