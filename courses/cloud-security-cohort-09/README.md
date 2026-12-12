@@ -11,7 +11,7 @@
 | 5 | AWS Control Tower와 SCP로 여러 계정의 감사 로그 지키기 | [티스토리 716](https://twodragon.tistory.com/716) | [`week-05/`](week-05/) | [`ControlTower`](../../ControlTower/) |
 | 6 | 컨테이너·Kubernetes 기초부터 런타임 보안까지, minikube로 Pod 띄우고 지키기 | [티스토리 717](https://twodragon.tistory.com/717) | [`week-06/`](week-06/) | [`EKS/k8s/container-security-lab`](../../EKS/k8s/container-security-lab/) |
 | 7 | CI/CD와 공급망 보안 기초부터, 내 노트북에서 빌드·검사·digest 배포·서명 검증까지 | [티스토리 718](https://twodragon.tistory.com/718) | [`week-07/`](week-07/) | [`EKS/k8s/supply-chain-lab`](../../EKS/k8s/supply-chain-lab/) |
-| 8 | 보안 운영 자동화 기초부터, 내 노트북에서 탐지·승인·격리·복구 돌리고 통합 설계로 묶기 | 게시 예정 | [`week-08/`](week-08/) | [`EKS/k8s/incident-response-lab`](../../EKS/k8s/incident-response-lab/) |
+| 8 | DevSecOps와 AI 에이전트 보안 기초부터, CLAUDE.md·권한·훅으로 내 노트북의 사고 대응 에이전트에 가드레일 걸기 | 게시 예정 | [`week-08/`](week-08/) | [`EKS/k8s/incident-response-lab`](../../EKS/k8s/incident-response-lab/) |
 
 ## 폴더 구성
 

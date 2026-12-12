@@ -8,7 +8,7 @@
 <text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">탁상 훈련의 역할 카드 여섯 장과 도구 하나 · 누가 결정하고, 누가 의견을 내고, 누가 실행하나</text>
 <rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
 <text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
-<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">사업 영향을 설명하는 사람과 결정하는 사람은 다릅니다. 반대 의견도 기록에 남깁니다.</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">사업 영향을 듣고 결정하는 사람은 사고 지휘자입니다. 에이전트의 행동은 기록 담당이 훅 판단 기록으로 남깁니다.</text>
 <polygon points="60.0,152.0 241.0,152.0 255.0,167.0 241.0,182.0 60.0,182.0" fill="#DCE3EC"/>
 <text x="158.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">계획</text>
 <polygon points="245.0,152.0 426.0,152.0 440.0,167.0 426.0,182.0 245.0,182.0 259.0,167.0" fill="#DCE3EC"/>
@@ -33,7 +33,7 @@
 <text x="970.0" y="237" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle">정산 리드</text>
 <text x="1132.857142857143" y="237" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle">개인정보</text>
 <text x="1295.7142857142856" y="237" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle">기록</text>
-<text x="1458.5714285714284" y="237" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle">AI 보조</text>
+<text x="1458.5714285714284" y="237" font-size="17" fill="#FFFFFF" font-weight="800" text-anchor="middle">AI 분류 에이전트</text>
 <rect x="60" y="264" width="1480" height="56" rx="10" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="1"/>
 <text x="84" y="300" font-size="18" fill="#152A44" font-weight="700" text-anchor="start">사고 선언 · 분류</text>
 <rect x="435.42857142857144" y="275" width="92" height="34" rx="17" fill="#FBEAEA" stroke="#B54444" stroke-width="1.5"/>
@@ -47,7 +47,7 @@
 <rect x="1249.7142857142856" y="275" width="92" height="34" rx="17" fill="#F1F4F8" stroke="#506782" stroke-width="1.5"/>
 <text x="1295.7142857142856" y="298" font-size="16" fill="#506782" font-weight="800" text-anchor="middle">기록</text>
 <rect x="60" y="328" width="1480" height="56" rx="10" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="1"/>
-<text x="84" y="364" font-size="18" fill="#152A44" font-weight="700" text-anchor="start">AI 요약 검증</text>
+<text x="84" y="364" font-size="18" fill="#152A44" font-weight="700" text-anchor="start">에이전트 분류 검증 (원본 확인)</text>
 <rect x="598.2857142857143" y="339" width="92" height="34" rx="17" fill="#FBEAEA" stroke="#B54444" stroke-width="1.5"/>
 <text x="644.2857142857143" y="362" font-size="16" fill="#B54444" font-weight="800" text-anchor="middle">결정</text>
 <rect x="761.1428571428572" y="339" width="92" height="34" rx="17" fill="#EAF1FD" stroke="#2563EB" stroke-width="1.5"/>
@@ -55,7 +55,7 @@
 <rect x="1249.7142857142856" y="339" width="92" height="34" rx="17" fill="#F1F4F8" stroke="#506782" stroke-width="1.5"/>
 <text x="1295.7142857142856" y="362" font-size="16" fill="#506782" font-weight="800" text-anchor="middle">기록</text>
 <rect x="1412.5714285714284" y="339" width="92" height="34" rx="17" fill="#F1ECFA" stroke="#7046B5" stroke-width="1.5"/>
-<text x="1458.5714285714284" y="362" font-size="16" fill="#7046B5" font-weight="800" text-anchor="middle">요약</text>
+<text x="1458.5714285714284" y="362" font-size="16" fill="#7046B5" font-weight="800" text-anchor="middle">분류</text>
 <rect x="60" y="392" width="1480" height="56" rx="10" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="1"/>
 <text x="84" y="428" font-size="18" fill="#152A44" font-weight="700" text-anchor="start">승인 후 자동 동작 승인</text>
 <rect x="435.42857142857144" y="403" width="92" height="34" rx="17" fill="#FBEAEA" stroke="#B54444" stroke-width="1.5"/>
@@ -77,7 +77,7 @@
 <rect x="1249.7142857142856" y="467" width="92" height="34" rx="17" fill="#F1F4F8" stroke="#506782" stroke-width="1.5"/>
 <text x="1295.7142857142856" y="490" font-size="16" fill="#506782" font-weight="800" text-anchor="middle">기록</text>
 <rect x="60" y="520" width="1480" height="56" rx="10" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="1"/>
-<text x="84" y="556" font-size="18" fill="#152A44" font-weight="700" text-anchor="start">격리 · 복구 실행</text>
+<text x="84" y="556" font-size="18" fill="#152A44" font-weight="700" text-anchor="start">격리 · 차단 · 복구 실행</text>
 <rect x="435.42857142857144" y="531" width="92" height="34" rx="17" fill="#FBEAEA" stroke="#B54444" stroke-width="1.5"/>
 <text x="481.42857142857144" y="554" font-size="16" fill="#B54444" font-weight="800" text-anchor="middle">승인</text>
 <rect x="761.1428571428572" y="531" width="92" height="34" rx="17" fill="#E6F4F2" stroke="#098C83" stroke-width="1.5"/>
@@ -87,13 +87,11 @@
 <rect x="1249.7142857142856" y="531" width="92" height="34" rx="17" fill="#F1F4F8" stroke="#506782" stroke-width="1.5"/>
 <text x="1295.7142857142856" y="554" font-size="16" fill="#506782" font-weight="800" text-anchor="middle">기록</text>
 <rect x="60" y="584" width="1480" height="56" rx="10" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="1"/>
-<text x="84" y="620" font-size="18" fill="#152A44" font-weight="700" text-anchor="start">억제 규칙 생성</text>
-<rect x="435.42857142857144" y="595" width="92" height="34" rx="17" fill="#FBEAEA" stroke="#B54444" stroke-width="1.5"/>
-<text x="481.42857142857144" y="618" font-size="16" fill="#B54444" font-weight="800" text-anchor="middle">결정</text>
-<rect x="598.2857142857143" y="595" width="92" height="34" rx="17" fill="#E6F4F2" stroke="#098C83" stroke-width="1.5"/>
-<text x="644.2857142857143" y="618" font-size="16" fill="#098C83" font-weight="800" text-anchor="middle">실행</text>
+<text x="84" y="620" font-size="18" fill="#152A44" font-weight="700" text-anchor="start">에이전트 행동 기록 (훅 판단)</text>
 <rect x="1249.7142857142856" y="595" width="92" height="34" rx="17" fill="#F1F4F8" stroke="#506782" stroke-width="1.5"/>
 <text x="1295.7142857142856" y="618" font-size="16" fill="#506782" font-weight="800" text-anchor="middle">기록</text>
+<rect x="1412.5714285714284" y="595" width="92" height="34" rx="17" fill="#F1ECFA" stroke="#7046B5" stroke-width="1.5"/>
+<text x="1458.5714285714284" y="618" font-size="16" fill="#7046B5" font-weight="800" text-anchor="middle">기록됨</text>
 <rect x="60" y="648" width="1480" height="56" rx="10" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="1"/>
 <text x="84" y="684" font-size="18" fill="#152A44" font-weight="700" text-anchor="start">통지 · 신고 판단</text>
 <rect x="435.42857142857144" y="659" width="92" height="34" rx="17" fill="#EAF1FD" stroke="#2563EB" stroke-width="1.5"/>
@@ -115,5 +113,5 @@
 <rect x="1249.7142857142856" y="723" width="92" height="34" rx="17" fill="#F1F4F8" stroke="#506782" stroke-width="1.5"/>
 <text x="1295.7142857142856" y="746" font-size="16" fill="#506782" font-weight="800" text-anchor="middle">기록</text>
 <rect x="60" y="792" width="1480" height="50" rx="12" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
-<text x="800.0" y="823.48" font-size="18" fill="#754E10" font-weight="700" text-anchor="middle">AI 보조는 역할이 아니라 도구: 읽기 전용 · 승인 · 실행 · 억제 · 통지 칸이 모두 비어 있어야 합니다</text>
+<text x="800.0" y="823.48" font-size="18" fill="#754E10" font-weight="700" text-anchor="middle">AI 분류 에이전트는 역할이 아니라 도구: 승인 · 실행 · 통지 칸이 비어 있고, 그 행동은 훅 판단 기록으로 남습니다</text>
 </svg>

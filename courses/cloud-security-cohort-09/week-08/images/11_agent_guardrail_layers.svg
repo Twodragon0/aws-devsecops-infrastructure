@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="940" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">11</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">에이전트 통제 층: CLAUDE.md는 지침, 권한과 훅이 차단</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">Claude Code 예시 · 권한 규칙은 deny → ask → allow 순서 · 훅이 allow여도 deny 규칙은 그대로 막습니다</text>
+<rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">지침에만 적고 강제 장치가 없는 줄은 ‘지침만’입니다. 막는 장치는 규칙 · 훅 · 계정 쪽에 둡니다.</text>
+<polygon points="60.0,152.0 241.0,152.0 255.0,167.0 241.0,182.0 60.0,182.0" fill="#DCE3EC"/>
+<text x="158.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">계획</text>
+<polygon points="245.0,152.0 426.0,152.0 440.0,167.0 426.0,182.0 245.0,182.0 259.0,167.0" fill="#DCE3EC"/>
+<text x="343.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">개발</text>
+<polygon points="430.0,152.0 611.0,152.0 625.0,167.0 611.0,182.0 430.0,182.0 444.0,167.0" fill="#DCE3EC"/>
+<text x="528.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">빌드</text>
+<polygon points="615.0,152.0 796.0,152.0 810.0,167.0 796.0,182.0 615.0,182.0 629.0,167.0" fill="#DCE3EC"/>
+<text x="713.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">테스트</text>
+<polygon points="800.0,152.0 981.0,152.0 995.0,167.0 981.0,182.0 800.0,182.0 814.0,167.0" fill="#DCE3EC"/>
+<text x="898.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">릴리스</text>
+<polygon points="985.0,152.0 1166.0,152.0 1180.0,167.0 1166.0,182.0 985.0,182.0 999.0,167.0" fill="#DCE3EC"/>
+<text x="1083.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">배포</text>
+<polygon points="1170.0,152.0 1351.0,152.0 1365.0,167.0 1351.0,182.0 1170.0,182.0 1184.0,167.0" fill="#E0637A"/>
+<text x="1268.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">운영</text>
+<polygon points="1355.0,152.0 1522.0,152.0 1536.0,167.0 1522.0,182.0 1355.0,182.0 1369.0,167.0" fill="#C8283E"/>
+<text x="1453.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">모니터링</text>
+<rect x="60" y="206" width="1480" height="44" rx="10" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<text x="84" y="236" font-size="18" fill="#FFFFFF" font-weight="800" text-anchor="start">층</text>
+<text x="420" y="236" font-size="18" fill="#FFFFFF" font-weight="800" text-anchor="start">무엇인가</text>
+<text x="830" y="236" font-size="18" fill="#FFFFFF" font-weight="800" text-anchor="start">막는가</text>
+<text x="1200" y="236" font-size="18" fill="#FFFFFF" font-weight="800" text-anchor="start">이번 실습</text>
+<rect x="60" y="258" width="1480" height="84" rx="12" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<rect x="60" y="258" width="8" height="84" rx="3" fill="#754E10" stroke="#754E10" stroke-width="0"/>
+<text x="84" y="294" font-size="21" fill="#754E10" font-weight="800" text-anchor="start">지침</text>
+<text x="84" y="324" font-size="15" fill="#506782" font-weight="700" text-anchor="start">CLAUDE.md</text>
+<text x="420" y="294" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">역할, 범위, 절차, 결과 형식</text>
+<text x="830" y="294" font-size="19" fill="#B54444" font-weight="800" text-anchor="start">아니요</text>
+<text x="830" y="322" font-size="15" fill="#506782" font-weight="700" text-anchor="start">따르게 할 뿐</text>
+<text x="1200" y="294" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">agent/CLAUDE.md</text>
+<rect x="60" y="350" width="1480" height="84" rx="12" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="1"/>
+<rect x="60" y="350" width="8" height="84" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="84" y="386" font-size="21" fill="#2563EB" font-weight="800" text-anchor="start">권한 규칙</text>
+<text x="84" y="416" font-size="15" fill="#506782" font-weight="700" text-anchor="start">deny → ask → allow</text>
+<text x="420" y="386" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">allow · ask · deny 세 목록</text>
+<text x="420" y="414" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">어느 범위든 deny를 먼저 봄</text>
+<text x="830" y="386" font-size="19" fill="#098C83" font-weight="800" text-anchor="start">예</text>
+<text x="830" y="414" font-size="15" fill="#506782" font-weight="700" text-anchor="start">단 명령 패턴은 우회될 수 있음</text>
+<text x="1200" y="386" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">agent/.claude/settings.json</text>
+<rect x="60" y="442" width="1480" height="84" rx="12" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="1"/>
+<rect x="60" y="442" width="8" height="84" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="84" y="478" font-size="21" fill="#098C83" font-weight="800" text-anchor="start">PreToolUse 훅</text>
+<text x="84" y="508" font-size="15" fill="#506782" font-weight="700" text-anchor="start">guard.py</text>
+<text x="420" y="478" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">도구 호출마다 내 코드가 판단 · 기록</text>
+<text x="420" y="506" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">오류가 나면 거절로 끝남</text>
+<text x="830" y="478" font-size="19" fill="#098C83" font-weight="800" text-anchor="start">예</text>
+<text x="830" y="506" font-size="15" fill="#506782" font-weight="700" text-anchor="start">판단 기준을 내가 코드로 씀</text>
+<text x="1200" y="478" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">agent/guard.py</text>
+<text x="1200" y="506" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">.out/agent-audit.jsonl</text>
+<rect x="60" y="534" width="1480" height="84" rx="12" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="1"/>
+<rect x="60" y="534" width="8" height="84" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="84" y="570" font-size="21" fill="#7046B5" font-weight="800" text-anchor="start">실행 환경</text>
+<text x="84" y="600" font-size="15" fill="#506782" font-weight="700" text-anchor="start">RBAC · 샌드박스 · 네트워크</text>
+<text x="420" y="570" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">Kubernetes RBAC, 샌드박스,</text>
+<text x="420" y="598" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">네트워크 차단</text>
+<text x="830" y="570" font-size="19" fill="#098C83" font-weight="800" text-anchor="start">예</text>
+<text x="830" y="598" font-size="15" fill="#506782" font-weight="700" text-anchor="start">에이전트 밖에서</text>
+<text x="1200" y="570" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">7주차 OIDC 역할</text>
+<text x="1200" y="598" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">6주차 PSA</text>
+<rect x="60" y="626" width="1480" height="84" rx="12" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="1"/>
+<rect x="60" y="626" width="8" height="84" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="84" y="662" font-size="21" fill="#B54444" font-weight="800" text-anchor="start">사람</text>
+<text x="84" y="692" font-size="15" fill="#506782" font-weight="700" text-anchor="start">승인 · 기록 확인</text>
+<text x="420" y="662" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">승인과 기록 확인</text>
+<text x="830" y="662" font-size="19" fill="#098C83" font-weight="800" text-anchor="start">예</text>
+<text x="830" y="690" font-size="15" fill="#506782" font-weight="700" text-anchor="start">늦지만 판단 가능</text>
+<text x="1200" y="662" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">ask와 approve &lt;id&gt;</text>
+<text x="84" y="790" font-size="19" fill="#152A44" font-weight="800" text-anchor="start">세 등급 → 권한 결정</text>
+<rect x="330" y="730" width="390" height="104" rx="14" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="352" y="766" font-size="20" fill="#098C83" font-weight="800" text-anchor="start">자동 = allow</text>
+<text x="352" y="806" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">조회 · 증거 표시 (서비스 영향 없음)</text>
+<rect x="734" y="730" width="390" height="104" rx="14" fill="#FFFFFF" stroke="#C87512" stroke-width="2"/>
+<text x="756" y="766" font-size="20" fill="#C87512" font-weight="800" text-anchor="start">승인 = ask</text>
+<text x="756" y="806" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">격리 (영향 있지만 되돌릴 수 있음)</text>
+<rect x="1138" y="730" width="390" height="104" rx="14" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<text x="1160" y="766" font-size="20" fill="#B54444" font-weight="800" text-anchor="start">사람만 = deny</text>
+<text x="1160" y="806" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">삭제 · 시크릿 · 외부 통신</text>
+</svg>

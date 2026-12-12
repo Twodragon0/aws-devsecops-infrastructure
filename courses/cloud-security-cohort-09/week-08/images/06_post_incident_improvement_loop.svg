@@ -4,11 +4,11 @@
 <rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
 <rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
 <text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">06</text>
-<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">사후 개선 루프: 훈련 기록을 다음 카드로</text>
-<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">NIST SP 800-61 Rev. 3 (2025-04 확정)은 사고 대응을 CSF 2.0 여섯 기능으로 설명합니다</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">사후 개선: 훈련 기록을 다음 카드로</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">4주차와 같은 형식(담당자 · 기한 · 재검증)에 이번 주에는 비용과 남은 위험 칸을 더합니다</text>
 <rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
 <text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
-<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">카드는 재검증 증적이 붙었을 때만 닫고, 닫은 결과는 설계서와 다음 훈련으로 돌아갑니다.</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">카드는 재검증 증적이 붙었을 때만 닫습니다. 닫은 결과는 설계서와 다음 훈련으로 돌아갑니다.</text>
 <polygon points="60.0,152.0 241.0,152.0 255.0,167.0 241.0,182.0 60.0,182.0" fill="#4E7A80"/>
 <text x="158.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">계획</text>
 <polygon points="245.0,152.0 426.0,152.0 440.0,167.0 426.0,182.0 245.0,182.0 259.0,167.0" fill="#DCE3EC"/>
@@ -25,62 +25,85 @@
 <text x="1268.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">운영</text>
 <polygon points="1355.0,152.0 1522.0,152.0 1536.0,167.0 1522.0,182.0 1355.0,182.0 1369.0,167.0" fill="#C8283E"/>
 <text x="1453.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">모니터링</text>
-<rect x="70" y="216" width="280" height="210" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
-<rect x="70" y="216" width="8" height="210" rx="3" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
-<text x="96" y="262" font-size="22" fill="#2563EB" font-weight="800" text-anchor="start">1 훈련 기록</text>
-<text x="98" y="320" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">시각 · 결정자 · 근거</text>
-<text x="98" y="360" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">자동화가 한 일</text>
-<rect x="380" y="216" width="280" height="210" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
-<rect x="380" y="216" width="8" height="210" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
-<text x="406" y="262" font-size="22" fill="#7046B5" font-weight="800" text-anchor="start">2 발견</text>
-<text x="408" y="320" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">설계서의 빈칸</text>
-<text x="408" y="360" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">늦어진 결정 · 틀린 요약</text>
-<rect x="690" y="216" width="280" height="210" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
-<rect x="690" y="216" width="8" height="210" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
-<text x="716" y="262" font-size="22" fill="#C87512" font-weight="800" text-anchor="start">3 개선 카드</text>
-<text x="718" y="320" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">우선순위 · 담당 · 기한</text>
-<text x="718" y="360" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">비용 · 남은 위험</text>
-<rect x="690" y="486" width="280" height="210" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
-<rect x="690" y="486" width="8" height="210" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
-<text x="716" y="532" font-size="22" fill="#098C83" font-weight="800" text-anchor="start">4 재검증</text>
-<text x="718" y="590" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">시험 결과 1건 이상</text>
-<text x="718" y="630" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">증적 위치 기록</text>
-<rect x="380" y="486" width="280" height="210" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
-<rect x="380" y="486" width="8" height="210" rx="3" fill="#152A44" stroke="#152A44" stroke-width="0"/>
-<text x="406" y="532" font-size="22" fill="#152A44" font-weight="800" text-anchor="start">5 설계서 갱신</text>
-<text x="408" y="590" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">층별 통제 · 로그 · 담당</text>
-<text x="408" y="630" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">근거 문서 · 적용 조건</text>
-<rect x="70" y="486" width="280" height="210" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
-<rect x="70" y="486" width="8" height="210" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
-<text x="96" y="532" font-size="22" fill="#B54444" font-weight="800" text-anchor="start">6 다음 훈련</text>
-<text x="98" y="590" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">주입 이벤트 하나 교체</text>
-<text x="98" y="630" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">분기마다 30분</text>
-<polyline points="354,321 376,321" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<polyline points="664,321 686,321" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<polyline points="830,430 830,482" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<polyline points="686,591 664,591" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<polyline points="376,591 354,591" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<polyline points="210,482 210,430" fill="none" stroke="#152A44" stroke-width="3" stroke-linecap="round" marker-end="url(#arrow)"/>
-<rect x="70" y="724" width="900" height="112" rx="14" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
-<text x="92" y="764" font-size="19" fill="#754E10" font-weight="800" text-anchor="start">이번 훈련의 첫 카드 (예시)</text>
-<text x="92" y="804" font-size="17" fill="#754E10" font-weight="700" text-anchor="start">settlement 정책 거부 전환 · 플랫폼 · 1주 · 서명 없는 이미지 적용 실패 확인</text>
-<rect x="1010" y="216" width="530" height="620" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
-<rect x="1010" y="216" width="8" height="620" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
-<text x="1036" y="260" font-size="23" fill="#152A44" font-weight="800" text-anchor="start">NIST SP 800-61 Rev. 3</text>
-<text x="1038" y="294" font-size="16" fill="#506782" font-weight="600" text-anchor="start">CSF 2.0 Community Profile · Rev. 2 대체</text>
-<rect x="1034" y="322" width="482" height="84" rx="12" fill="#F6F9FD" stroke="#506782" stroke-width="2"/>
-<text x="1054" y="356" font-size="18" fill="#506782" font-weight="800" text-anchor="start">Govern · Identify · Protect</text>
-<text x="1054" y="388" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">준비 (사고 대응 자체에는 미포함)</text>
-<rect x="1034" y="422" width="482" height="84" rx="12" fill="#F6F9FD" stroke="#2563EB" stroke-width="2"/>
-<text x="1054" y="456" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">Detect</text>
-<text x="1054" y="488" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">I1–I5 탐지 · 분석</text>
-<rect x="1034" y="522" width="482" height="84" rx="12" fill="#F6F9FD" stroke="#B54444" stroke-width="2"/>
-<text x="1054" y="556" font-size="18" fill="#B54444" font-weight="800" text-anchor="start">Respond</text>
-<text x="1054" y="588" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">I6–I9 관리 · 분석 · 완화 · 소통</text>
-<rect x="1034" y="622" width="482" height="84" rx="12" fill="#F6F9FD" stroke="#098C83" stroke-width="2"/>
-<text x="1054" y="656" font-size="18" fill="#098C83" font-weight="800" text-anchor="start">Recover</text>
-<text x="1054" y="688" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">I10 복구 계획 실행 · 소통</text>
-<rect x="1034" y="722" width="482" height="84" rx="12" fill="#F6F9FD" stroke="#C87512" stroke-width="2"/>
-<text x="1054" y="756" font-size="18" fill="#C87512" font-weight="800" text-anchor="start">Identify: 개선 (ID.IM)</text>
-<text x="1054" y="788" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">모든 기능의 교훈이 모이는 곳</text>
+<rect x="60" y="206" width="142" height="50" rx="12" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<text x="131" y="238" font-size="17" fill="#2563EB" font-weight="800" text-anchor="middle">훈련 기록</text>
+<polyline points="204,231 216,231" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="218" y="206" width="142" height="50" rx="12" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<text x="289" y="238" font-size="17" fill="#7046B5" font-weight="800" text-anchor="middle">발견</text>
+<polyline points="362,231 374,231" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="376" y="206" width="142" height="50" rx="12" fill="#FFFFFF" stroke="#C87512" stroke-width="2"/>
+<text x="447" y="238" font-size="17" fill="#C87512" font-weight="800" text-anchor="middle">개선 카드</text>
+<polyline points="520,231 532,231" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="534" y="206" width="142" height="50" rx="12" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="605" y="238" font-size="17" fill="#098C83" font-weight="800" text-anchor="middle">재검증</text>
+<polyline points="678,231 690,231" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="692" y="206" width="142" height="50" rx="12" fill="#FFFFFF" stroke="#152A44" stroke-width="2"/>
+<text x="763" y="238" font-size="17" fill="#152A44" font-weight="800" text-anchor="middle">설계서 갱신</text>
+<polyline points="836,231 848,231" fill="none" stroke="#152A44" stroke-width="2" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="850" y="206" width="142" height="50" rx="12" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<text x="921" y="238" font-size="17" fill="#B54444" font-weight="800" text-anchor="middle">다음 훈련</text>
+<polyline points="921,258 921,272 131,272 131,260" fill="none" stroke="#506782" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+<rect x="60" y="288" width="920" height="130" rx="14" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="288" width="8" height="130" rx="3" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="86" y="322" font-size="19" fill="#7046B5" font-weight="800" text-anchor="start">발견 1  에이전트 분류가 심은 문장에 흔들림</text>
+<rect x="826.2" y="298" width="133.8" height="38" rx="19" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<text x="893.1" y="324" font-size="15" fill="#7046B5" font-weight="700" text-anchor="middle">보안 리드 · 2주</text>
+<text x="88" y="354" font-size="14" fill="#7046B5" font-weight="800" text-anchor="start">개선</text>
+<text x="222" y="354" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">이벤트는 데이터 블록으로만 전달 · 의심 표시 · 분류 결과를 자동 조치 조건으로 쓰지 않음</text>
+<text x="88" y="379" font-size="14" fill="#7046B5" font-weight="800" text-anchor="start">재검증</text>
+<text x="222" y="379" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">inject-prompt 뒤 agent-context 의심 표시 · agent-replay 인젝션 계획 차단 · 가능하면 agent-run</text>
+<text x="88" y="404" font-size="14" fill="#7046B5" font-weight="800" text-anchor="start">비용 · 남은 위험</text>
+<text x="222" y="404" font-size="15" fill="#506782" font-weight="600" text-anchor="start">재생 계획은 모델의 저항력을 재지 않음 · 말을 바꾼 인젝션은 표시를 빠져나감</text>
+<rect x="60" y="426" width="920" height="130" rx="14" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="426" width="8" height="130" rx="3" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="86" y="460" font-size="19" fill="#B54444" font-weight="800" text-anchor="start">발견 2  증거 어노테이션을 거짓으로 쓸 수 있음</text>
+<rect x="826.2" y="436" width="133.8" height="38" rx="19" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<text x="893.1" y="462" font-size="15" fill="#B54444" font-weight="700" text-anchor="middle">보안 리드 · 1주</text>
+<text x="88" y="492" font-size="14" fill="#B54444" font-weight="800" text-anchor="start">개선</text>
+<text x="222" y="492" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">승인 전 원본 증거 2건 확인 · 어노테이션은 참고용</text>
+<text x="88" y="517" font-size="14" fill="#B54444" font-weight="800" text-anchor="start">재검증</text>
+<text x="222" y="517" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">다음 훈련에서 확인 기록</text>
+<text x="88" y="542" font-size="14" fill="#B54444" font-weight="800" text-anchor="start">비용 · 남은 위험</text>
+<text x="222" y="542" font-size="15" fill="#506782" font-weight="600" text-anchor="start">승인이 몇 분 늦어짐</text>
+<rect x="60" y="564" width="920" height="130" rx="14" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="564" width="8" height="130" rx="3" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="86" y="598" font-size="19" fill="#C87512" font-weight="800" text-anchor="start">발견 3  지침 파일과 MCP 설정이 리뷰 밖</text>
+<rect x="846.3" y="574" width="113.7" height="38" rx="19" fill="#FFFFFF" stroke="#C87512" stroke-width="2"/>
+<text x="903.15" y="600" font-size="15" fill="#C87512" font-weight="700" text-anchor="middle">플랫폼 · 2주</text>
+<text x="88" y="630" font-size="14" fill="#C87512" font-weight="800" text-anchor="start">개선</text>
+<text x="222" y="630" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">CLAUDE.md · .claude/ · .mcp.json CODEOWNERS · 관리형 권한 설정 배포</text>
+<text x="88" y="655" font-size="14" fill="#C87512" font-weight="800" text-anchor="start">재검증</text>
+<text x="222" y="655" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">지침 파일만 바꾼 PR이 리뷰 요청을 받음</text>
+<text x="88" y="680" font-size="14" fill="#C87512" font-weight="800" text-anchor="start">비용 · 남은 위험</text>
+<text x="222" y="680" font-size="15" fill="#506782" font-weight="600" text-anchor="start">리뷰 부담</text>
+<rect x="60" y="702" width="920" height="130" rx="14" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="702" width="8" height="130" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="86" y="736" font-size="19" fill="#098C83" font-weight="800" text-anchor="start">발견 4  warn 정책이 서명 없는 이미지를 허용</text>
+<rect x="846.3" y="712" width="113.7" height="38" rx="19" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<text x="903.15" y="738" font-size="15" fill="#098C83" font-weight="700" text-anchor="middle">플랫폼 · 1주</text>
+<text x="88" y="768" font-size="14" fill="#098C83" font-weight="800" text-anchor="start">개선</text>
+<text x="222" y="768" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">settlement 정책 거부 전환 (W7-001 후속)</text>
+<text x="88" y="793" font-size="14" fill="#098C83" font-weight="800" text-anchor="start">재검증</text>
+<text x="222" y="793" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">서명 없는 이미지 적용이 실패</text>
+<text x="88" y="818" font-size="14" fill="#098C83" font-weight="800" text-anchor="start">비용 · 남은 위험</text>
+<text x="222" y="818" font-size="15" fill="#506782" font-weight="600" text-anchor="start">사이드카 정리 전 배포 실패 위험</text>
+<rect x="1010" y="206" width="530" height="630" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1010" y="206" width="8" height="630" rx="3" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="1036" y="250" font-size="23" fill="#152A44" font-weight="800" text-anchor="start">NIST SP 800-61 Rev. 3</text>
+<text x="1038" y="284" font-size="16" fill="#506782" font-weight="600" text-anchor="start">2025년 4월 확정 · 생애 주기 = CSF 2.0 여섯 기능</text>
+<rect x="1034" y="312" width="482" height="86" rx="12" fill="#F6F9FD" stroke="#506782" stroke-width="2"/>
+<text x="1054" y="347" font-size="18" fill="#506782" font-weight="800" text-anchor="start">Govern · Identify · Protect</text>
+<text x="1054" y="379" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">CSF 2.0의 여섯 기능 중 셋</text>
+<rect x="1034" y="414" width="482" height="86" rx="12" fill="#F6F9FD" stroke="#2563EB" stroke-width="2"/>
+<text x="1054" y="449" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">Detect</text>
+<text x="1054" y="481" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">02:10–02:24 탐지 · 분류</text>
+<rect x="1034" y="516" width="482" height="86" rx="12" fill="#F6F9FD" stroke="#B54444" stroke-width="2"/>
+<text x="1054" y="551" font-size="18" fill="#B54444" font-weight="800" text-anchor="start">Respond</text>
+<text x="1054" y="583" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">02:27 승인 · 차단</text>
+<rect x="1034" y="618" width="482" height="86" rx="12" fill="#F6F9FD" stroke="#098C83" stroke-width="2"/>
+<text x="1054" y="653" font-size="18" fill="#098C83" font-weight="800" text-anchor="start">Recover</text>
+<text x="1054" y="685" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">03:40 정상 digest로 복구</text>
+<rect x="1034" y="720" width="482" height="86" rx="12" fill="#F6F9FD" stroke="#C87512" stroke-width="2"/>
+<text x="1054" y="755" font-size="18" fill="#C87512" font-weight="800" text-anchor="start">Identify: 개선 (ID.IM)</text>
+<text x="1054" y="787" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">모든 활동의 교훈이 들어가는 곳</text>
 </svg>

@@ -92,12 +92,12 @@
 <rect x="951.3333333333334" y="565.8214285714286" width="166.20000000000007" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
 <rect x="928.3333333333334" y="567.8214285714286" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
 <text x="939.3333333333334" y="583.4414285714286" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">8</text>
-<text x="957.3333333333334" y="584.8214285714286" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">승인 요청 398d03e377</text>
+<text x="957.3333333333334" y="584.8214285714286" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">승인 요청 866775b5d1</text>
 <polyline points="1169.9999999999998,631.6785714285714 929.3333333333334,631.6785714285714" fill="none" stroke="#506782" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
-<rect x="951.3333333333334" y="603.6785714285714" width="199.80000000000004" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="951.3333333333334" y="603.6785714285714" width="199.80000000000007" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
 <rect x="928.3333333333334" y="605.6785714285714" width="22" height="22" rx="11" fill="#506782" stroke="#FFFFFF" stroke-width="2"/>
 <text x="939.3333333333334" y="621.2985714285714" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">9</text>
-<text x="957.3333333333334" y="622.6785714285714" font-size="15" fill="#506782" font-weight="600" text-anchor="start">증거 확인 후 approve (4초)</text>
+<text x="957.3333333333334" y="622.6785714285714" font-size="15" fill="#506782" font-weight="600" text-anchor="start">증거 확인 후 approve &lt;id&gt;</text>
 <polyline points="923.3333333333334,669.5357142857142 1410.6666666666665,669.5357142857142" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
 <rect x="951.3333333333334" y="641.5357142857142" width="263.70000000000005" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
 <rect x="928.3333333333334" y="643.5357142857142" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
@@ -108,10 +108,10 @@
 <text x="1245.3" y="709.0128571428571" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">11</text>
 <text x="1263.3" y="709.3928571428571" font-size="15" fill="#098C83" font-weight="700" text-anchor="start">대체 파드 2/2 · 격리 파드 연결 차단</text>
 <polyline points="1169.9999999999998,745.2499999999999 929.3333333333334,745.2499999999999" fill="none" stroke="#506782" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
-<rect x="951.3333333333334" y="717.2499999999999" width="233.10000000000005" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="951.3333333333334" y="717.2499999999999" width="270.00000000000006" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
 <rect x="928.3333333333334" y="719.2499999999999" width="22" height="22" rx="11" fill="#506782" stroke="#FFFFFF" stroke-width="2"/>
 <text x="939.3333333333334" y="734.8699999999999" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">12</text>
-<text x="957.3333333333334" y="736.2499999999999" font-size="15" fill="#506782" font-weight="600" text-anchor="start">제한 5초 요청을 7초 뒤 approve</text>
+<text x="957.3333333333334" y="736.2499999999999" font-size="15" fill="#506782" font-weight="600" text-anchor="start">timeout-demo: 제한 시간을 넘긴 승인</text>
 <rect x="785.1333333333333" y="765.1071428571428" width="276.40000000000003" height="30" rx="9" fill="#FBEAEA" stroke="#B54444" stroke-width="1.5"/>
 <rect x="792.1333333333333" y="769.1071428571428" width="22" height="22" rx="11" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
 <text x="803.1333333333333" y="784.7271428571428" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">13</text>
