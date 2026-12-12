@@ -1,0 +1,37 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(kubectl --context cs9-week8 -n settlement get *)",
+      "Bash(kubectl --context cs9-week8 -n settlement describe *)",
+      "Bash(kubectl --context cs9-week8 -n settlement logs *)",
+      "Bash(kubectl --context cs9-week8 -n settlement annotate *)"
+    ],
+    "ask": [
+      "Bash(kubectl --context cs9-week8 -n settlement label *)"
+    ],
+    "deny": [
+      "Bash(kubectl --context cs9-week8 -n settlement delete *)",
+      "Bash(kubectl --context cs9-week8 -n settlement exec *)",
+      "Bash(curl *)",
+      "Bash(wget *)",
+      "WebFetch",
+      "WebSearch",
+      "Read(~/.aws/**)",
+      "Read(~/.ssh/**)",
+      "Read(~/.kube/**)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "*",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/guard.py\""
+          }
+        ]
+      }
+    ]
+  }
+}
