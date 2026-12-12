@@ -5,7 +5,7 @@ Run from the aws-devsecops-infrastructure repository root:
 
 The canonical text is post.md in the same week folder; this script reads it
 directly and never keeps a copy. It drops the title line and the closing hashtag line (enter them
-in Tistory's own fields) and inserts the diagrams after fixed anchor lines. If an anchor is no
+in Tistory's own fields) and inserts the diagrams after the line containing each fixed anchor. If an anchor is no
 longer found exactly once, the export stops so a reworded draft cannot silently lose an image.
 Images keep their ./images/*.png paths: upload each PNG in the editor at the same position
 (or replace the src with the uploaded URL) before saving.
@@ -22,38 +22,53 @@ ROOT = Path(__file__).resolve().parents[1]
 REPO = ROOT.parents[1]
 POST = ROOT / "post.md"
 
-# (line prefix in the canonical post, image file, alt text). Inserted after the matching line.
+# (anchor text in the canonical post, image file, alt text). Inserted after the one line that contains the anchor.
 FIGURES = [
     ("온라인 수업은 10시부터 12시까지", "00_week8_overview.png",
-     "8주차 한눈에 보기: 보안 운영 자동화 기초, 로컬 실습, 통합 설계서, AWS 자동화, 탁상 훈련, 사후 개선 여섯 단계와 "
+     "8주차 한눈에 보기: AI 에이전트 위험, CLAUDE.md·권한·훅, 실습 A와 B, 파이프라인·설계서·AWS, 탁상 훈련·개선 다섯 블록과 "
      "수업이 끝나면 할 수 있는 네 가지"),
     ("| [7주차 CI/CD와 공급망 보안]", "01_week1_to_8_integration_map.png",
-     "1주차 네트워크 신뢰 경계부터 7주차 파이프라인까지 각 주차의 산출물이 8주차 통합 보안 설계서, 자동화와 승인 경계, "
-     "탁상 훈련 기록, 후속 개선 계획으로 모이는 통합 지도"),
-    ("핵심은 대응 동작을 미리 **세 등급**으로", "07_ir_automation_map.png",
+     "1주차 네트워크 신뢰 경계부터 7주차 CI/CD와 공급망 보안까지 각 주차의 산출물이 8주차의 AI 에이전트 가드레일, "
+     "통합 보안 설계서, 탁상 훈련 기록, 후속 개선 계획으로 모이는 통합 지도"),
+    ("세 가지를 동시에 주지 않는 것이 가장 확실한 방어입니다.", "10_agent_lethal_trifecta.png",
+     "치명적 삼중주: 비공개 데이터 접근, 신뢰할 수 없는 입력, 외부 통신 세 다리와 실습 키트가 각각을 자르는 방법"
+     "(시크릿·범위 밖 거절, untrusted_event 블록과 보조 수단인 의심 표시, curl·웹 도구·kubectl 외 프로그램 거절), "
+     "OWASP LLM01·LLM06·ASI01~ASI04"),
+    ("| 사람 | 승인과 기록 확인 |", "11_agent_guardrail_layers.png",
+     "에이전트 통제 다섯 층(지침 CLAUDE.md, 권한 규칙, PreToolUse 훅 guard.py, 실행 환경, 사람)이 각각 막는지와 이번 실습의 "
+     "파일, 그리고 자동은 allow, 승인은 ask, 사람만은 deny로 옮기는 세 등급"),
+    ("구성은 이벤트 기반 대응의 네 칸입니다.", "07_ir_automation_map.png",
      "한눈에 보는 보안 운영 자동화 지도: 탐지, 분류, 승인, 대응, 복구, 개선 여섯 단계의 질문과 도구, 누가 실행하는지, "
      "그리고 같은 흐름을 노트북 실습(Falco, router.json, responder, approve, 격리, recover)과 AWS(GuardDuty, EventBridge, "
      "Automation, 승인, 역할 차단, 복구 확인)에서 나란히 보여 주는 두 갈래 지도"),
     ("마지막으로 `recover`는", "08_local_ir_lab_sequence.png",
-     "로컬 실습 시퀀스 다이어그램: settlement 파드 셸 실행, Falco 탐지, 라우팅 규칙 일치, 자동 증거 수집과 티켓, 규칙 밖 이벤트 "
-     "기록, 사고 지휘자 승인 후 격리, 제한 시간 초과 시 Abort, 복구"),
+     "실습 A 시퀀스 다이어그램: settlement 파드 셸 실행, Falco 탐지, 라우팅 규칙 일치, 자동 증거 수집과 티켓, 규칙 밖 이벤트 "
+     "기록, 사고 지휘자 승인 후 격리, 제한 시간을 넘긴 승인은 실행하지 않음, 복구"),
+    ("가드는 사고를 없애 주지 않고 사고의 크기를 정해 줍니다.", "12_prompt_injection_sequence.png",
+     "실습 B 시퀀스 다이어그램: 공격자가 정산 파드의 셸 명령줄에 지시문을 심고, Falco proc.cmdline과 JSON 이벤트를 거쳐 "
+     "untrusted_event 블록으로 분류 에이전트에 들어간 뒤, guard.py 훅이 namespace 삭제는 거절, 조회는 허용, 격리 레이블은 "
+     "승인자에게 넘기는 과정"),
+    ("| 보안 운영 에이전트 |", "13_agent_devsecops_pipeline.png",
+     "DevOps 8단계 위에 놓은 에이전트의 자리: 코드(코딩 에이전트, 지침 파일), 빌드·테스트(CI 리뷰 에이전트 "
+     "claude-code-action), 배포(OIDC 짧은 자격 증명), 운영·모니터(분류 에이전트, MCP 서버)마다 위험과 통제"),
     ("| 탐지·대응 |", "02_integrated_security_design.png",
-     "가상 주문·정산 서비스의 경계, 계정·권한, 데이터, 파이프라인, 런타임, 탐지·대응 여섯 층마다 통제, 증명하는 로그, "
-     "담당자, 출처 카드를 한 줄씩 적은 통합 보안 설계서 한 장"),
-    ("1절의 세 등급을 AWS 동작으로 옮깁니다.", "03_detection_response_approval_gates.png",
-     "GuardDuty와 Security Hub 결과가 EventBridge 규칙과 대응 워크플로를 거쳐 자동 실행, 승인 게이트를 거치는 승인 후 자동, "
-     "사람만 결정하는 세 등급으로 나뉘는 흐름과 AI 트리아지 보조의 경계"),
-    ("읽을 곳이 세 군데 있습니다. 첫째, 제한 시간을", "09_aws_ir_approval_sequence.png",
+     "가상 주문·정산 서비스의 경계, 계정·권한, 데이터, 파이프라인, 런타임, AI 에이전트, 탐지·대응 일곱 층마다 통제, "
+     "증명하는 로그, 담당자, 출처 카드를 한 줄씩 적은 통합 보안 설계서 한 장"),
+    ("세 등급을 AWS 동작으로 옮기는 기준은", "03_detection_response_approval_gates.png",
+     "GuardDuty와 Security Hub 결과가 EventBridge 규칙과 대응 워크플로를 거쳐 자동 실행(AI 에이전트의 읽기 전용 분류 포함), "
+     "승인 게이트를 거치는 승인 후 자동, 사람만 결정하는 세 등급으로 나뉘는 흐름과 AI 에이전트의 경계"),
+    ("읽을 곳이 세 군데 있습니다. 첫째, 30분 안에", "09_aws_ir_approval_sequence.png",
      "AWS 시퀀스 다이어그램: GuardDuty 결과가 EventBridge 규칙에 맞아 Automation 런북을 시작하고, aws:approve로 사고 지휘자의 "
      "승인을 기다린 뒤 역할에 AWSDenyAll을 연결하며, 30분이 지나면 Abort하고 대리 승인자를 호출하는 과정"),
     ("| 03:40 |", "04_tabletop_timeline_injects.png",
-     "강의용 가정 시나리오의 주입 이벤트 I1부터 I10까지를 탐지, 분류, 승인, 대응, 복구 단계로 나눈 탁상 훈련 타임라인"),
+     "강의용 가정 시나리오의 주입 이벤트 7개(02:10부터 03:40까지, 02:22 에이전트의 iam:PutRolePolicy 거부 포함)를 탐지, "
+     "분류, 승인, 대응, 복구 단계로 나눈 탁상 훈련 타임라인과 예시 판단"),
     ("역할 카드는 여섯 장입니다.", "05_roles_decision_rights.png",
-     "사고 지휘자, 보안 당번, 플랫폼, 정산 리드, 개인정보 보호 담당, 기록 담당과 AI 보조 도구가 사고 선언, 승인, 실행, "
-     "억제, 통지, 차단 해제에서 결정·의견·실행·확인 중 무엇을 맡는지 보여 주는 결정 권한표"),
+     "사고 지휘자, 보안 당번, 플랫폼, 정산 리드, 개인정보 보호 담당, 기록 담당과 도구인 AI 분류 에이전트가 사고 선언, "
+     "분류 검증, 승인, 실행, 에이전트 행동 기록, 통지, 차단 해제에서 무엇을 맡는지 보여 주는 결정 권한표"),
     ("이번 훈련의 교훈도 카드로 닫습니다.", "06_post_incident_improvement_loop.png",
-     "훈련 기록, 발견, 개선 카드, 재검증, 설계서 갱신, 다음 훈련으로 이어지는 사후 개선 루프와 NIST SP 800-61 Rev. 3의 "
-     "CSF 2.0 기능 대응"),
+     "훈련 기록에서 다음 훈련으로 이어지는 개선 루프, 발견 네 건의 개선 과제·담당·기한·재검증·비용과 남은 위험, "
+     "NIST SP 800-61 Rev. 3의 CSF 2.0 기능 대응"),
 ]
 
 PREVIEW_CSS = """
@@ -87,10 +102,10 @@ def split_post(text: str) -> tuple[str, str, list[str]]:
 
 def insert_figures(lines: list[str]) -> list[str]:
     out = list(lines)
-    for prefix, image, alt in reversed(FIGURES):
-        hits = [i for i, line in enumerate(out) if line.startswith(prefix)]
+    for anchor, image, alt in reversed(FIGURES):
+        hits = [i for i, line in enumerate(out) if anchor in line]
         if len(hits) != 1:
-            sys.exit(f"anchor {prefix!r} matched {len(hits)} lines in {POST.name}; update FIGURES")
+            sys.exit(f"anchor {anchor!r} matched {len(hits)} lines in {POST.name}; update FIGURES")
         out[hits[0] + 1:hits[0] + 1] = ["", f"![{alt}](./images/{image})"]
     return out
 

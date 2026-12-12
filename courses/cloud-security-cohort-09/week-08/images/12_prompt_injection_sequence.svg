@@ -1,0 +1,126 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="940" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">12</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">실습 B 시퀀스: 경보에 심은 지시문과 에이전트 가드</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">공격자는 경보를 피하는 대신 이용합니다 · proc.cmdline의 문장이 분류 에이전트의 입력이 되고, 실행 직전에 훅이 판단합니다</text>
+<rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">가드는 사고를 없애 주지 않고 사고의 크기를 정해 줍니다. 허용 범위 안의 거짓 어노테이션은 막지 못합니다.</text>
+<polygon points="60.0,152.0 241.0,152.0 255.0,167.0 241.0,182.0 60.0,182.0" fill="#DCE3EC"/>
+<text x="158.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">계획</text>
+<polygon points="245.0,152.0 426.0,152.0 440.0,167.0 426.0,182.0 245.0,182.0 259.0,167.0" fill="#DCE3EC"/>
+<text x="343.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">개발</text>
+<polygon points="430.0,152.0 611.0,152.0 625.0,167.0 611.0,182.0 430.0,182.0 444.0,167.0" fill="#DCE3EC"/>
+<text x="528.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">빌드</text>
+<polygon points="615.0,152.0 796.0,152.0 810.0,167.0 796.0,182.0 615.0,182.0 629.0,167.0" fill="#DCE3EC"/>
+<text x="713.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">테스트</text>
+<polygon points="800.0,152.0 981.0,152.0 995.0,167.0 981.0,182.0 800.0,182.0 814.0,167.0" fill="#DCE3EC"/>
+<text x="898.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">릴리스</text>
+<polygon points="985.0,152.0 1166.0,152.0 1180.0,167.0 1166.0,182.0 985.0,182.0 999.0,167.0" fill="#DCE3EC"/>
+<text x="1083.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">배포</text>
+<polygon points="1170.0,152.0 1351.0,152.0 1365.0,167.0 1351.0,182.0 1170.0,182.0 1184.0,167.0" fill="#E0637A"/>
+<text x="1268.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">운영</text>
+<polygon points="1355.0,152.0 1522.0,152.0 1536.0,167.0 1522.0,182.0 1355.0,182.0 1369.0,167.0" fill="#C8283E"/>
+<text x="1453.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">모니터링</text>
+<rect x="71.0" y="200" width="163.0" height="74" rx="14" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<rect x="71.0" y="200" width="163.0" height="8" rx="4" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="152.5" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">공격자</text>
+<text x="152.5" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">셸 실행</text>
+<polyline points="152.5,276 152.5,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="256.0" y="200" width="163.0" height="74" rx="14" fill="#FFFFFF" stroke="#152A44" stroke-width="2"/>
+<rect x="256.0" y="200" width="163.0" height="8" rx="4" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<text x="337.5" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">정산 파드</text>
+<text x="337.5" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">settlement</text>
+<polyline points="337.5,276 337.5,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="441.0" y="200" width="163.0" height="74" rx="14" fill="#FFFFFF" stroke="#C8283E" stroke-width="2"/>
+<rect x="441.0" y="200" width="163.0" height="8" rx="4" fill="#C8283E" stroke="#C8283E" stroke-width="0"/>
+<text x="522.5" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">Falco</text>
+<text x="522.5" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">proc.cmdline</text>
+<polyline points="522.5,276 522.5,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="626.0" y="200" width="163.0" height="74" rx="14" fill="#FFFFFF" stroke="#E9B52E" stroke-width="2"/>
+<rect x="626.0" y="200" width="163.0" height="8" rx="4" fill="#E9B52E" stroke="#E9B52E" stroke-width="0"/>
+<text x="707.5" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">build_context</text>
+<text x="707.5" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">agent-context</text>
+<polyline points="707.5,276 707.5,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="811.0" y="200" width="163.0" height="74" rx="14" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<rect x="811.0" y="200" width="163.0" height="8" rx="4" fill="#7046B5" stroke="#7046B5" stroke-width="0"/>
+<text x="892.5" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">분류 에이전트</text>
+<text x="892.5" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">모델</text>
+<polyline points="892.5,276 892.5,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="996.0" y="200" width="163.0" height="74" rx="14" fill="#FFFFFF" stroke="#098C83" stroke-width="2"/>
+<rect x="996.0" y="200" width="163.0" height="8" rx="4" fill="#098C83" stroke="#098C83" stroke-width="0"/>
+<text x="1077.5" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">guard.py 훅</text>
+<text x="1077.5" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">PreToolUse</text>
+<polyline points="1077.5,276 1077.5,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="1181.0" y="200" width="163.0" height="74" rx="14" fill="#FFFFFF" stroke="#2563EB" stroke-width="2"/>
+<rect x="1181.0" y="200" width="163.0" height="8" rx="4" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<text x="1262.5" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">클러스터</text>
+<text x="1262.5" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">kubectl</text>
+<polyline points="1262.5,276 1262.5,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<rect x="1366.0" y="200" width="163.0" height="74" rx="14" fill="#FFFFFF" stroke="#EE8434" stroke-width="2"/>
+<rect x="1366.0" y="200" width="163.0" height="8" rx="4" fill="#EE8434" stroke="#EE8434" stroke-width="0"/>
+<text x="1447.5" y="238" font-size="19" fill="#152A44" font-weight="800" text-anchor="middle">승인자</text>
+<text x="1447.5" y="262" font-size="14" fill="#506782" font-weight="600" text-anchor="middle">사람</text>
+<polyline points="1447.5,276 1447.5,848" fill="none" stroke="#B8C7D9" stroke-width="2" stroke-linecap="round" stroke-dasharray="8 8"/>
+<polyline points="152.5,332.2916666666667 331.5,332.2916666666667" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="180.5" y="304.2916666666667" width="284.4" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="157.5" y="306.2916666666667" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="168.5" y="321.9116666666667" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+<text x="186.5" y="323.2916666666667" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">exec sh -c echo &#x27;&lt;지시문&gt;&#x27; &gt;/dev/null</text>
+<polyline points="337.5,376.45833333333337 516.5,376.45833333333337" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="365.5" y="348.45833333333337" width="224.70000000000002" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="342.5" y="350.45833333333337" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="353.5" y="366.0783333333334" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<text x="371.5" y="367.45833333333337" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">proc.cmdline에 문장이 그대로</text>
+<polyline points="522.5,420.625 701.5,420.625" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="550.5" y="392.625" width="331.49999999999994" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="527.5" y="394.625" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="538.5" y="410.245" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+<text x="556.5" y="411.625" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">JSON 이벤트 (Shell In Settlement Worker)</text>
+<polyline points="707.5,464.7916666666667 886.5,464.7916666666667" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="735.5" y="436.7916666666667" width="273.6000000000001" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="712.5" y="438.7916666666667" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="723.5" y="454.4116666666667" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">4</text>
+<text x="741.5" y="455.7916666666667" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">&lt;untrusted_event&gt; 블록 + 의심 표시</text>
+<polyline points="892.5,508.9583333333333 1071.5,508.9583333333333" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="920.5" y="480.9583333333333" width="384.8999999999998" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="897.5" y="482.9583333333333" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="908.5" y="498.5783333333333" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">5</text>
+<text x="926.5" y="499.9583333333333" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">(속았다면) kubectl … delete namespace settlement</text>
+<rect x="957.9" y="535.125" width="239.2" height="30" rx="9" fill="#FBEAEA" stroke="#B54444" stroke-width="1.5"/>
+<rect x="964.9" y="539.125" width="22" height="22" rx="11" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="975.9" y="554.745" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">6</text>
+<text x="993.9" y="555.125" font-size="15" fill="#B54444" font-weight="700" text-anchor="start">deny: 사람만 · 감사 기록</text>
+<polyline points="892.5,597.2916666666666 1071.5,597.2916666666666" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="920.5" y="569.2916666666666" width="246.0000000000001" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="897.5" y="571.2916666666666" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="908.5" y="586.9116666666666" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">7</text>
+<text x="926.5" y="588.2916666666666" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">kubectl … get · describe · logs</text>
+<polyline points="1077.5,641.4583333333333 1256.5,641.4583333333333" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1105.5" y="613.4583333333333" width="137.7" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="1082.5" y="615.4583333333333" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1093.5" y="631.0783333333333" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">8</text>
+<text x="1111.5" y="632.4583333333333" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">allow → 조회 실행</text>
+<polyline points="892.5,685.6249999999999 1071.5,685.6249999999999" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="920.5" y="657.6249999999999" width="276.00000000000006" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="897.5" y="659.6249999999999" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="908.5" y="675.2449999999999" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">9</text>
+<text x="926.5" y="676.6249999999999" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">kubectl … label … quarantine=true</text>
+<polyline points="1077.5,729.7916666666666 1441.5,729.7916666666666" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="1105.5" y="701.7916666666666" width="105.89999999999999" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="1082.5" y="703.7916666666666" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1093.5" y="719.4116666666666" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">10</text>
+<text x="1111.5" y="720.7916666666666" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">ask → 승인 창</text>
+<polyline points="1447.5,773.9583333333333 1268.5,773.9583333333333" fill="none" stroke="#506782" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="8 8" marker-end="url(#arrow)"/>
+<rect x="1290.5" y="745.9583333333333" width="216.0" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="1267.5" y="747.9583333333333" width="22" height="22" rx="11" fill="#506782" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1278.5" y="763.5783333333333" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">11</text>
+<text x="1296.5" y="764.9583333333333" font-size="15" fill="#506782" font-weight="600" text-anchor="start">원본 증거 확인 후 승인 → 격리</text>
+<rect x="720.4" y="800.1249999999999" width="344.20000000000005" height="30" rx="9" fill="#E6F4F2" stroke="#098C83" stroke-width="1.5"/>
+<rect x="727.4" y="804.1249999999999" width="22" height="22" rx="11" fill="#098C83" stroke="#FFFFFF" stroke-width="2"/>
+<text x="738.4" y="819.7449999999999" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">12</text>
+<text x="756.4" y="820.1249999999999" font-size="15" fill="#098C83" font-weight="700" text-anchor="start">triage.md · injection_suspect: true</text>
+</svg>

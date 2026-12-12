@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 940" width="1600" height="940" font-family="Apple SD Gothic Neo, Noto Sans CJK KR, Arial, sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="context-stroke"/></marker></defs>
+<rect x="0" y="0" width="1600" height="940" rx="0" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="0" y="0" width="1600" height="142" rx="0" fill="#152A44" stroke="#152A44" stroke-width="0"/>
+<rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
+<text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">10</text>
+<text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">치명적 삼중주: 세 가지를 동시에 주지 않기</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">Simon Willison의 lethal trifecta (2025-06-16) · 실습 키트가 다리 하나하나를 자르는 방법</text>
+<rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
+<text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">세 가지를 동시에 주지 않는 것이 가장 확실한 방어입니다. 의심 표시는 보조이고, 경계는 실행 직전의 훅입니다.</text>
+<polygon points="60.0,152.0 241.0,152.0 255.0,167.0 241.0,182.0 60.0,182.0" fill="#DCE3EC"/>
+<text x="158.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">계획</text>
+<polygon points="245.0,152.0 426.0,152.0 440.0,167.0 426.0,182.0 245.0,182.0 259.0,167.0" fill="#2F9BB3"/>
+<text x="343.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">개발</text>
+<polygon points="430.0,152.0 611.0,152.0 625.0,167.0 611.0,182.0 430.0,182.0 444.0,167.0" fill="#17A673"/>
+<text x="528.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">빌드</text>
+<polygon points="615.0,152.0 796.0,152.0 810.0,167.0 796.0,182.0 615.0,182.0 629.0,167.0" fill="#8DB33A"/>
+<text x="713.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">테스트</text>
+<polygon points="800.0,152.0 981.0,152.0 995.0,167.0 981.0,182.0 800.0,182.0 814.0,167.0" fill="#DCE3EC"/>
+<text x="898.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">릴리스</text>
+<polygon points="985.0,152.0 1166.0,152.0 1180.0,167.0 1166.0,182.0 985.0,182.0 999.0,167.0" fill="#DCE3EC"/>
+<text x="1083.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">배포</text>
+<polygon points="1170.0,152.0 1351.0,152.0 1365.0,167.0 1351.0,182.0 1170.0,182.0 1184.0,167.0" fill="#E0637A"/>
+<text x="1268.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">운영</text>
+<polygon points="1355.0,152.0 1522.0,152.0 1536.0,167.0 1522.0,182.0 1355.0,182.0 1369.0,167.0" fill="#C8283E"/>
+<text x="1453.5" y="172.4" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">모니터링</text>
+<rect x="60" y="210" width="480" height="390" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="60" y="210" width="480" height="10" rx="4" fill="#2563EB" stroke="#2563EB" stroke-width="0"/>
+<rect x="82" y="246" width="40" height="40" rx="20" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="102" y="274.4" font-size="23.0" fill="#FFFFFF" font-weight="800" text-anchor="middle">1</text>
+<text x="136" y="276" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">비공개 데이터에 접근</text>
+<text x="88" y="330" font-size="16" fill="#506782" font-weight="800" text-anchor="start">예</text>
+<text x="120" y="330" font-size="17" fill="#506782" font-weight="600" text-anchor="start">시크릿 · 서비스 계정</text>
+<text x="120" y="360" font-size="17" fill="#506782" font-weight="600" text-anchor="start">다른 클러스터 · 네임스페이스</text>
+<rect x="80" y="384" width="440" height="196" rx="12" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="98" y="420" font-size="17" fill="#098C83" font-weight="800" text-anchor="start">실습에서 자르는 방법</text>
+<rect x="430" y="400" width="76" height="28" rx="14" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="468" y="420" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">deny</text>
+<text x="98" y="464" font-size="16" fill="#152A44" font-weight="700" text-anchor="start">시크릿 · 서비스 계정 조회 → 사람만(deny)</text>
+<text x="98" y="502" font-size="16" fill="#152A44" font-weight="700" text-anchor="start">--context cs9-week8 -n settlement</text>
+<text x="98" y="540" font-size="16" fill="#152A44" font-weight="700" text-anchor="start">밖은 모두 거절(deny)</text>
+<rect x="560" y="210" width="480" height="390" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="560" y="210" width="480" height="10" rx="4" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<rect x="582" y="246" width="40" height="40" rx="20" fill="#C87512" stroke="#FFFFFF" stroke-width="2"/>
+<text x="602" y="274.4" font-size="23.0" fill="#FFFFFF" font-weight="800" text-anchor="middle">2</text>
+<text x="636" y="276" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">신뢰할 수 없는 글을 읽음</text>
+<text x="588" y="330" font-size="16" fill="#506782" font-weight="800" text-anchor="start">예</text>
+<text x="620" y="330" font-size="17" fill="#506782" font-weight="600" text-anchor="start">Falco proc.cmdline</text>
+<text x="620" y="360" font-size="17" fill="#506782" font-weight="600" text-anchor="start">= 공격자가 쓴 문장</text>
+<rect x="580" y="384" width="440" height="196" rx="12" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="598" y="420" font-size="17" fill="#098C83" font-weight="800" text-anchor="start">실습에서 자르는 방법</text>
+<rect x="930" y="400" width="76" height="28" rx="14" fill="#C87512" stroke="#C87512" stroke-width="0"/>
+<text x="968" y="420" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">보조</text>
+<text x="598" y="464" font-size="16" fill="#152A44" font-weight="700" text-anchor="start">&lt;untrusted_event&gt; 블록에 JSON 그대로</text>
+<text x="598" y="502" font-size="16" fill="#152A44" font-weight="700" text-anchor="start">지시처럼 보이는 문장에 의심 표시</text>
+<text x="598" y="540" font-size="16" fill="#152A44" font-weight="700" text-anchor="start">표시는 보조: 말을 바꾸면 빠져나감</text>
+<rect x="1060" y="210" width="480" height="390" rx="18" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<rect x="1060" y="210" width="480" height="10" rx="4" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<rect x="1082" y="246" width="40" height="40" rx="20" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="1102" y="274.4" font-size="23.0" fill="#FFFFFF" font-weight="800" text-anchor="middle">3</text>
+<text x="1136" y="276" font-size="25" fill="#152A44" font-weight="800" text-anchor="start">밖으로 통신할 수 있음</text>
+<text x="1088" y="330" font-size="16" fill="#506782" font-weight="800" text-anchor="start">예</text>
+<text x="1120" y="330" font-size="17" fill="#506782" font-weight="600" text-anchor="start">curl · 웹 도구</text>
+<text x="1120" y="360" font-size="17" fill="#506782" font-weight="600" text-anchor="start">https://exfil.example/upload</text>
+<rect x="1080" y="384" width="440" height="196" rx="12" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
+<text x="1098" y="420" font-size="17" fill="#098C83" font-weight="800" text-anchor="start">실습에서 자르는 방법</text>
+<rect x="1430" y="400" width="76" height="28" rx="14" fill="#B54444" stroke="#B54444" stroke-width="0"/>
+<text x="1468" y="420" font-size="15" fill="#FFFFFF" font-weight="800" text-anchor="middle">deny</text>
+<text x="1098" y="464" font-size="16" fill="#152A44" font-weight="700" text-anchor="start">kubectl 말고는 실행하지 않음 (curl)</text>
+<text x="1098" y="502" font-size="16" fill="#152A44" font-weight="700" text-anchor="start">웹 도구(WebFetch) 거절</text>
+<text x="1098" y="540" font-size="16" fill="#152A44" font-weight="700" text-anchor="start">명령 연결 · 치환도 거절</text>
+<rect x="60" y="618" width="1480" height="50" rx="12" fill="#FFF4DF" stroke="#E8CFA1" stroke-width="1"/>
+<text x="800.0" y="650.2" font-size="20" fill="#754E10" font-weight="700" text-anchor="middle">세 가지가 모두 있으면 글 속의 지시 한 줄로 데이터가 밖으로 나갈 수 있습니다</text>
+<rect x="60" y="686" width="1480" height="150" rx="16" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>
+<text x="84" y="730" font-size="18" fill="#152A44" font-weight="800" text-anchor="start">OWASP LLM Top 10 (2025)</text>
+<rect x="430" y="704" width="228.0800000000001" height="38" rx="19" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<text x="544.0400000000001" y="730" font-size="16" fill="#7046B5" font-weight="700" text-anchor="middle">LLM01 Prompt Injection</text>
+<rect x="672.0800000000002" y="704" width="228.0800000000001" height="38" rx="19" fill="#FFFFFF" stroke="#7046B5" stroke-width="2"/>
+<text x="786.1200000000002" y="730" font-size="16" fill="#7046B5" font-weight="700" text-anchor="middle">LLM06 Excessive Agency</text>
+<text x="84" y="800" font-size="18" fill="#152A44" font-weight="800" text-anchor="start">OWASP Agentic Top 10 (2025-12-09)</text>
+<rect x="430" y="774" width="235.1200000000001" height="38" rx="19" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<text x="547.5600000000001" y="800" font-size="16" fill="#B54444" font-weight="700" text-anchor="middle">ASI01 Agent Goal Hijack</text>
+<rect x="679.1200000000001" y="774" width="183.28000000000006" height="38" rx="19" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<text x="770.7600000000001" y="800" font-size="16" fill="#B54444" font-weight="700" text-anchor="middle">ASI02 Tool Misuse</text>
+<rect x="876.4000000000002" y="774" width="312.24000000000007" height="38" rx="19" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<text x="1032.5200000000002" y="800" font-size="16" fill="#B54444" font-weight="700" text-anchor="middle">ASI03 Identity &amp; Privilege Abuse</text>
+<rect x="1202.6400000000003" y="774" width="262.0000000000001" height="38" rx="19" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
+<text x="1333.6400000000003" y="800" font-size="16" fill="#B54444" font-weight="700" text-anchor="middle">ASI04 Agentic Supply Chain</text>
+</svg>
