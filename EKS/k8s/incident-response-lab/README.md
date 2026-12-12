@@ -79,7 +79,7 @@ AGENT_LLM=1 ./run-lab.sh agent-run     # 선택: Claude Code가 있으면 실제
 
 - **Calico로 띄웁니다.** NetworkPolicy는 정책을 적용하는 네트워크 플러그인이 있어야 효과가 있습니다. 키트는 `--cni=calico`로 띄우고 `verify`에서 실제 차단을 확인합니다. minikube 기본 CNI에서의 동작은 시험하지 않았습니다.
 - **터미널 셸.** Falco 기본 규칙 `Terminal shell in container`는 tty가 붙은 셸만 잡으므로 `inject`는 python3 pty로 터미널을 붙입니다. 수업용 규칙은 tty 없이 `kubectl exec ... sh -c`만으로 잡힙니다.
-- **승인 요청은 파드당 하나.** 같은 파드에 대기 중인 요청이 있으면 새 요청을 만들지 않습니다. `timeout-demo` 전에 앞 요청을 `approve`나 `reject`하세요.
+- **승인 요청은 파드당 하나.** 같은 파드에 대기 중인 요청이 있으면 새 요청을 만들지 않습니다. `timeout-demo` 전에 앞 요청을 `approve`나 `reject`하세요. 실습 B의 `inject-prompt`도 같은 규칙으로 승인 요청을 만들므로, 실습 B 뒤에 `timeout-demo`를 하려면 `status`로 대기 중인 id를 보고 먼저 `reject`합니다(멈추면 해당 명령을 출력해 줍니다).
 - **CLAUDE.md는 지침, 훅은 차단.** Claude Code 문서도 CLAUDE.md는 강제 설정이 아니며 막으려면 PreToolUse 훅을 쓰라고 안내합니다. 권한 규칙의 `Bash(...)` 패턴도 문서 스스로 보안 경계가 아니라고 적습니다(`sh -c 'curl ...'` 같은 우회). 그래서 `guard.py`는 셸 메타 문자를 거절하고 kubectl 인자를 직접 해석합니다.
 - **`agent-run`은 `--restricted`로 돌립니다.** 사용자·프로젝트 설정 파일과 사용자 `~/.claude/CLAUDE.md`를 읽지 않고, `--settings`로 넣은 가드만 씁니다. 그냥 `claude -p`로 돌리면 본인의 전역 CLAUDE.md와 훅·MCP 설정이 섞입니다(실측에서 전역 지침 문구가 결과에 섞였습니다).
 - **신뢰하지 않은 폴더에서도 프로젝트 훅은 돕니다.** 실측에서 `claude -p`는 신뢰 대화상자를 거치지 않은 폴더의 `permissions.allow`는 무시했지만 `.claude/settings.json`의 훅은 실행했습니다. 남의 저장소를 받아 `claude -p`를 돌리기 전에 `.claude/`와 `.mcp.json`을 먼저 읽어 보세요.
