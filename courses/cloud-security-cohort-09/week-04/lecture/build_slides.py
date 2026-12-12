@@ -152,7 +152,7 @@ aws ec2 describe-instances \\
   --filters Name=instance-state-name,Values=running \\
   --query "Reservations[].Instances[].InstanceId"''') +
     '<div class="card"><h3>차이를 봅니다</h3><p>실행 중 EC2 5대, SSM 관리 노드 3대라면 2대는 패치·설치 SW를 증명할 수 없는 사각지대입니다.</p><p style="margin-top:16px">SKIP은 자원이 없다는 증거가 아닙니다. 미설정·권한 부족·범위 밖을 구분해 적습니다.</p></div></div>', "teal"),
-    "스크립트 week4-readonly-asset-inventory.sh를 먼저 보여 준다. 프로필·리전·예상 계정 ID가 맞아야 실행되는 가드가 있다. 2026-11-20 twodragon 계정의 서울 리전 EC2·보안 그룹·SSM 관리 노드는 조회 성공 0건이었다. 0건과 SKIP을 구분하고, 5행 자산 목록은 모의 데이터로 작성한다. 보충 실습은 lab/aws_sso_live_practice.md를 사용한다.")
+    "스크립트 week4-readonly-asset-inventory.sh를 먼저 보여 준다. 프로필·리전·예상 계정 ID가 맞아야 실행되는 가드가 있다. 2026-11-20 강의 실습 계정의 서울 리전 EC2·보안 그룹·SSM 관리 노드는 조회 성공 0건이었다. 0건과 SKIP을 구분하고, 5행 자산 목록은 모의 데이터로 작성한다.")
 
 add(content("1 · 생성형 AI 활용", "AI로 자산 목록을 정리할 때의 세 가지 규칙",
     cards([
@@ -198,7 +198,7 @@ prowler aws --profile "$PROFILE" --region ap-northeast-2 \\
 
 # 결과: ./week4-prowler/compliance/prowler-output-<계정>-<시각>_kisa_isms_p_2023_korean_aws.csv''')
     + '<p class="note">--compliance를 주면 그 프레임워크에 매핑된 검사만 실행합니다 · 허가된 실습 계정에서만 실행</p>', "teal"),
-    "2026-11-20 Prowler 5.50.0으로 twodragon 계정 서울 리전에서 555개 검사를 실행했다. 출력된 고유 인증기준은 95개, FAIL 검사 기준 과제 후보는 86개다. 101개 전체를 평가했다고 말하지 않는다. 실제 Finding과 자원 식별자는 화면 공유하지 않고 모의 데이터로 다음 장을 진행한다. 사용 버전은 결과 보고서에 남긴다.")
+    "2026-11-20 Prowler 5.50.0으로 강의 실습 계정 서울 리전에서 555개 검사를 실행했다. 출력된 고유 인증기준은 95개, FAIL 검사 기준 과제 후보는 86개다. 101개 전체를 평가했다고 말하지 않는다. 실제 Finding과 자원 식별자는 화면 공유하지 않고 모의 데이터로 다음 장을 진행한다. 사용 버전은 결과 보고서에 남긴다.")
 
 add(figure("2 · 자동 점검의 범위", "101개 중 27개, 나머지 74개는 사람이 만드는 증적", img("03_ismsp_automation_coverage.png", "ISMS-P 자동 점검 범위")),
     "관리체계 16개와 개인정보 처리 단계 21개에는 자동 검사가 하나도 없다. 1.2.1 정보자산 식별, 1.2.3 위험 평가, 2.9.1 변경관리도 자동 검사 0개. 영문 매핑은 26개라 판별로 숫자가 다르다.")
@@ -349,7 +349,7 @@ add(content("정리", "실습과 과제",
         ["C. 증적 매핑표", "7개 인증기준의 자동 근거·수동 증적·담당자"],
         ["D. 개선 과제 카드", "3건: 위험도·처리 방식·기한·재점검 기준"],
         ["E. 알림 흐름도", "패턴 시험 결과와 런북 1개"],
-    ]) + '<p class="note">과제: A·B(+ MANUAL 5개 증적 계획)·D·E를 다음 주차 전까지 제출 · 계정 ID·ARN·내부 IP는 마스킹</p><p class="note">보충 실습: 외부 SSH 후보 0건/조회 실패 구분 → 변경·승인 증적 → 재점검 기준 (lab/aws_sso_live_practice.md)</p>'),
+    ]) + '<p class="note">과제: A·B(+ MANUAL 5개 증적 계획)·D·E를 다음 주차 전까지 제출 · 계정 ID·ARN·내부 IP는 마스킹</p><p class="note">보충 실습: 외부 SSH 후보 0건/조회 실패 구분 → 변경·승인 증적 → 재점검 기준 (본인 계정, 읽기 전용)</p>'),
     "제출 채널과 마감일은 운영 공지 기준으로 안내한다. 실제 후보가 없으면 0건과 범위를 기록하고 모의 W4-001로 증적 대조를 연습한다. 실습 중 켠 서비스와 지속 과금 항목을 정리하라고 다시 말한다.")
 
 add('''<div class="kicker light">다음 시간</div>

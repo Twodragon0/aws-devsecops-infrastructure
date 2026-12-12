@@ -1,7 +1,7 @@
 # 클라우드 시큐리티 9기 4주차 패키지
 
 - 주제: 자산 식별, 통합 취약점 점검(Prowler ISMS-P), 금융권 클라우드 평가·보고(CSP·CPC), ISMS-P 증적과 제도 변화, 위험 평가와 개선 과제, 제로트러스트, 통합 모니터링, CNAPP
-- 상태: 2026-11-20 작성한 **게시 전 초안**. 모의 데이터 검증에 더해 `twodragon` SSO 계정의 서울 리전 읽기 전용 자산 조회와 Prowler ISMS-P 스캔을 실행했다. 공유 가능한 범위·집계는 `lab/aws_sso_live_practice.md`와 `lecture/week4_lecture_guide.md`에 기록했다. 실제 Finding 원본은 저장소 밖에 접근 제한으로 보관한다.
+- 상태: 2026-11-20 작성한 **게시 전 초안**. 모의 데이터 검증에 더해 강의 실습 계정(SSO)의 서울 리전 읽기 전용 자산 조회와 Prowler ISMS-P 스캔을 실행했다. 공유 가능한 집계는 `lab/prowler_ismsp_lab_result.md`에 있고, 실제 Finding 원본은 저장소 밖에 접근 제한으로 보관한다.
 - 형식은 3주차 패키지와 같다: 원고 + draw.io/SVG/PNG 도식 + 실습 자료 + 조사 기록.
 
 ## 파일
@@ -17,12 +17,10 @@
 | `scripts/week4-readonly-asset-inventory.sh` | 실습 A 읽기 전용 자산 스냅샷 |
 | `scripts/prowler_ismsp_to_tasks.py` + `scripts/tests/` | 실습 B Prowler ISMS-P CSV → 요약·개선 과제 후보표 변환기와 단위 테스트(모의 데이터 포함) |
 | `lab/week4_lab_worksheet.md` | 실습 A~E 워크시트, 제출 과제 |
-| `lab/aws_sso_live_practice.md` | AWS SSO 실계정에서 외부 SSH 노출 후보를 읽기 전용으로 조사하는 보충 실습 계획·기록 양식 |
 | [AWS DevSecOps 4주차 Security Hub·Prowler 실습 PR](https://github.com/Twodragon0/aws-devsecops-infrastructure/pull/196) | 내일 선택적으로 실행할 CloudFormation 템플릿과 Prowler 연동 절차. 현재 초안 PR이며 배포 전 검증만 완료 |
 | `lab/asset_inventory_template.csv` | 자산 목록 양식(예시 3행) |
 | `lab/guardduty_high_pattern.json`, `lab/sample_guardduty_event_*.json` | 실습 E EventBridge 패턴과 샘플 이벤트(심각도 8.0 / 5.0) |
 | `lecture/build_slides.py` → `week4_slides.html`, `week4_slides.pdf` | 강의 슬라이드 37장(발표 노트 포함)과 PDF |
-| `lecture/week4_lecture_guide.md` | 2시간 진행안, 준비 체크리스트, 예상 질문 |
 | `research/week4_references.md` | 자료 조사 결과와 출처 등급 |
 
 ## 재생성
