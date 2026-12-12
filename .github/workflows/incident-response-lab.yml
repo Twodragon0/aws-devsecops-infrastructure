@@ -48,14 +48,18 @@ jobs:
         run: |
           shellcheck -S warning -e SC2294 run-lab.sh
           bash -n run-lab.sh
-          python -m py_compile responder.py
+          python -m py_compile responder.py agent/guard.py agent/build_context.py agent/replay.py
           python -m json.tool router.json >/dev/null
+          python -m json.tool agent/.claude/settings.json >/dev/null
           python -m pip install --disable-pip-version-check PyYAML==6.0.3
           python -c "import yaml; [list(yaml.safe_load_all(open(f))) for f in ('falco-values.yaml','k8s/settlement.yaml')]; print('yaml ok')"
 
+      - name: Agent guard unit tests (allow / ask / deny, fail closed)
+        run: python -m unittest discover -s agent/tests -v
+
       - name: Dry-run every run-lab.sh subcommand
         run: |
-          for sub in preflight up inject respond status timeout-demo recover verify down clean; do
+          for sub in preflight up inject respond status timeout-demo recover verify down clean inject-prompt agent-context agent-replay agent-run; do
             echo "::group::run-lab.sh --dry-run $sub"
             ./run-lab.sh --dry-run "$sub"
             echo "::endgroup::"
