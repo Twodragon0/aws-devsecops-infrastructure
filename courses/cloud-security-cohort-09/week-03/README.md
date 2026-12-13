@@ -12,6 +12,10 @@
 2026-11-07 강의 후 Inspector의 **ECR 스캔 유형을 비활성화할 예정**입니다.
 강의 전에는 Inspector와 테스트 이미지의 현재 상태를 유지합니다.
 
+## 오프라인 실습
+
+- [설정 변경과 객체 접근 증거 구분하기](offline-evidence-drill/README.md) — 합성 로그에서 수집 범위와 확인 가능한 사실 기록
+
 ## AWS 강의 실습 셋업
 
 `scripts/setup-aws-lab.sh`는 기본적으로 읽기 전용 점검을 합니다. AWS CLI 프로필과

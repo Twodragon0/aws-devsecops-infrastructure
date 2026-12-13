@@ -1,0 +1,28 @@
+{
+  "dataset": "synthetic-training-fixture",
+  "coverage": {
+    "region": "ap-northeast-2",
+    "managementEventsIncluded": true,
+    "dataEventsIncluded": false
+  },
+  "Records": [
+    {
+      "eventTime": "2026-01-01T09:00:00Z",
+      "awsRegion": "ap-northeast-2",
+      "eventCategory": "Management",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketVersioning",
+      "userIdentity": {"principalId": "training-role-a"},
+      "requestParameters": {"bucketName": "demo-evidence-bucket"}
+    },
+    {
+      "eventTime": "2026-01-01T09:10:00Z",
+      "awsRegion": "ap-northeast-2",
+      "eventCategory": "Management",
+      "eventSource": "s3.amazonaws.com",
+      "eventName": "PutBucketVersioning",
+      "userIdentity": {"principalId": "training-role-b"},
+      "requestParameters": {"bucketName": "demo-unrelated-bucket"}
+    }
+  ]
+}
