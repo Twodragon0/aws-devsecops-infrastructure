@@ -69,6 +69,10 @@ python3 courses/cloud-security-cohort-09/week-08/lecture/build_slides.py
 - [ ] 실제 편집기에서 본문 표 머리글과 이미지 14장이 모바일에서도 보이는지 확인한다.
 - [ ] 발행 후 `../README.md`의 8주차 행에 티스토리 글 번호를 넣고 상태를 "게시"로 바꾼다.
 
+## 2026-12-18 재실행
+
+[검증 기록](rehearsal-2026-12-18.md)에서 별도 프로필의 A 격리 8/8, B 재생 15/15, 시간 초과·복구 14/14 결과와 추가 이벤트를 확인할 수 있다. 이번에는 유료 모델을 호출하지 않았다.
+
 ## 로컬 실습에서 확인한 것 (2026-12-11 실습 A, 2026-12-12 실습 B 추가)
 
 환경: macOS(Apple Silicon), Docker Desktop(Engine 29.9.2), minikube v1.39.0(`cs9-week8`, `--cni=calico`, Kubernetes v1.37.0), Falco 0.45.2(차트 9.2.2, modern_ebpf, JSON 출력), Python 3.12. `clean` 뒤 `preflight up inject respond status` 약 3분 6초.

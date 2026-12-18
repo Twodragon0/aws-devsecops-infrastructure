@@ -13,6 +13,12 @@
 | 7 | CI/CD와 공급망 보안 기초부터, 내 노트북에서 빌드·검사·digest 배포·서명 검증까지 | [티스토리 718](https://twodragon.tistory.com/718) | [`week-07/`](week-07/) | [`EKS/k8s/supply-chain-lab`](../../EKS/k8s/supply-chain-lab/) |
 | 8 | DevSecOps와 AI 에이전트 보안, 경보 속 ‘승인된 점검’을 믿어도 될까? | 게시 예정 | [`week-08/`](week-08/) | [`EKS/k8s/incident-response-lab`](../../EKS/k8s/incident-response-lab/) |
 
+## 8주를 한 서비스로 복습하기
+
+- [통합 복습 가이드](review.md)와 [인쇄용 PDF](09-review.pdf)에서 매주 남길 증적을 고르고, 자기점검 8문항과 30분 정산 서비스 연습을 진행합니다.
+- [수료 포트폴리오](portfolio.md)의 가상 사례를 본인이 확인한 기록으로 바꿉니다. 설계만 한 항목과 실측한 항목을 구분합니다. [편집용 Word](09-portfolio.docx)와 [인쇄용 PDF](09-portfolio.pdf)에는 개인 기록란이 있습니다.
+- [8주차 실습 검증 기록](week-08/rehearsal-2026-12-18.md)에서 격리·에이전트 재생·복구 단계의 결과를 비교합니다.
+
 ## 폴더 구성
 
 - `post.md`: 티스토리 원고 원본(첫 줄 제목, 마지막 줄 태그). 1~4주차는 게시 당시 원고, 5주차부터는 이 파일에서 티스토리 본문을 만든다.
