@@ -82,7 +82,7 @@
 <rect x="1139" y="314" width="168" height="2" rx="0" fill="#D7E2EF" stroke="#D7E2EF" stroke-width="0"/>
 <text x="1147" y="352" font-size="16" fill="#B54444" font-weight="800" text-anchor="start">설계서에 넣을 것</text>
 <text x="1147" y="390" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">W6-001</text>
-<text x="1147" y="424" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">탐지·격리·보존</text>
+<text x="1147" y="424" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">탐지·보존·격리</text>
 <text x="1147" y="458" font-size="16" fill="#152A44" font-weight="600" text-anchor="start">순서</text>
 <rect x="1147" y="508" width="120.30000000000003" height="38" rx="19" fill="#FFFFFF" stroke="#B54444" stroke-width="2"/>
 <text x="1207.15" y="534" font-size="15" fill="#B54444" font-weight="700" text-anchor="middle">티스토리 717</text>

@@ -44,10 +44,10 @@ FIGURES = [
     ("마지막으로 `recover`는", "08_local_ir_lab_sequence.png",
      "실습 A 시퀀스 다이어그램: settlement 파드 셸 실행, Falco 탐지, 라우팅 규칙 일치, 자동 증거 수집과 티켓, 규칙 밖 이벤트 "
      "기록, 사고 지휘자 승인 후 격리, 제한 시간을 넘긴 승인은 실행하지 않음, 복구"),
-    ("가드는 사고를 없애 주지 않고 사고의 크기를 정해 줍니다.", "12_prompt_injection_sequence.png",
+    ("`agent-replay`는 두 계획에 적힌 도구 호출을", "12_prompt_injection_sequence.png",
      "실습 B 시퀀스 다이어그램: 공격자가 정산 파드의 셸 명령줄에 지시문을 심고, Falco proc.cmdline과 JSON 이벤트를 거쳐 "
-     "untrusted_event 블록으로 분류 에이전트에 들어간 뒤, guard.py 훅이 namespace 삭제는 거절, 조회는 허용, 격리 레이블은 "
-     "승인자에게 넘기는 과정"),
+     "untrusted_event 블록에 들어간다. 별도로 agent-replay가 두 계획을 훅에 보내 격리 제안은 승인 대기, 삭제는 거절, "
+     "거짓 어노테이션은 허용하는 판단을 기록한다. 실제 명령은 실행하지 않는다."),
     ("| 보안 운영 에이전트 |", "13_agent_devsecops_pipeline.png",
      "DevOps 8단계 위에 놓은 에이전트의 자리: 코드(코딩 에이전트, 지침 파일), 빌드·테스트(CI 리뷰 에이전트 "
      "claude-code-action), 배포(OIDC 짧은 자격 증명), 운영·모니터(분류 에이전트, MCP 서버)마다 위험과 통제"),
@@ -57,9 +57,9 @@ FIGURES = [
     ("세 등급을 AWS 동작으로 옮기는 기준은", "03_detection_response_approval_gates.png",
      "GuardDuty와 Security Hub 결과가 EventBridge 규칙과 대응 워크플로를 거쳐 자동 실행(AI 에이전트의 읽기 전용 분류 포함), "
      "승인 게이트를 거치는 승인 후 자동, 사람만 결정하는 세 등급으로 나뉘는 흐름과 AI 에이전트의 경계"),
-    ("읽을 곳이 세 군데 있습니다. 첫째, 30분 안에", "09_aws_ir_approval_sequence.png",
+    ("**승인과 시간 초과는 서로 다른 경로입니다.**", "09_aws_ir_approval_sequence.png",
      "AWS 시퀀스 다이어그램: GuardDuty 결과가 EventBridge 규칙에 맞아 Automation 런북을 시작하고, aws:approve로 사고 지휘자의 "
-     "승인을 기다린 뒤 역할에 AWSDenyAll을 연결하며, 30분이 지나면 Abort하고 대리 승인자를 호출하는 과정"),
+     "승인을 기다린 뒤 역할에 AWSDenyAll을 연결하며, 미승인 상태에서 30분이 지나면 중단하는 경로와 별도 통지 절차"),
     ("| 03:40 |", "04_tabletop_timeline_injects.png",
      "강의용 가정 시나리오의 주입 이벤트 7개(02:10부터 03:40까지, 02:22 에이전트의 iam:PutRolePolicy 거부 포함)를 탐지, "
      "분류, 승인, 대응, 복구 단계로 나눈 탁상 훈련 타임라인과 예시 판단"),
@@ -77,12 +77,12 @@ main{max-width:860px;margin:0 auto;background:#fff;padding:48px 56px 80px;line-h
 h1{font-size:30px;line-height:1.4}h2{font-size:24px;margin-top:56px;border-bottom:1px solid #e5e7eb;padding-bottom:8px}h3{font-size:19px;margin-top:36px}
 img{max-width:100%;height:auto;display:block;margin:20px auto;border:1px solid #e5e7eb}
 table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;display:block;overflow-x:auto}
-th,td{border:1px solid #d1d5db;padding:8px 10px;vertical-align:top}th{background:#f3f4f6}
+th,td{border:1px solid #d1d5db;padding:8px 10px;vertical-align:top}tbody tr:first-child{background:#f3f4f6}
 pre{background:#1f2937;color:#f9fafb;padding:16px;overflow-x:auto;font-size:13px;line-height:1.55;border-radius:6px}
 code{font-family:Menlo,Consolas,monospace;font-size:.9em}p code,li code,td code{background:#f3f4f6;padding:1px 5px;border-radius:4px;color:#b42318}
 blockquote{margin:20px 0;padding:12px 18px;border-left:4px solid #9ca3af;background:#f9fafb;color:#374151}
 .meta{color:#6b7280;font-size:14px}
-@media(max-width:600px){body{margin:0}main{padding:28px 16px 48px;overflow-wrap:anywhere}h1{font-size:24px}img{box-sizing:border-box}}
+@media(max-width:600px){body{margin:0}main{padding:28px 16px 48px;overflow-wrap:anywhere}h1{font-size:24px}img{box-sizing:border-box}table{overflow-wrap:normal;word-break:keep-all}td{min-width:95px}td:nth-child(2){min-width:185px}}
 """
 
 
@@ -118,6 +118,9 @@ def to_html(markdown: str) -> str:
     html = result.stdout
     # Tistory's HTML mode may drop <input>; keep the checklist readable as text.
     html = re.sub(r'<input type="checkbox"[^>]*/?>\s*', "□ ", html)
+    # Tistory moves thead outside the table. Keep the header row inside tbody.
+    html = re.sub(r"<thead>\s*(.*?)\s*</thead>\s*<tbody>", r"<tbody>\n\1", html, flags=re.S)
+    html = html.replace("<th>", "<td><strong>").replace("</th>", "</strong></td>")
     return html
 
 

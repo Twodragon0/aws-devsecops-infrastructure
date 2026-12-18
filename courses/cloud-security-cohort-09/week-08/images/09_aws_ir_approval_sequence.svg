@@ -5,10 +5,10 @@
 <rect x="53" y="38" width="72" height="68" rx="18" fill="#315174" stroke="#315174" stroke-width="0"/>
 <text x="89" y="84" font-size="27" fill="#FFFFFF" font-weight="800" text-anchor="middle">09</text>
 <text x="150" y="70" font-size="36" fill="#FFFFFF" font-weight="800" text-anchor="start">시퀀스: GuardDuty → EventBridge → Automation 승인 → 역할 차단</text>
-<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">같은 흐름을 AWS 서비스로: 규칙이 고르고, 런북이 증거를 모으고, aws:approve에서 사람을 기다립니다</text>
+<text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">5번까지는 공통입니다. 6~10번은 승인 시, 11~12번은 승인 없이 30분이 지난 경우에만 진행합니다.</text>
 <rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
 <text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
-<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">승인 제한 시간은 기본 7일이 아니라 30분처럼 짧게. 넘으면 Abort하고 상태 변경 이벤트로 대리 승인자를 부릅니다.</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">예시 YAML은 승인과 정책 연결까지 담고 있습니다. 대리 승인자 통지와 복구는 별도 절차입니다.</text>
 <polygon points="60.0,152.0 241.0,152.0 255.0,167.0 241.0,182.0 60.0,182.0" fill="#DCE3EC"/>
 <text x="158.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">계획</text>
 <polygon points="245.0,152.0 426.0,152.0 440.0,167.0 426.0,182.0 245.0,182.0 259.0,167.0" fill="#DCE3EC"/>
@@ -94,23 +94,23 @@
 <rect x="1174.9999999999998" y="615.4583333333333" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
 <text x="1185.9999999999998" y="631.0783333333333" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">8</text>
 <text x="1203.9999999999998" y="632.4583333333333" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">정책 연결 · 거부된 요청 기록</text>
-<rect x="532.7666666666667" y="667.6249999999999" width="287.80000000000007" height="30" rx="9" fill="#FBEAEA" stroke="#B54444" stroke-width="1.5"/>
-<rect x="539.7666666666667" y="671.6249999999999" width="22" height="22" rx="11" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
-<text x="550.7666666666667" y="687.2449999999999" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">9</text>
-<text x="568.7666666666667" y="687.6249999999999" font-size="15" fill="#B54444" font-weight="700" text-anchor="start">30분 초과면 onFailure: Abort</text>
-<polyline points="429.99999999999994,729.7916666666666 917.3333333333334,729.7916666666666" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
-<rect x="457.99999999999994" y="701.7916666666666" width="351.6" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
-<rect x="434.99999999999994" y="703.7916666666666" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
-<text x="445.99999999999994" y="719.4116666666666" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">10</text>
-<text x="463.99999999999994" y="720.7916666666666" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">Automation 상태 변경 이벤트 → 대리 승인자 호출</text>
-<polyline points="923.3333333333334,773.9583333333333 1410.6666666666665,773.9583333333333" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
-<rect x="951.3333333333334" y="745.9583333333333" width="209.40000000000006" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
-<rect x="928.3333333333334" y="747.9583333333333" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
-<text x="939.3333333333334" y="763.5783333333333" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">11</text>
-<text x="957.3333333333334" y="764.9583333333333" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">차단 뒤 GetObject 0건 확인</text>
-<polyline points="923.3333333333334,818.1249999999999 1163.9999999999998,818.1249999999999" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
-<rect x="951.3333333333334" y="790.1249999999999" width="228.90000000000003" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
-<rect x="928.3333333333334" y="792.1249999999999" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
-<text x="939.3333333333334" y="807.7449999999999" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">12</text>
-<text x="957.3333333333334" y="809.1249999999999" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">복구: 사람이 AWSDenyAll 제거</text>
+<polyline points="923.3333333333334,685.6249999999999 1410.6666666666665,685.6249999999999" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="951.3333333333334" y="657.6249999999999" width="311.1" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="928.3333333333334" y="659.6249999999999" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="939.3333333333334" y="675.2449999999999" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">9</text>
+<text x="957.3333333333334" y="676.6249999999999" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">의심 GetObject 성공과 거부된 재시도 구분</text>
+<polyline points="923.3333333333334,729.7916666666666 1163.9999999999998,729.7916666666666" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="951.3333333333334" y="701.7916666666666" width="247.79999999999998" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="928.3333333333334" y="703.7916666666666" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="939.3333333333334" y="719.4116666666666" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">10</text>
+<text x="957.3333333333334" y="720.7916666666666" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">원인 제거 · 복구 승인 후 정책 해제</text>
+<rect x="528.7166666666667" y="755.9583333333333" width="295.9" height="30" rx="9" fill="#FBEAEA" stroke="#B54444" stroke-width="1.5"/>
+<rect x="535.7166666666667" y="759.9583333333333" width="22" height="22" rx="11" fill="#B54444" stroke="#FFFFFF" stroke-width="2"/>
+<text x="546.7166666666667" y="775.5783333333333" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">11</text>
+<text x="564.7166666666667" y="775.9583333333333" font-size="15" fill="#B54444" font-weight="700" text-anchor="start">미승인 30분 → 중단 · 정책 미연결</text>
+<polyline points="429.99999999999994,818.1249999999999 917.3333333333334,818.1249999999999" fill="none" stroke="#152A44" stroke-width="2.4" stroke-linecap="round" marker-end="url(#arrow)"/>
+<rect x="457.99999999999994" y="790.1249999999999" width="247.5" height="24" rx="6" fill="#F4F7FB" stroke="#F4F7FB" stroke-width="0"/>
+<rect x="434.99999999999994" y="792.1249999999999" width="22" height="22" rx="11" fill="#2563EB" stroke="#FFFFFF" stroke-width="2"/>
+<text x="445.99999999999994" y="807.7449999999999" font-size="12.649999999999999" fill="#FFFFFF" font-weight="800" text-anchor="middle">12</text>
+<text x="463.99999999999994" y="809.1249999999999" font-size="15" fill="#152A44" font-weight="700" text-anchor="start">별도 구성 시 대리 승인자에게 통지</text>
 </svg>
