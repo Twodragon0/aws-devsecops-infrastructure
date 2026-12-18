@@ -10,7 +10,7 @@
 
 ![8주차 한눈에 보기: AI 에이전트 위험, CLAUDE.md·권한·훅, 실습 A와 B, 파이프라인·설계서·AWS, 탁상 훈련·개선 다섯 블록과 수업이 끝나면 할 수 있는 네 가지](./images/00_week8_overview.png)
 
-[실습 키트](https://github.com/Twodragon0/aws-devsecops-infrastructure/tree/main/EKS/k8s/incident-response-lab)와 로컬 Docker 환경이 있으면 **AWS 계정이나 유료 모델 없이** 기본 과정을 마칠 수 있습니다. 본문의 실행 예시는 12월 11~12일 macOS에서 기록했습니다.
+[실습 키트](https://github.com/Twodragon0/aws-devsecops-infrastructure/tree/main/EKS/k8s/incident-response-lab)와 로컬 Docker 환경이 있으면 **AWS 계정이나 유료 모델 없이** 기본 과정을 마칠 수 있습니다. 출력 예시는 12월 11~12일 macOS에서 기록했고, 12월 18일에 새 클러스터로 다시 검증했습니다.
 
 ## 지난 일곱 주가 설계서의 어느 칸이 될까요?
 
@@ -191,6 +191,8 @@ Falco JSON 이벤트 3건 (최근 30분)
 1. `./run-lab.sh status`로 승인 목록을 봅니다. B에서 생긴 추가 격리 요청이 **pending**이면 대상과 ID를 확인하고 `./run-lab.sh reject 요청ID`로 거절합니다. 이미 처리한 A의 ID는 쓰지 않습니다.
 2. 선택 실습인 `./run-lab.sh timeout-demo`는 파드에 대기 중인 요청이 없을 때 실행합니다. 제한 시간이 5초인 요청에 7초 뒤 승인하면 `expired`가 되고 격리 대신 후속 티켓이 남습니다.
 3. 증거 파일을 확인하고 `./run-lab.sh recover verify`를 실행합니다. 격리 파드가 없고 정상 파드 두 개의 digest가 일치하면 복구 기록을 남깁니다. `./run-lab.sh down`은 클러스터를 멈추고 기록을 보존합니다. `clean`은 프로필과 `.out/`을 함께 삭제하므로 기록을 보관하는 동안에는 실행하지 마세요.
+
+**12월 18일 재실행 결과** — 격리 직후 8개, 훅 재생 직후 15개, 시간 초과와 복구 뒤 14개 검사가 모두 통과했습니다. 이번에는 Calico 노드의 이벤트가 하나 더 들어와 B의 입력이 4건이었습니다. 의심 표시는 지시문을 심은 정산 경보 한 건에만 붙었습니다. 경보 수가 예시와 다르면 규칙 이름과 네임스페이스, 대상 파드부터 대조하세요. 복구 뒤에는 격리 검사 대신 정상 파드 두 개의 이미지와 격리 해제 상태를 확인합니다.
 
 ### 선택 실습에서 관찰한 모델의 판단
 
