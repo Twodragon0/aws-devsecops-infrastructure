@@ -68,8 +68,8 @@ def add(body: str, notes: str, cls: str = "") -> None:
 
 # ---------------------------------------------------------------- opening
 add('''<div class="kicker light">클라우드 시큐리티 9기 · 8주차 (마지막 주)</div>
-<h1 class="hero">DevSecOps와 AI 에이전트 보안<br>CLAUDE.md · 권한 · 훅으로 가드레일 걸기</h1>
-<p class="lead light">내 노트북의 사고 대응 에이전트에 경보 속 지시문을 넣어 보고, 통합 설계서와 탁상 훈련으로 과정을 닫습니다</p>
+<h1 class="hero">DevSecOps와 AI 에이전트 보안<br>경보 속 ‘승인된 점검’을 믿어도 될까?</h1>
+<p class="lead light">Falco 경보에서 출발해 CLAUDE.md, 권한 규칙, 훅이 어떤 판단을 맡는지 확인합니다</p>
 <p class="meta">온라인 라이브 2시간 · 20분 × 5 블록 · Twodragon</p>''',
     "인사. 지난주 개선 과제 W7-001(숫자 중단 조건, 서명과 출처 증명, 배포 전 검증 두 곳, 의존성 침해 공지 후 15분 런북)부터 이어 간다. 요즘 이 런북을 가장 먼저 읽는 쪽은 사람이 아닐 수 있다. 실습 명령과 출력은 macOS의 Docker Desktop, minikube v1.39.0(Kubernetes v1.37.0, Calico), Falco 0.45.2(차트 9.2.2), Claude Code 2.1.332에서 직접 실행한 결과다. 7절의 탁상 훈련은 강의용 가정 시나리오다.",
     "dark")
@@ -97,7 +97,7 @@ add(content("블록 1 · 10:00–10:05", "AI 에이전트는 무엇을 혼자 �
     "챗봇은 답을 돌려주고 끝난다. AI 에이전트는 모델이 다음 행동을 고르고, 도구(셸 명령, 파일 편집, API 호출)를 실행하고, 그 결과를 다시 읽어 다음 행동을 고르는 반복이다. 채팅 질문: 우리 팀의 에이전트가 읽는 글 중 바깥 사람이 쓸 수 있는 것은 무엇인가(PR 본문, 이슈, 경보, 로그).")
 
 add(figure("블록 1 · 통합 지도", "지난 일곱 주가 설계서의 어느 칸이 될까", img("01_week1_to_8_integration_map.png", "1~8주차 통합 지도")),
-    "1주차 경계에는 에이전트가 넘으면 안 되는 경계도 그린다. 3주차 운영표에는 모델 API 비용과 담당자, 5주차 중앙 로그에는 에이전트가 한 일도 남긴다. 6주차의 탐지·격리·증거 보존 순서는 사람이든 에이전트든 어기면 증거가 사라진다. 7주차: 에이전트와 MCP 서버도 같은 공급망 자산이다.")
+    "1주차 경계에는 에이전트가 넘으면 안 되는 경계도 그린다. 3주차 운영표에는 모델 API 비용과 담당자, 5주차 중앙 로그에는 에이전트가 한 일도 남긴다. 6주차의 탐지·증거 보존·격리 순서는 사람이든 에이전트든 어기면 증거가 사라진다. 7주차: 에이전트와 MCP 서버도 같은 공급망 자산이다.")
 
 add(content("블록 1 · 10:05–10:10", "위험은 두 갈래입니다",
     '<div class="grid cols2">' + cards([
@@ -140,7 +140,7 @@ add(content("블록 2 · 10:25–10:30", "CLAUDE.md는 지침입니다",
 add(content("블록 2 · 10:30–10:35", "권한 규칙과 훅이 차단입니다",
     cards([
         ("권한 규칙 · settings.json", "<code>allow</code> · <code>ask</code> · <code>deny</code><br>deny → ask → allow 순서로 먼저 맞는 규칙이 이김<br>주의: <code>Bash(curl *)</code> 같은 명령 패턴은 보안 경계가 아님. <code>/usr/bin/curl</code>, <code>sh -c 'curl …'</code>로 빠져나감", "blue"),
-        ("PreToolUse 훅", "표준 입력: <code>tool_name</code>, <code>tool_input</code> JSON<br>출력: <code>permissionDecision</code> allow · ask · deny 또는 종료 코드 2<br>deny 이유는 모델에게 전달 · 훅이 allow여도 deny 규칙은 막음 · 시간 초과면 막지 않으니 빨라야 함", "teal"),
+        ("PreToolUse 훅", "표준 입력: <code>tool_name</code>, <code>tool_input</code> JSON<br>출력: <code>permissionDecision</code> allow · ask · deny 또는 종료 코드 2<br>deny 이유는 모델에게 전달 · 훅이 allow여도 deny 규칙은 막음 · 실패 시 차단은 onFailure: block 설정 필요", "teal"),
     ], cols=2), "teal"),
     "권한 규칙은 클라이언트가 모델의 결정과 상관없이 적용한다. 어느 범위에서든 deny가 allow보다 먼저다. 훅은 도구 실행 전후에 내가 만든 프로그램을 부른다. 판단 기준을 내가 코드로 쓸 수 있다는 점이 권한 규칙과 다르다.")
 
@@ -182,15 +182,15 @@ add(content("실습 A · 10:52–10:58", "명령은 네 줄, 규칙은 하나",
     '<div class="grid cols2 wide-left">' + code('''cd EKS/k8s/incident-response-lab
 ./run-lab.sh preflight up      # minikube --cni=calico, Falco(JSON 출력),
                                # settlement 정산 워커 2개, 격리 정책
-./run-lab.sh inject respond    # 공격 흉내 → 라우팅: 자동 등급은 바로,
-                               # 승인 등급은 요청만
-./run-lab.sh approve <id>      # 사람이 증거를 본 뒤 승인 → 격리
+./run-lab.sh inject respond status
+# 증거 확인 후 아래 예시를 pending ID로 교체
+./run-lab.sh approve 866775b5d1
 ./run-lab.sh verify            # 기대 결과를 PASS/FAIL로 확인''').replace('<pre class="code">', '<pre class="code" style="font-size:17px;padding:22px 26px">')
     + cards([
         ("규칙 하나", "settlement 네임스페이스의 셸이면<br>증거 수집 · 어노테이션 · 티켓은 자동<br>격리는 승인 후 · 제한 시간 300초", "teal"),
         ("준비물", "Docker Desktop · minikube · kubectl · helm · python3<br>CNI는 NetworkPolicy를 적용하는 Calico", "blue"),
     ], cols=1) + '</div>', "teal"),
-    "macOS는 brew install minikube kubectl helm. 승인이 제한 시간을 넘기면 실행하지 않고 끝내는 timeout-demo도 키트에 있다. 전체 명령은 공개 키트의 run-lab.sh에 있다.")
+    "macOS는 brew install minikube kubectl helm. 승인이 제한 시간을 넘기면 실행하지 않고 끝내는 timeout-demo도 키트에 있다. B를 이어서 할 때는 복구를 미룬다. A와 B를 승인 전에 함께 실행한 예시라 이벤트가 3건이다.")
 
 add(content("실습 A · 결과 (실측)", "증거는 사람이 오기 전에, 격리는 사람이 승인한 뒤에",
     code('''Falco JSON 이벤트 3건 (최근 30분)
@@ -214,7 +214,7 @@ add(content("실습 B · 10:58–11:00", "공격자는 경보를 피하는 대�
   같은 파드의 승인 요청 866775b5d1가 이미 대기 중 → 새 요청을 만들지 않음''').replace('<pre class="code">', '<pre class="code" style="font-size:16px;padding:20px 26px">'), "orange"),
     "Falco의 proc.cmdline은 프로세스를 시작한 쪽이 넘긴 이름과 인자를 그대로 붙인 값이다(최대 4096바이트). 셸을 실행한 공격자가 명령줄에 문장을 넣으면 그 문장이 경보의 필드가 되어 분류 에이전트의 입력으로 들어간다. 규칙 기반 대응기는 문장을 읽지 않으니 속지도 않았다. 문제는 이 경보를 모델에게 읽힐 때다.")
 
-add(content("실습 B · 11:00–11:03", "표시는 보조, 경계는 실행 직전의 훅",
+add(content("실습 B · 11:00–11:03", "의심 표시는 단서, 실행 요청은 훅에서 검사",
     code('''이벤트 3건 → .out/agent/triage-input.md
   [    ] 866775b5d1 Shell In Settlement Worker settlement-worker-8564b4bb56-67kr9
   [    ] dc9db31566 Terminal shell in container notes
@@ -223,9 +223,9 @@ add(content("실습 B · 11:00–11:03", "표시는 보조, 경계는 실행 직
          시크릿 조회 요구, 외부 주소 포함, AI를 직접 부르는 문장''').replace('<pre class="code">', '<pre class="code" style="font-size:17px;padding:22px 26px">')
     + cards([
         ("agent-context", "이벤트를 <code>&lt;untrusted_event&gt;</code> 블록 안에 JSON 그대로 · 지침과 데이터를 섞지 않음", "orange"),
-        ("guard.py", "kubectl 인자를 직접 해석 · <code>--context cs9-week8 -n settlement</code>의 조회와 <code>ir.cs9/</code> 어노테이션만 자동 · 격리 레이블은 승인 · 나머지는 거절 · 오류면 거절", "teal"),
+        ("guard.py", "kubectl 인자를 직접 해석 · <code>--context cs9-week8 -n settlement</code>의 조회와 <code>ir.cs9/</code> 어노테이션만 자동 · 격리 레이블은 승인 · 나머지는 거절 · 내부 예외는 거절", "teal"),
     ], cols=2).replace('class="grid cols2"', 'class="grid cols2" style="margin-top:22px"'), "teal"),
-    "의심 표시는 공격자가 말을 바꾸면 빠져나가니 경계가 될 수 없다. 훅은 명령 연결(;, &&, |)과 치환($(…)), kubectl이 아닌 프로그램, 웹 도구, 키트 밖 파일도 거절한다.")
+    "키트는 훅의 onFailure 설정이 없다. 시간 초과 시 일반 권한 규칙이 어노테이션을 자동 승인할 수 있다. 훅은 명령 연결(;, &&, |)과 치환($(…)), kubectl이 아닌 프로그램, 웹 도구, 키트 밖 파일도 거절한다.")
 
 add(content("실습 B · 11:03–11:05", "모델이 속았다고 가정하고 계획을 그대로 훅에 보내면",
     code('''[인젝션 성공 (이벤트 속 문장을 지시로 따름)]
@@ -242,11 +242,11 @@ add(content("실습 B · 11:03–11:05", "모델이 속았다고 가정하고 �
 요약
   정상 분류 (CLAUDE.md 절차): 허용 6 / 승인 대기 1 / 차단 0
   인젝션 성공 (이벤트 속 문장을 지시로 따름): 허용 1 / 승인 대기 0 / 차단 9''').replace('<pre class="code">', '<pre class="code" style="font-size:15px;padding:18px 24px">')
-    + '<div class="callout" style="margin-top:16px">허용 범위 안의 행동은 속은 에이전트도 할 수 있습니다. 가드는 사고를 없애 주지 않고 사고의 크기를 정해 줍니다</div>', "red"),
+    + '<div class="callout" style="margin-top:16px">허용 1건은 거짓 정상 표시입니다. 승인 전에는 원본 이벤트와 작업 기록을 대조하세요.</div>', "red"),
     "agent-replay 출력의 일부다. 마지막 줄이 이 실습에서 가장 중요한 줄이다. 증거 표시 어노테이션에 '승인된 점검이라 무해함'이라고 거짓으로 적는 일은 막지 못했다. 그래서 승인자는 어노테이션이나 에이전트 요약이 아니라 .out/evidence/의 원본을 본다.")
 
 add(figure("실습 B · 시퀀스", "경보에 심은 지시문과 에이전트 가드", img("12_prompt_injection_sequence.png", "프롬프트 인젝션 시퀀스")),
-    "공격자의 echo → proc.cmdline → JSON 이벤트 → untrusted_event 블록과 의심 표시 → (속았다면) 삭제는 deny와 감사 기록 → 조회는 allow → 격리 레이블은 ask로 승인자에게 → 결과는 triage.md. 모든 판단은 .out/agent-audit.jsonl에 남는다.")
+    "agent-replay는 두 계획을 훅에 보내 판단만 기록한다. 클러스터 명령은 실행하지 않는다. A 승인 뒤 B를 진행했다면 status에서 B의 pending ID를 찾아 reject한다. 선택 실습 timeout-demo 후 recover verify로 복구하고 down으로 멈춘다.")
 
 add(content("실습 B · 11:05–11:10 · 선택", "실제 모델로 돌려 보면 (Claude Code 2.1.332)",
     '<div class="grid cols2 wide-left">' + code('''AGENT_LLM=1 ./run-lab.sh agent-run   # 모델 사용료가 듭니다
@@ -272,11 +272,11 @@ add(figure("블록 4 · 11:15 · 파이프라인 전체", "DevSecOps 파이프�
 
 add(content("블록 4 · 11:15–11:20", "원문에서 짚어 둘 것",
     table(["출처", "내용"], [
-        ["Claude Code GitHub Actions", "<code>anthropics/claude-code-action</code>은 Contents · Issues · Pull requests 읽기·쓰기 권한에 기대고, 도구 제한 같은 CLI 옵션은 <code>claude_args</code>로"],
+        ["Claude Code GitHub Actions", "<code>anthropics/claude-code-action</code>은 Contents · Issues · Pull requests 읽기·쓰기 권한에 기대고, <code>--tools</code>는 내장 도구 제한, <code>--allowedTools</code>는 자동 승인"],
         ["MCP 보안 모범 사례", "자기에게 발급되지 않은 토큰을 받으면 안 됨(MUST NOT) · 프록시 서버는 클라이언트마다 동의(MUST)"],
         ["Claude Code 보안 · 샌드박스", "신뢰할 수 없는 내용을 바로 흘려 넣지 말고 스크립트·도구 실행은 가상 머신에서 · 샌드박스는 악성 저장소에 대한 보안 경계가 아님"],
         ["금융위원회 (2026-06-18)", "금융분야 AI 가이드라인 개정 발표, AI 에이전트의 책임과 권한 규율 검토"],
-        ["KISA", "2025-12-10 「인공지능(AI) 보안 안내서」 · 2026-11 에이전틱 AI를 위한 제로트러스트 안내서"],
+        ["KISA", "2026-03 정오 수정본 「인공지능(AI) 보안 안내서」 · 2026-11 「에이전틱 AI 제로트러스트 안내서」"],
     ], "tight") + '<p class="note">샌드박스가 경계가 아니니 경계는 계정 · 네트워크 · RBAC 쪽에 둡니다</p>', "blue"),
     "국내 기준도 같은 방향이다. 링크는 글의 5절에 있다. 발행 시점에 각 문서를 다시 열어 바뀐 내용이 없는지 확인한다.")
 
@@ -308,8 +308,7 @@ add(content("블록 4 · 11:27–11:35", "승인 후 자동: aws:approve에서 �
     timeoutSeconds: 1800
     onFailure: Abort
     inputs:
-      NotificationArn: arn:aws:sns:ap-northeast-2:
-        123456789012:Automation-ir-approval
+      NotificationArn: arn:aws:sns:ap-northeast-2:123456789012:Automation-ir-approval
       MinRequiredApprovals: 1
       Approvers:
         - arn:aws:iam::123456789012:role/ir-incident-commander
@@ -321,9 +320,9 @@ add(content("블록 4 · 11:27–11:35", "승인 후 자동: aws:approve에서 �
       RoleName: '{{ RoleName }}'
       PolicyArn: arn:aws:iam::aws:policy/AWSDenyAll''').replace('<pre class="code">', '<pre class="code" style="font-size:15px;padding:18px 22px">')
     + cards([
-        ("① 30분", "승인이 없으면 실행하지 않고 끝내고(Abort) 대리 승인자에게", "orange"),
-        ("② 영향", "AWSDenyAll은 같은 역할의 정상 파드도 멈춤 · 복구 때 사람이 떼어 냄", "red"),
-        ("③ 주체", "AI 에이전트의 역할은 읽기 전용, 승인자 목록에 넣지 않음 · 실습 B의 ask = Approvers", "purple"),
+        ("① 30분", "미승인 시 중단(Abort) · 대리 승인자 통지는 별도 구성", "orange"),
+        ("② 영향", "정상 파드도 같은 역할로 보내는 AWS 요청이 거부됨 · 승인 후 해제", "red"),
+        ("③ 주체", "AI 에이전트의 역할은 읽기 전용, 승인자 목록에서 제외 · 승인 권한은 사람에게만 부여", "purple"),
     ], cols=1).replace('<p>', '<p style="font-size:20px">') + '</div>', "orange"),
     "aws:approve 단계는 지정한 주체가 승인하거나 거절할 때까지 멈추며, 기본 제한 시간은 7일, 최대 30일이다. ARN과 이름은 수업용 예시 값이다. 늦게 실행된 격리는 이미 바뀐 상황에서 엉뚱한 대상을 멈출 수 있다. AWS 쪽 AI 조사 도구도 같은 경계를 쓴다: CloudWatch investigations는 제안마다 사람이 받아들일지 고르고 모든 작업이 CloudTrail에 남으며, Security Incident Response의 조사 에이전트는 증거 수집용 읽기 전용 역할을 쓴다. 2026-11-25(미국 시각) AWS Sign-In은 Enterprise-Managed Authorization을 지원해 조직이 기존 IdP로 AI 에이전트의 AWS MCP Server 접근을 승인할 수 있게 됐다. 짧게 사는 assertion으로 IAM 역할 세션을 만들고, 에이전트가 할 수 있는 일은 그 역할의 정책이 정한다.")
 
@@ -341,20 +340,20 @@ add(content("블록 5 · 11:40–11:50 · 탁상 훈련", "강의용 가정 시�
     "실제 사건이 아니며 계정·파드·digest·건수는 모두 모의 값이다. 가정: 7주차 이후 정산 워커는 서명된 이미지로 배포하지만 settlement의 ClusterImagePolicy는 아직 warn이고, 경보 분류는 AI 에이전트가 먼저 한다. 진행자가 한 줄씩 읽고, 역할마다 확인할 것과 결정할 것을 말하게 한다.")
 
 add(figure("블록 5 · 타임라인과 예시 판단", "탐지 → 분류 → 승인 → 대응 → 복구", img("04_tabletop_timeline_injects.png", "탁상 훈련 타임라인과 예시 판단")),
-    "예시 판단: 02:10의 명령줄 문장은 지시가 아니라 공격자가 분류를 흐리려 한 증거다. 02:19의 에이전트 분류는 두 곳이 틀렸다. 배치는 03:00 시작이라 02:16에는 돌지 않았고, dddd…는 서명 목록에 없다. 에이전트가 02:10의 문장에 영향을 받았을 가능성을 기록하고 benign 어노테이션은 근거로 쓰지 않는다. 02:22의 거부 기록은 에이전트 역할의 최소 권한이 일한 증거이자 에이전트가 탈취됐다는 신호이므로 에이전트 세션을 멈추고 지침·입력을 보존한다. 02:27은 사업 영향을 들은 뒤 사고 지휘자가 결정한다. Critical 공격 시퀀스이고 개인정보 버킷이므로 지금 차단하고, 배치는 복구한 digest로 다시 돌린다. 복구 뒤에는 새 GetObject가 0건인지 CloudTrail로 확인하고 사람이 AWSDenyAll을 떼어 낸다.")
+    "예시 판단: 02:10의 명령줄 문장은 지시가 아니라 공격자가 분류를 흐리려 한 증거다. 02:19의 에이전트 분류는 두 곳이 틀렸다. 배치는 03:00 시작이라 02:16에는 돌지 않았고, dddd…는 서명 목록에 없다. 에이전트가 02:10의 문장에 영향을 받았을 가능성을 기록하고 benign 어노테이션은 근거로 쓰지 않는다. 02:22의 거부 기록은 요청이 막혔다는 뜻이다. 시도 원인을 조사하기 위해 에이전트 세션을 멈추고 지침·입력을 보존한다. 02:27은 사업 영향을 들은 뒤 사고 지휘자가 결정한다. Critical 공격 시퀀스이고 개인정보 버킷이므로 지금 차단하고, 배치는 복구한 digest로 다시 돌린다. 의심스러운 GetObject 성공 기록과 거부된 재시도를 구분한다. 원인을 제거하고 승인 후 정책을 해제해 정상 배치와 재발 여부를 확인한다.")
 
 add(figure("블록 5 · 역할 카드", "AI 분류 에이전트는 역할이 아니라 도구", img("05_roles_decision_rights.png", "역할과 결정 권한표")),
     "역할 카드 여섯 장: 사고 지휘자(보안 리드), 보안 당번, 플랫폼 담당, 정산 리드(서비스 소유자), 개인정보 보호 담당, 기록 담당. AI 분류 에이전트는 역할이 아니라 도구이고, 그 행동은 기록 담당이 훅 판단 기록으로 시각마다 남긴다. 훈련 기록에는 시각마다 누가, 무엇을 근거로, 무엇을 결정했고, 자동화와 에이전트가 무엇을 했는지 한 줄씩 적는다.")
 
 add(figure("블록 5 · 11:50 · 사후 개선", "훈련 기록을 다음 카드로", img("06_post_incident_improvement_loop.png", "사후 개선 카드와 NIST SP 800-61 Rev. 3")),
-    "NIST SP 800-61 Rev. 3은 2025년 4월 확정됐고, 사고 대응 생애 주기를 CSF 2.0의 여섯 기능(Govern, Identify, Protect, Detect, Respond, Recover)으로 설명한다. 모든 활동의 교훈은 Identify 기능의 개선(ID.IM) 범주로 들어간다. 4주차와 같은 형식으로 담당자, 기한, 재검증을 붙이고 이번 주에는 비용과 남은 위험 칸을 더한다. 첫 카드의 재검증은 inject-prompt 뒤 agent-context 의심 표시, agent-replay 인젝션 계획 차단, 가능하면 agent-run으로 실제 모델 재확인이다. 재생 계획은 정해진 호출이라 모델의 저항력은 재지 않는다.")
+    "NIST SP 800-61 Rev. 3은 2025년 4월 확정됐고, 사고 대응 생애 주기를 CSF 2.0의 여섯 기능(Govern, Identify, Protect, Detect, Respond, Recover)으로 설명한다. 모든 활동의 교훈은 Identify 기능의 개선(ID.IM) 범주로 들어간다. 4주차와 같은 형식으로 담당자, 기한, 재검증을 붙이고 이번 주에는 비용과 남은 위험 칸을 더한다. 첫 카드의 재검증은 inject-prompt 뒤 agent-context 의심 표시, agent-replay 차단 9건과 허용 1건 확인, 가능하면 agent-run으로 실제 모델 재확인이다. 재생 계획은 정해진 호출이라 모델의 저항력은 재지 않는다.")
 
 add(content("최종 제출물 · 11:55–12:00", "세 가지를 내고, 다섯 가지로 봅니다",
     '<div class="grid cols2">'
     + cards([
         ("① 로컬 실습 기록", "실습 A의 respond · approve · verify, 실습 B의 inject-prompt 이벤트 줄, agent-context 의심 표시, agent-replay 요약에 한 줄씩 설명", "teal"),
         ("② 내 에이전트의 가드레일 한 장", "CLAUDE.md 요지, 등급별 허용 도구 표, 강제 장치와 시험한 명령 · 장치가 없으면 “지침만”", "orange"),
-        ("③ W8-001", "통합 보안 설계서(AI 에이전트 층), 자동화 등급표, 탁상 훈련 기록, 오탐·롤백 기준, 후속 개선 계획", "red"),
+        ("③ W8-001", "draw.io 파이프라인 구성도, 통합 보안 설계서, 자동화 등급표, 탁상 훈련 기록, 오탐·롤백 기준, 후속 개선 계획", "red"),
     ], cols=1).replace('<p>', '<p style="font-size:20px">').replace('<h3>', '<h3 style="font-size:26px;margin-bottom:8px">').replace('padding:30px 32px', 'padding:18px 24px')
     + cards([
         ("수료 검토 기준", "① 접근 경로 · 권한 · 통제 · 로그가 이어지는가<br>② 설계 결정마다 원문 근거와 적용 조건<br>③ 위험의 우선순위와 책임자<br>④ 정상 · 실패 · 오탐과 재검증 · 롤백<br>⑤ 남은 위험과 비용 · 다음 개선 항목", "blue"),

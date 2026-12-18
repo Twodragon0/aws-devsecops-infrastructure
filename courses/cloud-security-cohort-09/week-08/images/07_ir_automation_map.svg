@@ -174,7 +174,7 @@
 <rect x="1292" y="696" width="224" height="120" rx="8" fill="#F6F9FD" stroke="#2F9BB3" stroke-width="2"/>
 <rect x="1292" y="696" width="6" height="120" rx="2" fill="#2F9BB3" stroke="#2F9BB3" stroke-width="0"/>
 <text x="1308" y="724" font-size="16" fill="#152A44" font-weight="800" text-anchor="start">복구 확인</text>
-<text x="1308" y="750" font-size="14" fill="#506782" font-weight="700" text-anchor="start">GetObject 0건 확인</text>
+<text x="1308" y="750" font-size="14" fill="#506782" font-weight="700" text-anchor="start">의심 읽기 성공 여부</text>
 <text x="1308" y="774" font-size="14" fill="#506782" font-weight="700" text-anchor="start">정책 제거 · 정상 digest</text>
 <rect x="1456" y="704" width="50" height="22" rx="11" fill="#B54444" stroke="#B54444" stroke-width="0"/>
 <text x="1481" y="720" font-size="12" fill="#FFFFFF" font-weight="800" text-anchor="middle">사람</text>

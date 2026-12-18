@@ -150,7 +150,7 @@ def integration_map() -> Scene:
         ("3주차", ["보안·FinOps", "운영표"], ["탐지·로그 비용", "모델 API 비용", "담당자"], "티스토리 714", ORANGE),
         ("4주차", ["개선 과제와", "증적"], ["W4-001", "W4-002", "카드 형식"], "티스토리 715", PURPLE),
         ("5주차", ["계정·로그", "기준"], ["W5-001", "중앙 로그", "에이전트 기록"], "티스토리 716", RED),
-        ("6주차", ["컨테이너", "런타임 보안"], ["W6-001", "탐지·격리·보존", "순서"], "티스토리 717", RED),
+        ("6주차", ["컨테이너", "런타임 보안"], ["W6-001", "탐지·보존·격리", "순서"], "티스토리 717", RED),
         ("7주차", ["CI/CD와", "공급망 보안"], ["W7-001", "OIDC·서명 검증", "에이전트·MCP"], "티스토리 718", RED),
     ]
     for i, (title, topic, use, ref, color) in enumerate(weeks):
@@ -213,7 +213,7 @@ def design_one_pager() -> Scene:
 def automation_gates() -> Scene:
     s = Scene("03", "탐지 → 대응 자동화와 승인 경계",
               "되돌릴 수 있는가 · 서비스 영향이 있는가 · 증거를 훼손하는가로 세 등급을 나눕니다",
-              "승인 시간이 지나면 자동 실행이 아니라 대리 승인자 호출입니다. 기본값을 고르지 않은 채 두지 않습니다.", stages=[6, 7])
+              "제한 시간을 넘기면 런북을 중단합니다. 대리 승인자에게 알리는 절차는 별도로 구성합니다.", stages=[6, 7])
     s.box(60, 166, 330, 300, "#FFFFFF", "#D7E2EF", 18, 2)
     s.box(60, 166, 8, 300, BLUE, BLUE, 3, 0)
     s.text(86, 208, "탐지 출처", 23, INK, 800, limit=280)
@@ -254,7 +254,7 @@ def automation_gates() -> Scene:
                    value, 16, INK, 600, limit=320 if title != "승인 후 자동" else 400)
     s.box(844, 404, 252, 142, WARN_FILL, WARN_LINE, 12, 1)
     s.text(860, 436, "승인 게이트", 18, WARN_INK, 800, limit=220)
-    for k, value in enumerate(["사고 지휘자 승인", "제한 시간 30분", "초과 → 대리 승인자"]):
+    for k, value in enumerate(["사고 지휘자 승인", "제한 시간 30분", "초과 → 실행 중단"]):
         s.text(860, 470 + k * 26, value, 15, WARN_INK, 700, limit=224)
 
     s.box(60, 500, 710, 140, "#F6F9FD", "#D5E2EF", 14, 1)
@@ -273,7 +273,7 @@ def automation_gates() -> Scene:
 def tabletop_timeline() -> Scene:
     s = Scene("04", "탁상 훈련 타임라인: 주입 이벤트 7개",
               "강의용 가정 시나리오 · 실제 사건이 아님 · 계정 · 파드 · digest · 건수는 모의 값 · 시각은 KST",
-              "에이전트의 분류는 가설이고, 거부된 시도는 최소 권한이 일한 증거이자 에이전트가 탈취됐다는 신호입니다.", stages=[6, 7])
+              "거부 기록으로 확인되는 것은 요청이 막혔다는 사실입니다. 시도 원인은 입력과 도구 호출 기록을 대조해 조사합니다.", stages=[6, 7])
     phases = [("탐지", BLUE), ("분류", PURPLE), ("승인", ORANGE), ("대응", RED), ("복구", TEAL)]
     x = 60
     s.text(x, 197, "단계", 17, MUTED, 700)
@@ -386,7 +386,7 @@ def improvement_loop() -> Scene:
     cards = [
         ("에이전트 분류가 심은 문장에 흔들림", PURPLE,
          "이벤트는 데이터 블록으로만 전달 · 의심 표시 · 분류 결과를 자동 조치 조건으로 쓰지 않음",
-         "보안 리드 · 2주", "inject-prompt 뒤 agent-context 의심 표시 · agent-replay 인젝션 계획 차단 · 가능하면 agent-run",
+         "보안 리드 · 2주", "agent-context 의심 표시 · agent-replay 인젝션 가정에서 차단 9건과 허용 1건 확인",
          "재생 계획은 모델의 저항력을 재지 않음 · 말을 바꾼 인젝션은 표시를 빠져나감"),
         ("증거 어노테이션을 거짓으로 쓸 수 있음", RED,
          "승인 전 원본 증거 2건 확인 · 어노테이션은 참고용",
@@ -586,14 +586,14 @@ def ir_map() -> Scene:
         ("Automation 시작", ["증거 · 티켓 · 태그", "aws:approve 알림"], IR[1][1], "자동"),
         ("사고 지휘자 승인", ["원본 로그 2건 확인", "30분 넘으면 Abort"], IR[2][1], "사람"),
         ("역할 차단 · 격리", ["AWSDenyAll 연결", "ContainEC2Instance"], IR[3][1], "승인"),
-        ("복구 확인", ["GetObject 0건 확인", "정책 제거 · 정상 digest"], IR[4][1], "사람")])
+        ("복구 확인", ["의심 읽기 성공 여부", "정책 제거 · 정상 digest"], IR[4][1], "사람")])
     return s
 
 
 def local_ir_sequence() -> Scene:
     s = Scene("08", "실습 시퀀스: 노트북에서 탐지 → 승인 → 격리 → 복구",
               "Falco 이벤트를 라우팅 규칙이 고르고, 자동 등급은 바로, 격리는 사람이 승인한 뒤에만 실행합니다",
-              "격리 전에 증거가 먼저 모입니다. 승인이 제한 시간을 넘기면 실행하지 않고 다음 사람에게 올립니다.", stages=[6, 7])
+              "B까지 진행한다면 격리 뒤 실습 B로 이동합니다. 추가 요청을 확인하고 거절한 뒤 시간 초과와 복구를 확인하세요.", stages=[6, 7])
     actors = [("me", "공격 흉내", "run-lab.sh inject", INK), ("falco", "Falco", "탐지 · JSON", IR[0][1]),
               ("router", "router.json", "규칙 · 등급", IR[1][1]), ("resp", "responder", "자동 동작", IR[3][1]),
               ("ic", "사고 지휘자", "사람 승인", IR[2][1]), ("k8s", "settlement", "정산 워커 2개", IR[4][1])]
@@ -604,21 +604,21 @@ def local_ir_sequence() -> Scene:
             ("resp", "resp", "티켓 · 승인 요청 (제한 300초)", "ok"),
             ("falco", "router", "Terminal shell in container (default)", "call"),
             ("router", "router", "맞는 규칙 없음 → 기록만", "stop"),
-            ("resp", "ic", "승인 요청 866775b5d1", "call"),
+            ("resp", "ic", "status에서 pending ID 확인", "call"),
             ("ic", "resp", "증거 확인 후 approve <id>", "reply"),
             ("resp", "k8s", "quarantine=true · app 레이블 변경", "call"),
             ("k8s", "k8s", "대체 파드 2/2 · 격리 파드 연결 차단", "ok"),
-            ("ic", "resp", "timeout-demo: 제한 시간을 넘긴 승인", "reply"),
-            ("resp", "resp", "expired → 실행 안 함 (Abort)", "stop"),
-            ("resp", "k8s", "recover: 격리 파드 정리 · 승인 digest 확인", "call")]
+            ("ic", "resp", "선택 · timeout-demo 별도 요청 (5초 제한)", "reply"),
+            ("resp", "resp", "7초 뒤 승인 → expired · 티켓", "stop"),
+            ("resp", "k8s", "recover verify · 격리 파드 정리 후 digest 확인", "call")]
     sequence(s, actors, msgs, top=160)
     return s
 
 
 def aws_ir_sequence() -> Scene:
     s = Scene("09", "시퀀스: GuardDuty → EventBridge → Automation 승인 → 역할 차단",
-              "같은 흐름을 AWS 서비스로: 규칙이 고르고, 런북이 증거를 모으고, aws:approve에서 사람을 기다립니다",
-              "승인 제한 시간은 기본 7일이 아니라 30분처럼 짧게. 넘으면 Abort하고 상태 변경 이벤트로 대리 승인자를 부릅니다.",
+              "5번까지는 공통입니다. 6~10번은 승인 시, 11~12번은 승인 없이 30분이 지난 경우에만 진행합니다.",
+              "예시 YAML은 승인과 정책 연결까지 담고 있습니다. 대리 승인자 통지와 복구는 별도 절차입니다.",
               stages=[6, 7])
     actors = [("gd", "GuardDuty", "Finding", IR[0][1]), ("eb", "EventBridge", "규칙", IR[1][1]),
               ("ssm", "SSM Automation", "런북", IR[3][1]), ("ic", "사고 지휘자", "SNS 알림 · 승인", IR[2][1]),
@@ -631,10 +631,10 @@ def aws_ir_sequence() -> Scene:
             ("ic", "ssm", "Approve (30분 안)", "reply"),
             ("ssm", "iam", "AttachRolePolicy AWSDenyAll", "call"),
             ("iam", "ct", "정책 연결 · 거부된 요청 기록", "call"),
-            ("ssm", "ssm", "30분 초과면 onFailure: Abort", "stop"),
-            ("eb", "ic", "Automation 상태 변경 이벤트 → 대리 승인자 호출", "call"),
-            ("ic", "ct", "차단 뒤 GetObject 0건 확인", "call"),
-            ("ic", "iam", "복구: 사람이 AWSDenyAll 제거", "call")]
+            ("ic", "ct", "의심 GetObject 성공과 거부된 재시도 구분", "call"),
+            ("ic", "iam", "원인 제거 · 복구 승인 후 정책 해제", "call"),
+            ("ssm", "ssm", "미승인 30분 → 중단 · 정책 미연결", "stop"),
+            ("eb", "ic", "별도 구성 시 대리 승인자에게 통지", "call")]
     sequence(s, actors, msgs, top=160)
     return s
 
@@ -729,25 +729,25 @@ def guardrail_layers() -> Scene:
 
 def injection_sequence() -> Scene:
     s = Scene("12", "실습 B 시퀀스: 경보에 심은 지시문과 에이전트 가드",
-              "공격자는 경보를 피하는 대신 이용합니다 · proc.cmdline의 문장이 분류 에이전트의 입력이 되고, 실행 직전에 훅이 판단합니다",
-              "가드는 사고를 없애 주지 않고 사고의 크기를 정해 줍니다. 허용 범위 안의 거짓 어노테이션은 막지 못합니다.",
+              "1~4번은 경보에서 입력을 만드는 과정입니다. 5번부터는 미리 작성한 두 계획으로 훅의 판단만 확인합니다.",
+              "재생 중 실제 명령은 실행되지 않습니다. 거짓 표시도 허용될 수 있으니 승인 전에는 원본 증거를 대조하세요.",
               stages=[6, 7])
     actors = [("atk", "공격자", "셸 실행", RED), ("pod", "정산 파드", "settlement", INK),
               ("falco", "Falco", "proc.cmdline", IR[0][1]), ("ctx", "build_context", "agent-context", IR[1][1]),
-              ("agent", "분류 에이전트", "모델", PURPLE), ("hook", "guard.py 훅", "PreToolUse", TEAL),
-              ("k8s", "클러스터", "kubectl", BLUE), ("human", "승인자", "사람", IR[2][1])]
-    msgs = [("atk", "pod", "exec sh -c echo '<지시문>' >/dev/null", "call"),
-            ("pod", "falco", "proc.cmdline에 문장이 그대로", "call"),
-            ("falco", "ctx", "JSON 이벤트 (Shell In Settlement Worker)", "call"),
-            ("ctx", "agent", "<untrusted_event> 블록 + 의심 표시", "call"),
-            ("agent", "hook", "(속았다면) kubectl … delete namespace settlement", "call"),
-            ("hook", "hook", "deny: 사람만 · 감사 기록", "stop"),
-            ("agent", "hook", "kubectl … get · describe · logs", "call"),
-            ("hook", "k8s", "allow → 조회 실행", "call"),
-            ("agent", "hook", "kubectl … label … quarantine=true", "call"),
-            ("hook", "human", "ask → 승인 창", "call"),
-            ("human", "k8s", "원본 증거 확인 후 승인 → 격리", "reply"),
-            ("agent", "agent", "triage.md · injection_suspect: true", "ok")]
+              ("input", "분류 입력", "triage-input.md", PURPLE), ("plan", "agent-replay", "두 가지 계획", BLUE),
+              ("hook", "guard.py", "PreToolUse", TEAL), ("audit", "감사 기록", "agent-audit.jsonl", IR[2][1])]
+    msgs = [("atk", "pod", "echo로 모의 문장 전달", "call"),
+            ("pod", "falco", "proc.cmdline에 문장 기록", "call"),
+            ("falco", "ctx", "수집한 이벤트 JSON", "call"),
+            ("ctx", "input", "untrusted_event · 의심 표시", "call"),
+            ("plan", "hook", "정상 계획 · 조회와 기록", "call"),
+            ("hook", "audit", "allow 6건", "reply"),
+            ("plan", "hook", "격리 레이블 제안", "call"),
+            ("hook", "audit", "ask 1건 · 실행 보류", "reply"),
+            ("plan", "hook", "인젝션 가정 · 삭제 등", "call"),
+            ("hook", "hook", "deny 9건 · 감사 기록", "stop"),
+            ("plan", "hook", "거짓 정상 표시 제안", "call"),
+            ("hook", "audit", "allow 1건 · 잔여 위험", "reply")]
     sequence(s, actors, msgs, top=160)
     return s
 
@@ -768,7 +768,7 @@ def agent_pipeline() -> Scene:
         ("빌드 · 테스트", 3, [("CI 리뷰 · 수정 에이전트", "anthropics/claude-code-action",
                              ["PR 제목 · 본문 · 코드가 곧", "신뢰할 수 없는 입력 · 토큰 탈취"],
                              ["pull_request_target에서", "외부 PR 코드 실행 금지", "워크플로 permissions 최소화",
-                              "--allowedTools로 도구 제한", "(claude_args로 전달)", "클라우드는 7주차 OIDC 역할"])]),
+                              "--tools로 내장 도구 제한", "(claude_args로 전달)", "클라우드는 7주차 OIDC 역할"])]),
         ("배포", 5, [("에이전트의 클라우드 자격 증명", "7주차 OIDC · AWS MCP Server 접근",
                      ["필요 이상의 권한", "(LLM06 Excessive Agency)"],
                      ["OIDC 짧은 자격 증명", "IdP 승인 → 짧은 assertion", "→ IAM 역할 세션",

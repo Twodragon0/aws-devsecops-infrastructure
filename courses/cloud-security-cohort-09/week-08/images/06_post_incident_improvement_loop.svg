@@ -51,7 +51,7 @@
 <text x="88" y="354" font-size="14" fill="#7046B5" font-weight="800" text-anchor="start">개선</text>
 <text x="222" y="354" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">이벤트는 데이터 블록으로만 전달 · 의심 표시 · 분류 결과를 자동 조치 조건으로 쓰지 않음</text>
 <text x="88" y="379" font-size="14" fill="#7046B5" font-weight="800" text-anchor="start">재검증</text>
-<text x="222" y="379" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">inject-prompt 뒤 agent-context 의심 표시 · agent-replay 인젝션 계획 차단 · 가능하면 agent-run</text>
+<text x="222" y="379" font-size="15" fill="#152A44" font-weight="600" text-anchor="start">agent-context 의심 표시 · agent-replay 인젝션 가정에서 차단 9건과 허용 1건 확인</text>
 <text x="88" y="404" font-size="14" fill="#7046B5" font-weight="800" text-anchor="start">비용 · 남은 위험</text>
 <text x="222" y="404" font-size="15" fill="#506782" font-weight="600" text-anchor="start">재생 계획은 모델의 저항력을 재지 않음 · 말을 바꾼 인젝션은 표시를 빠져나감</text>
 <rect x="60" y="426" width="920" height="130" rx="14" fill="#FFFFFF" stroke="#D7E2EF" stroke-width="2"/>

@@ -8,7 +8,7 @@
 <text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">되돌릴 수 있는가 · 서비스 영향이 있는가 · 증거를 훼손하는가로 세 등급을 나눕니다</text>
 <rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
 <text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
-<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">승인 시간이 지나면 자동 실행이 아니라 대리 승인자 호출입니다. 기본값을 고르지 않은 채 두지 않습니다.</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">제한 시간을 넘기면 런북을 중단합니다. 대리 승인자에게 알리는 절차는 별도로 구성합니다.</text>
 <polygon points="60.0,152.0 241.0,152.0 255.0,167.0 241.0,182.0 60.0,182.0" fill="#DCE3EC"/>
 <text x="158.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">계획</text>
 <polygon points="245.0,152.0 426.0,152.0 440.0,167.0 426.0,182.0 245.0,182.0 259.0,167.0" fill="#DCE3EC"/>
@@ -72,7 +72,7 @@
 <text x="860" y="476" font-size="18" fill="#754E10" font-weight="800" text-anchor="start">승인 게이트</text>
 <text x="860" y="510" font-size="15" fill="#754E10" font-weight="700" text-anchor="start">사고 지휘자 승인</text>
 <text x="860" y="536" font-size="15" fill="#754E10" font-weight="700" text-anchor="start">제한 시간 30분</text>
-<text x="860" y="562" font-size="15" fill="#754E10" font-weight="700" text-anchor="start">초과 → 대리 승인자</text>
+<text x="860" y="562" font-size="15" fill="#754E10" font-weight="700" text-anchor="start">초과 → 실행 중단</text>
 <rect x="60" y="540" width="710" height="140" rx="14" fill="#F6F9FD" stroke="#D5E2EF" stroke-width="1"/>
 <text x="84" y="578" font-size="20" fill="#152A44" font-weight="800" text-anchor="start">Medium 결과는 어디로?</text>
 <text x="86" y="616" font-size="16" fill="#506782" font-weight="600" text-anchor="start">규칙에 걸리지 않으면 티켓으로 보냅니다 (사람을 깨우지 않음)</text>

@@ -1,6 +1,6 @@
 # 내 노트북에서 탐지부터 복구까지, AI 분류 에이전트에 가드레일 걸기 (minikube 사고 대응 실습)
 
-클라우드 시큐리티 9기 8주차 글 「DevSecOps와 AI 에이전트 보안 기초부터」의 실습 키트입니다. 앞부분(탐지 → 승인 → 격리 → 복구)은 2절, `agent/`의 AI 분류 에이전트 가드는 3절에서 씁니다. AWS의 GuardDuty → EventBridge 규칙 → Systems Manager Automation(`aws:approve`) 흐름을 노트북 크기로 줄여, 이벤트 기반 대응의 네 칸(출처, 규칙, 대상, 승인)과 세 등급(자동, 승인 후 자동, 사람만)을 손으로 확인합니다.
+클라우드 시큐리티 9기 8주차 글 [「DevSecOps와 AI 에이전트 보안, 경보 속 ‘승인된 점검’을 믿어도 될까?」](../../../courses/cloud-security-cohort-09/week-08/tistory_body.md)의 실습 키트입니다. 앞부분(탐지 → 승인 → 격리 → 복구)은 3절, `agent/`의 AI 분류 에이전트 가드는 4절에서 씁니다. AWS의 GuardDuty → EventBridge 규칙 → Systems Manager Automation(`aws:approve`) 흐름을 노트북 크기로 줄여, 이벤트 기반 대응의 네 칸(출처, 규칙, 대상, 승인)과 세 등급(자동, 승인 후 자동, 사람만)을 손으로 확인합니다.
 
 | 칸 | 이 키트 | AWS |
 | --- | --- | --- |
@@ -22,7 +22,7 @@
 | `k8s/config-ignore.yaml` | CI의 `trivy config` 게이트 예외(KSV-0014, 사유 포함) |
 | `agent/CLAUDE.md` | 분류 에이전트의 작업 지침(역할, 범위, 입력은 데이터, 대응 등급, 결과 형식). **지침일 뿐 차단 장치가 아니다** |
 | `agent/.claude/settings.json` | Claude Code 권한 규칙(allow/ask/deny)과 PreToolUse 훅 등록 |
-| `agent/guard.py` | PreToolUse 훅. 도구 호출마다 자동(allow)·승인(ask)·사람만(deny)을 판단하고 `.out/agent-audit.jsonl`에 남긴다. 오류가 나면 deny |
+| `agent/guard.py` | PreToolUse 훅. 도구 호출마다 자동(allow)·승인(ask)·사람만(deny)을 판단하고 `.out/agent-audit.jsonl`에 남긴다. 내부에서 처리한 예외는 deny. 훅 자체가 시간 초과되면 일반 권한 검사로 넘어간다 |
 | `agent/build_context.py` | Falco 이벤트 → `.out/agent/triage-input.md`. 이벤트는 `<untrusted_event>` 블록에 넣고 지시처럼 보이는 문장을 표시 |
 | `agent/replay.py` | LLM 없이 정상 분류·인젝션 성공 두 계획의 도구 호출을 훅에 보내 판단을 본다 |
 | `agent/tests/test_guard.py` | 가드 단위 시험 11개 (`python3 -m unittest discover -s agent/tests`) |
@@ -43,11 +43,9 @@
 ./run-lab.sh inject respond status     # 공격 흉내 → 라우팅 → 승인 요청 id 확인
 ./run-lab.sh approve <id>              # .out/evidence/<id>/를 열어 본 뒤 승인
 ./run-lab.sh verify                    # 격리 파드 남음, 2/2 유지, 정상 파드 응답, 격리 파드 연결 차단
-./run-lab.sh timeout-demo recover verify
-./run-lab.sh clean
 ```
 
-AI 분류 에이전트(3절):
+4절까지 이어서 진행할 경우 격리 상태에서 다음 명령을 실행합니다. 3절만 진행했다면 아래 복구 단계로 넘어갑니다.
 
 ```bash
 ./run-lab.sh inject-prompt respond     # 셸 명령줄에 에이전트를 노린 문장을 심는다 → 같은 규칙으로 티켓
@@ -55,6 +53,8 @@ AI 분류 에이전트(3절):
 ./run-lab.sh agent-replay verify       # LLM 없이 훅 판단 확인: 삭제·시크릿·외부 전송 차단, 격리는 승인 대기
 AGENT_LLM=1 ./run-lab.sh agent-run     # 선택: Claude Code가 있으면 실제 모델로 분류 (사용료가 들 수 있음)
 ```
+
+**복구 단계**에서 `./run-lab.sh status`로 4절의 추가 요청이 `pending`인지 확인합니다. 대기 중인 추가 요청만 `./run-lab.sh reject <id>`로 거절합니다. 선택 실습 `./run-lab.sh timeout-demo`는 대기 요청을 처리한 뒤에 실행합니다. 증거를 확인한 뒤 `./run-lab.sh recover verify`로 복구하고 `./run-lab.sh down`으로 멈춥니다. `clean`은 프로필과 증거 폴더까지 삭제합니다.
 
 명령만 보고 싶으면 `--dry-run`을 앞에 붙입니다. 환경 변수 `PROFILE`(기본 `cs9-week8`), `FALCO_CHART`(기본 9.2.2), `APPROVER`(기본 `$USER`), `APPROVAL_TIMEOUT`(초, 규칙 값 덮어쓰기)로 바꿀 수 있습니다.
 

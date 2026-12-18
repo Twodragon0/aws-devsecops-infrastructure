@@ -8,7 +8,7 @@
 <text x="152" y="112" font-size="19" fill="#D3DFEA" font-weight="500" text-anchor="start">강의용 가정 시나리오 · 실제 사건이 아님 · 계정 · 파드 · digest · 건수는 모의 값 · 시각은 KST</text>
 <rect x="53" y="867" width="1494" height="51" rx="12" fill="#E7EFF9" stroke="#E7EFF9" stroke-width="0"/>
 <text x="75" y="900" font-size="18" fill="#2563EB" font-weight="800" text-anchor="start">핵심</text>
-<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">에이전트의 분류는 가설이고, 거부된 시도는 최소 권한이 일한 증거이자 에이전트가 탈취됐다는 신호입니다.</text>
+<text x="148" y="900" font-size="19" fill="#152A44" font-weight="600" text-anchor="start">거부 기록으로 확인되는 것은 요청이 막혔다는 사실입니다. 시도 원인은 입력과 도구 호출 기록을 대조해 조사합니다.</text>
 <polygon points="60.0,152.0 241.0,152.0 255.0,167.0 241.0,182.0 60.0,182.0" fill="#DCE3EC"/>
 <text x="158.5" y="172.4" font-size="15" fill="#8A9AB0" font-weight="600" text-anchor="middle">계획</text>
 <polygon points="245.0,152.0 426.0,152.0 440.0,167.0 426.0,182.0 245.0,182.0 259.0,167.0" fill="#DCE3EC"/>
