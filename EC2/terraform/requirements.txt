@@ -1,5 +1,5 @@
 boto3
-pandas>=2.2.3,<3
+pandas>=3.1.2,<4
 openpyxl
 requests
 urllib3==2.8.0
