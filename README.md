@@ -31,6 +31,8 @@
 - **Python**: Lambda 함수 및 자동화 스크립트
 - **GitHub Actions**: CI/CD 및 보안 스캔 자동화
 
+Terraform과 CDK의 리소스 관리 범위, 보안 검사 결과의 배포 차단 조건, 다음 검증 순서는 [공개 저장소 변경 검토](docs/public-repo-weekly-review.md)에 정리했습니다.
+
 ## 📚 강의 커리큘럼 연계
 
 이 저장소는 [Twodragon의 클라우드 시큐리티 강의](https://twodragon.tistory.com/category/*%20Twodragon/보안%20강의%20%28Course%29)와 연계되어 있습니다.
