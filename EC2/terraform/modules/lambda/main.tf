@@ -36,6 +36,37 @@ resource "aws_iam_role_policy_attachment" "lambda_cloudwatch_policy_attachment" 
   policy_arn = "arn:aws:iam::aws:policy/CloudWatchFullAccess"
 }
 
+# aws_monitor.py가 호출하지만 위 관리형 정책에 없는 권한 (최소 범위)
+resource "aws_iam_role_policy" "lambda_monitor_runtime" {
+  name = "aws_monitor_runtime"
+  role = aws_iam_role.lambda_role.id
+
+  policy = jsonencode({
+    Version = "2012-10-17",
+    Statement = [
+      {
+        Sid      = "UploadReport",
+        Effect   = "Allow",
+        Action   = "s3:PutObject",
+        Resource = "arn:aws:s3:::${var.s3_bucket}/aws_resources_status.xlsx"
+      },
+      {
+        Sid      = "PublishAlerts",
+        Effect   = "Allow",
+        Action   = "sns:Publish",
+        Resource = var.sns_topic_arn
+      },
+      {
+        # 두 Describe/List API는 리소스 수준 제한을 지원하지 않음
+        Sid      = "DescribeRdsAndCloudFront",
+        Effect   = "Allow",
+        Action   = ["rds:DescribeDBInstances", "cloudfront:ListDistributions"],
+        Resource = "*"
+      }
+    ]
+  })
+}
+
 # Lambda 계층 생성
 resource "aws_lambda_layer_version" "lambda_layer" {
   filename                 = "${path.module}/lambda_layer.zip"
