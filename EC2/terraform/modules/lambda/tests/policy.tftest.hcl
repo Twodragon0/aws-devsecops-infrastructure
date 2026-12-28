@@ -39,4 +39,32 @@ run "runtime_policy_is_scoped" {
     condition     = toset(jsondecode(aws_iam_role_policy.lambda_monitor_runtime.policy).Statement[2].Action) == toset(["rds:DescribeDBInstances", "cloudfront:ListDistributions"])
     error_message = "Describe statement must list exactly the two read APIs"
   }
+  assert {
+    condition     = length(jsondecode(aws_iam_role_policy.lambda_monitor_runtime.policy).Statement) == 3
+    error_message = "Runtime policy must have exactly three statements"
+  }
+  assert {
+    condition     = alltrue([for st in jsondecode(aws_iam_role_policy.lambda_monitor_runtime.policy).Statement : st.Effect == "Allow"])
+    error_message = "Every runtime statement must be Allow"
+  }
+  assert {
+    condition     = jsondecode(aws_iam_role_policy.lambda_monitor_runtime.policy).Statement[1].Action == "sns:Publish"
+    error_message = "SNS statement must allow only Publish"
+  }
+  assert {
+    condition     = aws_iam_role_policy_attachment.lambda_cloudwatch_policy_attachment.policy_arn == "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+    error_message = "Logging must use AWSLambdaBasicExecutionRole, not CloudWatchFullAccess (which grants sns:*)"
+  }
+  assert {
+    condition = toset([
+      aws_iam_role_policy_attachment.lambda_ec2_policy_attachment.policy_arn,
+      aws_iam_role_policy_attachment.lambda_ssm_policy_attachment.policy_arn,
+      aws_iam_role_policy_attachment.lambda_cloudwatch_policy_attachment.policy_arn,
+      ]) == toset([
+      "arn:aws:iam::aws:policy/AmazonEC2ReadOnlyAccess",
+      "arn:aws:iam::aws:policy/AmazonSSMReadOnlyAccess",
+      "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole",
+    ])
+    error_message = "Unexpected managed policy attachments on the monitor role"
+  }
 }

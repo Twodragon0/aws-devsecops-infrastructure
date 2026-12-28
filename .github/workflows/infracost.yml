@@ -45,6 +45,9 @@ jobs:
 
       - name: Generate Infracost JSON
         id: infracost-json
+        env:
+          # EC2/terraform requires a report bucket; plan-only placeholder for cost estimates
+          TF_VAR_aws_monitor_report_bucket: infracost-plan-only-bucket
         continue-on-error: true
         run: |
           mkdir -p infracost-outputs

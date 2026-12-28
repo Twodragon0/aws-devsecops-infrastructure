@@ -287,6 +287,9 @@ cd EC2/terraform
 # 초기화
 terraform init
 
+# EC2/terraform은 보고서 버킷 변수가 필요합니다
+export TF_VAR_aws_monitor_report_bucket=<기존 S3 버킷 이름>
+
 # 계획 확인
 terraform plan
 
