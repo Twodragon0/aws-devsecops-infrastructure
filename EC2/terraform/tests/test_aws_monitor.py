@@ -6,16 +6,19 @@ Run with the Lambda layer's dependencies on PYTHONPATH, for example:
 
 import datetime
 import io
-import os
 import sys
 import unittest
 from pathlib import Path
+from unittest import mock
 
-os.environ.setdefault("AWS_DEFAULT_REGION", "ap-northeast-2")
+import openpyxl
+
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "modules" / "lambda"))
 
-import aws_monitor  # noqa: E402
-import openpyxl  # noqa: E402
+# aws_monitor creates boto3 clients and reads env vars at import time. Stub
+# boto3.client so the import never reads AWS profiles, credentials or region.
+with mock.patch("boto3.client", return_value=mock.sentinel.unused_client):
+    import aws_monitor  # noqa: E402
 
 
 class FakeEC2:
@@ -82,7 +85,7 @@ class LambdaHandlerTest(unittest.TestCase):
         self.sns = FakeSNS()
         self.saved = {name: getattr(aws_monitor, name) for name in (
             "ec2_client", "elbv2_client", "rds_client", "cloudfront_client",
-            "s3_client", "sns_client", "SNS_TOPIC_ARN", "S3_BUCKET")}
+            "s3_client", "sns_client", "SNS_TOPIC_ARN", "S3_BUCKET", "EC2_SG_ID")}
         aws_monitor.ec2_client = FakeEC2()
         aws_monitor.elbv2_client = FakeELB()
         aws_monitor.rds_client = FakeRDS()
@@ -91,6 +94,7 @@ class LambdaHandlerTest(unittest.TestCase):
         aws_monitor.sns_client = self.sns
         aws_monitor.SNS_TOPIC_ARN = "arn:aws:sns:ap-northeast-2:000000000000:test"
         aws_monitor.S3_BUCKET = "test-bucket"
+        aws_monitor.EC2_SG_ID = "sg-required"
 
     def tearDown(self):
         for name, value in self.saved.items():
