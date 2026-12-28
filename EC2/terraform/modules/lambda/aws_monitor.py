@@ -1,5 +1,6 @@
 import boto3
 import pandas as pd
+import io
 import json
 import os
 from datetime import datetime
@@ -92,10 +93,11 @@ def lambda_handler(event, context):
 
         # 모든 데이터를 엑셀 파일에 저장 (S3에 업로드)
         df = pd.DataFrame(excel_data)
-        excel_buffer = df.to_excel(index=False, engine='openpyxl')
+        excel_buffer = io.BytesIO()
+        df.to_excel(excel_buffer, index=False, engine='openpyxl')
 
         # S3에 업로드
-        s3_client.put_object(Bucket=S3_BUCKET, Key='aws_resources_status.xlsx', Body=excel_buffer)
+        s3_client.put_object(Bucket=S3_BUCKET, Key='aws_resources_status.xlsx', Body=excel_buffer.getvalue())
 
         return {
             'statusCode': 200,
