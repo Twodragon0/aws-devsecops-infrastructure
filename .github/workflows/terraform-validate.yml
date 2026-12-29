@@ -1,0 +1,70 @@
+name: Terraform Validate
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'EC2/terraform/**'
+      - 'EKS/**'
+      - 'Cloudfront/s3-cloudfront-cdn/**'
+      - 'ControlTower/aws/audit/ap-northeast-2/iam_identity_center/**'
+      - '.github/workflows/terraform-validate.yml'
+  pull_request:
+    paths:
+      - 'EC2/terraform/**'
+      - 'EKS/**'
+      - 'Cloudfront/s3-cloudfront-cdn/**'
+      - 'ControlTower/aws/audit/ap-northeast-2/iam_identity_center/**'
+      - '.github/workflows/terraform-validate.yml'
+  schedule:
+    # 매주 화요일 05:00 UTC. 새 provider 버전으로 인한 문제는 lock 파일이 없는 EKS, EKS/k8s에서만 드러난다
+    # (나머지는 .terraform.lock.hcl에 고정된 버전을 사용)
+    - cron: '0 5 * * 2'
+  workflow_dispatch:
+
+# 기본 권한은 0에서 시작하고, 각 작업이 필요한 권한만 선언한다.
+permissions: {}
+
+concurrency:
+  group: terraform-validate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  validate:
+    name: Validate (${{ matrix.path }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        path:
+          - EC2/terraform
+          - EC2/terraform/initial_setup
+          - EC2/terraform/labs/lambda-low-cost
+          - EKS
+          - EKS/k8s
+          - Cloudfront/s3-cloudfront-cdn
+          - ControlTower/aws/audit/ap-northeast-2/iam_identity_center
+    defaults:
+      run:
+        working-directory: ${{ matrix.path }}
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3.1.2
+        with:
+          terraform_version: 1.17.3
+
+      # 상태 백엔드와 AWS 자격 증명 없이 구성만 검사한다.
+      - name: Init without backend
+        run: terraform init -backend=false -input=false -no-color
+
+      - name: Validate
+        run: terraform validate -no-color
