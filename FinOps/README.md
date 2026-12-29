@@ -241,8 +241,7 @@ Infrastructure as Code의 비용을 추정하고 CI/CD 파이프라인에 통합
 # 로컬에서 실행
 infracost breakdown --path .
 
-# GitHub Actions에서 자동 실행
-# .github/workflows/infracost.yml
+# PR 비용 분석은 Infracost GitHub App이 자동으로 수행 (.github/INFRACOST.md 참고)
 ```
 
 ## 📊 FinOps 모범 사례
@@ -291,12 +290,9 @@ infracost breakdown --path .
 
 ## 🛠️ DevOps 자동화
 
-### GitHub Actions 워크플로우
+### Infracost 연동
 
-이 모듈은 다음 GitHub Actions 워크플로우와 통합됩니다:
-
-- `infracost.yml`: PR 생성 시 비용 분석
-- `infracost-schedule.yml`: 주간 비용 리포트
+PR 비용 분석은 Infracost GitHub App이 수행하고, 주기적인 비용 현황은 Infracost Cloud 대시보드에서 확인합니다.
 
 ### 알림 설정
 
