@@ -53,23 +53,7 @@ jobs:
           TF_VAR_aws_monitor_report_bucket: infracost-plan-only-bucket
         continue-on-error: true
         run: |
-          cd ${{ matrix.project.path }}
-          if terraform init -input=false -backend=false 2>&1 | grep -q "Error"; then
-            echo "Terraform init failed, trying direct analysis..."
-            infracost breakdown --path . --format json --out-file infracost.json || true
-          else
-            if terraform plan -out=tfplan.binary -input=false -refresh=false 2>&1 | grep -q "Error"; then
-              echo "Terraform plan failed, trying direct analysis..."
-              infracost breakdown --path . --format json --out-file infracost.json || true
-            else
-              terraform show -json tfplan.binary > tfplan.json 2>/dev/null || true
-              if [ -f tfplan.json ]; then
-                infracost breakdown --path tfplan.json --format json --out-file infracost.json || true
-              else
-                infracost breakdown --path . --format json --out-file infracost.json || true
-              fi
-            fi
-          fi
+          bash .github/scripts/infracost-breakdown.sh "${{ matrix.project.path }}" "$GITHUB_WORKSPACE/${{ matrix.project.path }}/infracost.json" || true
 
       - name: Upload Infracost results
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2

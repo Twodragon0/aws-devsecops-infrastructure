@@ -55,70 +55,19 @@ jobs:
           # EC2 Terraform
           if [ -d "EC2/terraform" ] && [ -n "$(git diff --name-only origin/${{ github.base_ref }}...HEAD -- EC2/terraform/ 2>/dev/null || echo 'EC2/terraform')" ]; then
             echo "Running Infracost for EC2/terraform..."
-            cd EC2/terraform
-            if terraform init -input=false -backend=false 2>&1 | grep -q "Error"; then
-              echo "Terraform init failed, trying direct analysis..."
-              infracost breakdown --path . --format json --out-file ../../infracost-outputs/ec2-infracost.json || true
-            else
-              if terraform plan -out=tfplan.binary -input=false -refresh=false 2>&1 | grep -q "Error"; then
-                echo "Terraform plan failed, trying direct analysis..."
-                infracost breakdown --path . --format json --out-file ../../infracost-outputs/ec2-infracost.json || true
-              else
-                terraform show -json tfplan.binary > tfplan.json 2>/dev/null || true
-                if [ -f tfplan.json ]; then
-                  infracost breakdown --path tfplan.json --format json --out-file ../../infracost-outputs/ec2-infracost.json || true
-                else
-                  infracost breakdown --path . --format json --out-file ../../infracost-outputs/ec2-infracost.json || true
-                fi
-              fi
-            fi
-            cd ../..
+            bash .github/scripts/infracost-breakdown.sh EC2/terraform "$GITHUB_WORKSPACE/infracost-outputs/ec2-infracost.json" || true
           fi
 
           # EKS Terraform
           if [ -d "EKS" ] && [ -n "$(git diff --name-only origin/${{ github.base_ref }}...HEAD -- EKS/ 2>/dev/null || echo 'EKS')" ]; then
             echo "Running Infracost for EKS..."
-            cd EKS
-            if terraform init -input=false -backend=false 2>&1 | grep -q "Error"; then
-              echo "Terraform init failed, trying direct analysis..."
-              infracost breakdown --path . --format json --out-file ../infracost-outputs/eks-infracost.json || true
-            else
-              if terraform plan -out=tfplan.binary -input=false -refresh=false 2>&1 | grep -q "Error"; then
-                echo "Terraform plan failed, trying direct analysis..."
-                infracost breakdown --path . --format json --out-file ../infracost-outputs/eks-infracost.json || true
-              else
-                terraform show -json tfplan.binary > tfplan.json 2>/dev/null || true
-                if [ -f tfplan.json ]; then
-                  infracost breakdown --path tfplan.json --format json --out-file ../infracost-outputs/eks-infracost.json || true
-                else
-                  infracost breakdown --path . --format json --out-file ../infracost-outputs/eks-infracost.json || true
-                fi
-              fi
-            fi
-            cd ..
+            bash .github/scripts/infracost-breakdown.sh EKS "$GITHUB_WORKSPACE/infracost-outputs/eks-infracost.json" || true
           fi
 
           # CloudFront Terraform
           if [ -d "Cloudfront/s3-cloudfront-cdn" ] && [ -n "$(git diff --name-only origin/${{ github.base_ref }}...HEAD -- Cloudfront/s3-cloudfront-cdn/ 2>/dev/null || echo 'Cloudfront/s3-cloudfront-cdn')" ]; then
             echo "Running Infracost for Cloudfront/s3-cloudfront-cdn..."
-            cd Cloudfront/s3-cloudfront-cdn
-            if terraform init -input=false -backend=false 2>&1 | grep -q "Error"; then
-              echo "Terraform init failed, trying direct analysis..."
-              infracost breakdown --path . --format json --out-file ../../infracost-outputs/cloudfront-infracost.json || true
-            else
-              if terraform plan -out=tfplan.binary -input=false -refresh=false 2>&1 | grep -q "Error"; then
-                echo "Terraform plan failed, trying direct analysis..."
-                infracost breakdown --path . --format json --out-file ../../infracost-outputs/cloudfront-infracost.json || true
-              else
-                terraform show -json tfplan.binary > tfplan.json 2>/dev/null || true
-                if [ -f tfplan.json ]; then
-                  infracost breakdown --path tfplan.json --format json --out-file ../../infracost-outputs/cloudfront-infracost.json || true
-                else
-                  infracost breakdown --path . --format json --out-file ../../infracost-outputs/cloudfront-infracost.json || true
-                fi
-              fi
-            fi
-            cd ../..
+            bash .github/scripts/infracost-breakdown.sh Cloudfront/s3-cloudfront-cdn "$GITHUB_WORKSPACE/infracost-outputs/cloudfront-infracost.json" || true
           fi
 
           # ControlTower Terraform
