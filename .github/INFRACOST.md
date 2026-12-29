@@ -16,7 +16,7 @@ PR 비용 분석은 저장소에 설치된 [Infracost GitHub App](https://www.in
 
 ## 지원되는 프로젝트
 
-다음 Terraform 프로젝트가 Infracost로 분석됩니다:
+Infracost GitHub App은 Terraform 프로젝트를 자동으로 감지합니다. 이 저장소의 주요 Terraform 프로젝트는 다음과 같으며, 실제 분석 범위는 Infracost Cloud 대시보드의 저장소 설정에서 확인합니다:
 
 1. **EC2/terraform** - EC2 인프라 (VPC, 서브넷, EC2 인스턴스 등)
 2. **EKS** - EKS 클러스터 인프라
