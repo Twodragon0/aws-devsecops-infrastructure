@@ -15,8 +15,8 @@ on:
       - 'Cloudfront/s3-cloudfront-cdn/**'
       - '.github/workflows/terraform-validate.yml'
   schedule:
-    # 매주 화요일 05:00 UTC. 새 provider 버전으로 인한 문제는 lock 파일이 없는 EKS에서만 드러난다
-    # (EC2, CloudFront는 .terraform.lock.hcl에 고정된 버전을 사용)
+    # 매주 화요일 05:00 UTC. 새 provider 버전으로 인한 문제는 lock 파일이 없는 EKS, EKS/k8s에서만 드러난다
+    # (나머지는 .terraform.lock.hcl에 고정된 버전을 사용)
     - cron: '0 5 * * 2'
   workflow_dispatch:
 
@@ -39,7 +39,10 @@ jobs:
       matrix:
         path:
           - EC2/terraform
+          - EC2/terraform/initial_setup
+          - EC2/terraform/labs/lambda-low-cost
           - EKS
+          - EKS/k8s
           - Cloudfront/s3-cloudfront-cdn
     defaults:
       run:
