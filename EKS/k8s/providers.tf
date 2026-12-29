@@ -10,7 +10,7 @@ data "terraform_remote_state" "infra" {
 
   config = {
     bucket         = "aws-sso-tfstate"
-    key            = "infra/terraform.tfstate"
+    key            = "eks_infrastructure/terraform.tfstate" # EKS/backend.tf의 key와 같아야 함
     region         = "ap-northeast-2"
     dynamodb_table = "TerraformStateLock"
     encrypt        = true
