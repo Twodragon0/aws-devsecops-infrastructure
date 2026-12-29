@@ -331,5 +331,5 @@ module "lambda" {
   ec2_sg_id          = aws_security_group.myproject_prod_ec2_sg.id
   vpc_endpoint_sg_id = aws_security_group.myproject_prod_vpc_endpoint_sg.id
   sns_topic_arn      = aws_sns_topic.aws_monitor_topic.arn
-  s3_bucket          = "your-s3-bucket" # 엑셀 파일 저장 S3 버킷 이름
+  s3_bucket          = var.aws_monitor_report_bucket # 엑셀 파일 저장 S3 버킷 이름
 }

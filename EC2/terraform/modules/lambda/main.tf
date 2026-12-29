@@ -31,9 +31,42 @@ resource "aws_iam_role_policy_attachment" "lambda_ssm_policy_attachment" {
   policy_arn = "arn:aws:iam::aws:policy/AmazonSSMReadOnlyAccess"
 }
 
+# Lambda 실행 로그(CloudWatch Logs)만 허용. CloudWatchFullAccess는 sns:* 등을 포함해 제거함
 resource "aws_iam_role_policy_attachment" "lambda_cloudwatch_policy_attachment" {
   role       = aws_iam_role.lambda_role.name
-  policy_arn = "arn:aws:iam::aws:policy/CloudWatchFullAccess"
+  policy_arn = "arn:aws:iam::aws:policy/service-role/AWSLambdaBasicExecutionRole"
+}
+
+# aws_monitor.py가 호출하지만 위 관리형 정책에 없는 권한
+resource "aws_iam_role_policy" "lambda_monitor_runtime" {
+  name = "aws_monitor_runtime"
+  role = aws_iam_role.lambda_role.id
+
+  policy = jsonencode({
+    Version = "2012-10-17",
+    Statement = [
+      {
+        Sid      = "UploadReport",
+        Effect   = "Allow",
+        Action   = "s3:PutObject",
+        Resource = "arn:aws:s3:::${var.s3_bucket}/aws_resources_status.xlsx"
+      },
+      {
+        Sid      = "PublishAlerts",
+        Effect   = "Allow",
+        Action   = "sns:Publish",
+        Resource = var.sns_topic_arn
+      },
+      {
+        # 계정 전체의 RDS 인스턴스와 CloudFront 배포를 조회하므로 * 사용
+        # (ListDistributions는 리소스 수준 제한을 지원하지 않음)
+        Sid      = "DescribeRdsAndCloudFront",
+        Effect   = "Allow",
+        Action   = ["rds:DescribeDBInstances", "cloudfront:ListDistributions"],
+        Resource = "*"
+      }
+    ]
+  })
 }
 
 # Lambda 계층 생성

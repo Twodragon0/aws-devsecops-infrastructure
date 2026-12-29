@@ -385,8 +385,11 @@ Terraform 1.10 이상을 사용하며, 잠금은 S3의 `ec2/terraform.tfstate.tf
 ```bash
 aws sso login --profile twodragon
 AWS_PROFILE=twodragon terraform -chdir=EC2/terraform init -reconfigure
+export TF_VAR_aws_monitor_report_bucket=example-monitor-reports  # 보고서를 저장할 기존 S3 버킷 이름으로 변경
 AWS_PROFILE=twodragon terraform -chdir=EC2/terraform plan
 ```
+
+`aws_monitor_report_bucket`은 필수 변수입니다. Lambda 역할은 이 버킷의 `aws_resources_status.xlsx` 객체에만 `s3:PutObject` 권한을 받습니다.
 
 이 구성에는 EC2, NAT Gateway, 인터페이스 VPC 엔드포인트 등 사용 요금이 발생할 수 있는
 리소스가 포함됩니다. Lambda 동작만 확인할 때는
@@ -641,7 +644,7 @@ module "lambda" {
   ec2_sg_id          = aws_security_group.myproject_prod_ec2_sg.id
   vpc_endpoint_sg_id = aws_security_group.myproject_prod_vpc_endpoint_sg.id
   sns_topic_arn      = aws_sns_topic.aws_monitor_topic.arn
-  s3_bucket          = "your-s3-bucket"  # 엑셀 파일 저장 S3 버킷 이름
+  s3_bucket          = var.aws_monitor_report_bucket # 엑셀 파일 저장 S3 버킷 이름 (필수 변수)
 }
 ```
 
