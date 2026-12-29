@@ -27,7 +27,6 @@ resource "aws_config_delivery_channel" "main" {
   name           = "${var.project_name}-config-delivery"
   s3_bucket_name = aws_s3_bucket.config.bucket
   s3_key_prefix  = "config"
-  sns_topic_arn  = aws_sns_topic.config.arn
 
   depends_on = [aws_config_configuration_recorder.main]
 }
