@@ -8,25 +8,11 @@ Infracost는 Terraform 코드를 분석하여 AWS 리소스의 월별 예상 비
 
 ## 설정 방법
 
-### 1. Infracost API 키 발급
+PR 비용 분석은 저장소에 설치된 [Infracost GitHub App](https://www.infracost.io/docs/integrations/github_app/)이 수행합니다. 별도의 GitHub Actions 워크플로우나 `INFRACOST_API_KEY` 저장소 시크릿은 필요하지 않습니다.
 
-1. [Infracost Cloud](https://www.infracost.io/docs/cloud/)에 가입하거나 로그인
-2. Settings > API Keys에서 API 키 생성
-3. GitHub 저장소의 Settings > Secrets and variables > Actions에 `INFRACOST_API_KEY` 추가
-
-### 2. GitHub Actions 워크플로우
-
-이 리포지토리에는 두 가지 Infracost 워크플로우가 포함되어 있습니다:
-
-#### `infracost.yml` - Pull Request 비용 분석
-- Pull Request 생성/업데이트 시 자동 실행
-- 변경된 Terraform 파일에 대해 비용 추정
-- PR 코멘트로 비용 정보 자동 표시
-
-#### `infracost-schedule.yml` - 주간 비용 리포트
-- 매주 월요일 자동 실행
-- 모든 Terraform 프로젝트의 비용 분석
-- 결과를 Artifact로 저장
+- App은 PR마다 변경된 Terraform 프로젝트를 감지해 월별 비용 추정과 FinOps 정책 결과를 PR 코멘트로 남깁니다.
+- 프로젝트 목록, 정책, 주기적 비용 현황은 Infracost Cloud 대시보드에서 관리합니다.
+- 이전에 사용하던 `infracost.yml`, `infracost-schedule.yml` 워크플로우는 API 키가 설정되지 않아 결과를 만들지 못했고, App과 중복되어 제거했습니다.
 
 ## 지원되는 프로젝트
 
@@ -42,8 +28,8 @@ Infracost는 Terraform 코드를 분석하여 AWS 리소스의 월별 예상 비
 ### Pull Request에서 비용 확인
 
 1. Terraform 파일을 변경하는 PR 생성
-2. GitHub Actions가 자동으로 실행
-3. PR 코멘트에 비용 정보가 자동으로 표시됨
+2. Infracost GitHub App이 자동으로 분석
+3. PR 코멘트에 비용 정보와 정책 결과가 표시됨
 
 ### 로컬에서 실행
 
@@ -81,9 +67,9 @@ infracost diff --path EC2/terraform
 
 ## 문제 해결
 
-### API 키 오류
-- GitHub Secrets에 `INFRACOST_API_KEY`가 올바르게 설정되었는지 확인
-- API 키가 유효한지 확인
+### PR 코멘트가 표시되지 않는 경우
+- 저장소 Settings > GitHub Apps에서 Infracost App이 이 저장소에 접근 가능한지 확인
+- Infracost Cloud 대시보드에서 저장소가 연결되어 있는지 확인
 
 ### Terraform 초기화 실패
 - Terraform 백엔드 설정 확인
@@ -97,7 +83,7 @@ infracost diff --path EC2/terraform
 ## 참고 자료
 
 - [Infracost 문서](https://www.infracost.io/docs/)
-- [Infracost GitHub Actions](https://github.com/infracost/actions)
+- [Infracost GitHub App](https://www.infracost.io/docs/integrations/github_app/)
 - [AWS 가격 정보](https://aws.amazon.com/pricing/)
 
 
