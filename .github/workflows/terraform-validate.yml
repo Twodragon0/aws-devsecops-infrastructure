@@ -7,12 +7,14 @@ on:
       - 'EC2/terraform/**'
       - 'EKS/**'
       - 'Cloudfront/s3-cloudfront-cdn/**'
+      - 'ControlTower/aws/audit/ap-northeast-2/iam_identity_center/**'
       - '.github/workflows/terraform-validate.yml'
   pull_request:
     paths:
       - 'EC2/terraform/**'
       - 'EKS/**'
       - 'Cloudfront/s3-cloudfront-cdn/**'
+      - 'ControlTower/aws/audit/ap-northeast-2/iam_identity_center/**'
       - '.github/workflows/terraform-validate.yml'
   schedule:
     # 매주 화요일 05:00 UTC. 새 provider 버전으로 인한 문제는 lock 파일이 없는 EKS, EKS/k8s에서만 드러난다
@@ -44,6 +46,7 @@ jobs:
           - EKS
           - EKS/k8s
           - Cloudfront/s3-cloudfront-cdn
+          - ControlTower/aws/audit/ap-northeast-2/iam_identity_center
     defaults:
       run:
         working-directory: ${{ matrix.path }}
