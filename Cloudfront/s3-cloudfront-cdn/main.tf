@@ -211,6 +211,8 @@ resource "aws_s3_bucket_cors_configuration" "cdn_bucket_cors" {
 
 # WAF Web ACL for CloudFront (Log4j 취약점 방어 포함)
 resource "aws_wafv2_web_acl" "cloudfront_waf" {
+  provider = aws.us_east_1 # CLOUDFRONT scope Web ACL은 us-east-1에만 생성 가능
+
   name        = "${var.project_name}-cloudfront-waf"
   description = "WAF for CloudFront distribution with Log4j protection"
   scope       = "CLOUDFRONT"
@@ -315,6 +317,7 @@ resource "aws_cloudfront_distribution" "cdn_distribution" {
   is_ipv6_enabled     = true
   comment             = "Static site CDN for ${var.domain_name}"
   default_root_object = "index.html"
+  web_acl_id          = aws_wafv2_web_acl.cloudfront_waf.arn
 
   origin {
     domain_name              = aws_s3_bucket.cdn_bucket.bucket_regional_domain_name
@@ -327,7 +330,6 @@ resource "aws_cloudfront_distribution" "cdn_distribution" {
     cached_methods         = ["GET", "HEAD"]
     target_origin_id       = "${var.project_name}-s3-origin"
     viewer_protocol_policy = "redirect-to-https"
-    web_acl_id             = aws_wafv2_web_acl.cloudfront_waf.arn
 
     # S3 최적화 캐시 정책
     cache_policy_id = "658327ea-f89d-4fab-a63d-7e88639e58f6" # CachingOptimized
