@@ -385,7 +385,7 @@ Terraform 1.10 이상을 사용하며, 잠금은 S3의 `ec2/terraform.tfstate.tf
 ```bash
 aws sso login --profile twodragon
 AWS_PROFILE=twodragon terraform -chdir=EC2/terraform init -reconfigure
-export TF_VAR_aws_monitor_report_bucket=<보고서를 저장할 기존 S3 버킷 이름>
+export TF_VAR_aws_monitor_report_bucket=example-monitor-reports  # 보고서를 저장할 기존 S3 버킷 이름으로 변경
 AWS_PROFILE=twodragon terraform -chdir=EC2/terraform plan
 ```
 
