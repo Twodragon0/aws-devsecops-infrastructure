@@ -228,22 +228,19 @@ class SlackBotHandler:
     
     def __init__(self):
         self.app = App(
-            token=os.environ.get('SLACK_BOT_TOKEN'),
-            signing_secret=self._get_signing_secret()
+            token=self._get_secret('SLACK_BOT_TOKEN_SECRET_NAME'),
+            signing_secret=self._get_secret('SLACK_SIGNING_SECRET_NAME')
         )
         self.bedrock_kb = BedrockKnowledgeBase()
         self._setup_commands()
     
-    def _get_signing_secret(self) -> str:
-        """Secrets Manager에서 Signing Secret 가져오기"""
-        secrets_client = boto3.client('secretsmanager')
-        secret_name = os.environ.get('SLACK_SIGNING_SECRET_NAME')
-        
+    def _get_secret(self, name_variable: str) -> str:
+        """Secrets Manager에서 Slack 자격 증명 가져오기 (JSON 형식은 lambda/BedrockKbSlackbotFunction/index.py 참고)"""
         try:
-            response = secrets_client.get_secret_value(SecretId=secret_name)
+            response = boto3.client('secretsmanager').get_secret_value(SecretId=os.environ[name_variable])
             return response['SecretString']
         except Exception as e:
-            print(f"Error retrieving secret: {e}")
+            print(f"Error retrieving secret: {type(e).__name__}")
             raise
     
     def _setup_commands(self):
@@ -365,18 +362,46 @@ git clone https://github.com/Twodragon0/amazon-bedrock-knowledgebase-slackbot.gi
 cd Bedrock
 ```
 
-### 2. 환경 변수 설정
+### 2. Slack 시크릿 준비
+
+스택은 아래 두 시크릿을 만들지 않고 이름으로 참조합니다. 배포할 리전에 **먼저** 만들어 두세요. 없으면 배포는 되더라도 Lambda가 시작하지 못합니다.
+
+| 이름 | 값 |
+| --- | --- |
+| `/slack/bot-token` | Bot User OAuth Token (`xoxb-...`) |
+| `/slack/signing-secret` | Signing Secret |
 
 ```bash
-# .env 파일 생성
-cat > .env << EOF
-KNOWLEDGE_BASE_ID=your-knowledge-base-id
-MODEL_ID=anthropic.claude-v2
-SLACK_BOT_TOKEN=xoxb-your-token
-SLACK_SIGNING_SECRET_NAME=slack-signing-secret
-DATA_SOURCE_ID=your-data-source-id
-EOF
+# 값이 셸 기록에 남지 않도록 입력받아 임시 파일로 넘긴다 (bash)
+(
+  set -eu
+  umask 077
+  f=$(mktemp)
+  trap 'rm -f "$f"' EXIT
+  for name in /slack/bot-token /slack/signing-secret; do
+    printf '%s: ' "$name"; IFS= read -rs value; echo
+    [ -n "$value" ] || { echo "빈 값입니다: $name" >&2; exit 1; }
+    printf '%s' "$value" > "$f"
+    aws secretsmanager create-secret --name "$name" --secret-string "file://$f"
+  done
+)
 ```
+
+값을 바꿀 때는 `aws secretsmanager put-secret-value --secret-id <이름> --secret-string file://<파일>`을 씁니다. Lambda는 시작할 때만 값을 읽으므로, 바꾼 직후 함수 설정을 갱신해 실행 환경을 새로 띄우고 `/ask-aws`가 응답하는지 확인합니다.
+
+```bash
+aws lambda update-function-configuration --function-name <Slack 함수 이름> --description "Slack secrets rotated $(date +%F)"
+aws lambda wait function-updated-v2 --function-name <Slack 함수 이름>
+```
+
+#### 시크릿을 스택이 만들던 버전에서 올릴 때
+
+1. 두 시크릿에 `DeletionPolicy: Retain`이 있는 버전을 먼저 배포합니다. 건너뛰면 CloudFormation이 운영 중인 시크릿을 삭제합니다.
+   - 이 버전은 `slackBotToken`, `slackSigningSecret` context 값을 시크릿에 씁니다. **현재 운영 값과 똑같이** 넘기지 않으면 더미 값이 운영 값을 덮어씁니다.
+   - 배포 전에 변경 세트에서 두 시크릿의 `SecretString`이 바뀌지 않는지 확인합니다. `cdk diff`는 값이 다르면 평문을 출력할 수 있으니 공유 터미널이나 CI에서 실행하지 않습니다.
+2. 배포된 템플릿의 두 시크릿에 `DeletionPolicy: Retain`이 있는지 확인합니다.
+3. 이 버전을 배포합니다. Lambda의 권한, 환경 변수, 코드가 차례로 바뀌므로 그 사이 `/ask-aws` 요청이 실패할 수 있습니다. 사용이 적은 시간에 배포하세요.
+4. 이전 템플릿에 값이 평문으로 남아 있으므로 Slack에서 두 자격 증명을 재발급하고, 위의 값 변경 절차(`put-secret-value`, 함수 설정 갱신, `/ask-aws` 확인)를 따릅니다.
 
 ### 3. CDK 배포
 

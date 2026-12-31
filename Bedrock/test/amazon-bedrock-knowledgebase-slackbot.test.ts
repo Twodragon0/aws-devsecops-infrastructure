@@ -5,7 +5,6 @@ import { AmazonBedrockKnowledgebaseSlackbotStack } from '../lib/amazon-bedrock-k
 let template: Template;
 
 beforeAll(() => {
-  jest.spyOn(console, 'warn').mockImplementation(() => undefined);
   // 번들링(pip, Docker) 없이 템플릿만 합성한다.
   const app = new cdk.App({ context: { 'aws:cdk:bundling-stacks': [] } });
   // cdk-nag 예외 경로에 스택 이름이 고정되어 있어 bin/과 같은 이름을 쓴다.
@@ -49,15 +48,13 @@ test('event table uses the customer managed key and expires items', () => {
   });
 });
 
-test('Slack function encrypts its environment, and no function environment holds the Slack secrets', () => {
+test('Slack function encrypts its environment and receives only the secret names', () => {
   template.hasResourceProperties('AWS::Lambda::Function', {
-    Environment: { Variables: Match.objectLike({ SLACK_BOT_TOKEN_PARAMETER: Match.anyValue() }) },
+    Environment: { Variables: Match.objectLike({
+      SLACK_BOT_TOKEN_SECRET_NAME: '/slack/bot-token', SLACK_SIGNING_SECRET_NAME: '/slack/signing-secret',
+    }) },
     KmsKeyArn: Match.anyValue(),
   });
-  const env = JSON.stringify(Object.values(template.findResources('AWS::Lambda::Function'))
-    .map((f) => f.Properties.Environment ?? {}));
-  expect(env).not.toContain('dummy-token-for-development');
-  expect(env).not.toContain('dummy-secret-for-development');
 });
 
 test('guardrail filters prompt attacks and blocks card numbers', () => {
@@ -106,11 +103,26 @@ test('the duration alarm threshold is below the function timeout', () => {
   expect(alarm.Properties.Threshold).toBeLessThan(slackbot.Properties.Timeout * 1000);
 });
 
-test('Slack secrets survive removal from the stack', () => {
-  const secrets = Object.values(template.findResources('AWS::SecretsManager::Secret'));
-  expect(secrets.map((s) => s.Properties.Name).sort()).toEqual(['/slack/bot-token', '/slack/signing-secret']);
-  for (const s of secrets) {
-    expect(s.DeletionPolicy).toBe('Retain');
-    expect(s.UpdateReplacePolicy).toBe('Retain');
+test('the template creates no Slack secret and copies none into Parameter Store', () => {
+  template.resourceCountIs('AWS::SecretsManager::Secret', 0);
+  template.resourceCountIs('AWS::SSM::Parameter', 0);
+  expect(JSON.stringify(template.toJSON())).not.toContain('{{resolve:');
+});
+
+test('only the Slack function role reads secrets, limited to the two Slack secrets', () => {
+  const [slackbot] = Object.values(template.findResources('AWS::Lambda::Function', {
+    Properties: { Environment: { Variables: { SLACK_SLASH_COMMAND: Match.anyValue() } } },
+  }));
+  const role = slackbot.Properties.Role['Fn::GetAtt'][0];
+  const reads = Object.values(template.findResources('AWS::IAM::Policy')).flatMap((p) =>
+    p.Properties.PolicyDocument.Statement
+      .filter((s: any) => [s.Action].flat().some((a: string) => a.startsWith('secretsmanager:')))
+      .map((s: any) => ({ roles: p.Properties.Roles, actions: [s.Action].flat().sort(), resource: JSON.stringify(s.Resource) })));
+  expect(reads).toHaveLength(2);
+  for (const r of reads) {
+    expect(r.roles).toEqual([{ Ref: role }]);
+    expect(r.actions).toEqual(['secretsmanager:DescribeSecret', 'secretsmanager:GetSecretValue']);
   }
+  expect(reads.map((r) => r.resource.match(/:secret:([^"]+)/)?.[1]).sort())
+    .toEqual(['/slack/bot-token-??????', '/slack/signing-secret-??????']);
 });

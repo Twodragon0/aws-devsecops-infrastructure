@@ -35,10 +35,13 @@
 // ❌ 나쁜 예: 하드코딩된 토큰
 const token = "hardcoded-token-value"; // 절대 이렇게 하지 마세요!
 
-// ✅ 좋은 예: Secrets Manager에서 가져오기
-const token = secretsmanager.Secret.fromSecretNameV2(
+// ❌ 나쁜 예: secretValue.unsafeUnwrap()으로 꺼낸 값을 환경 변수 등에 넣기
+
+// ✅ 좋은 예: 이름으로 참조하고 읽기 권한만 준다. 값은 실행 중에 Lambda가 읽는다.
+const slackToken = secretsmanager.Secret.fromSecretNameV2(
   this, 'SlackToken', '/slack/bot-token'
-).secretValue.unsafeUnwrap();
+);
+slackToken.grantRead(slackFunction);
 ```
 
 ### 2. 환경 변수 사용
@@ -49,10 +52,9 @@ SLACK_BOT_TOKEN=${SLACK_BOT_TOKEN}
 SLACK_SIGNING_SECRET=${SLACK_SIGNING_SECRET}
 ```
 
-### 3. CDK Context 사용
-```bash
-cdk deploy --context slackBotToken=xxx --context slackSigningSecret=yyy
-```
+### 3. CDK Context에 비밀 값을 넣지 않기
+`--context`로 넘긴 값은 합성된 템플릿(`cdk.out/`, CloudFormation)과 셸 기록에 평문으로 남을 수 있습니다.
+시크릿은 CDK 밖에서 먼저 만들고 스택은 이름만 참조합니다. 방법은 [Bedrock 배포 문서](../Bedrock/README.md#2-slack-시크릿-준비)를 참고하세요.
 
 ### 4. Terraform 변수 사용
 ```hcl

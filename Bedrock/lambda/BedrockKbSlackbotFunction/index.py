@@ -166,42 +166,28 @@ def mark_event_as_processed(event_id):
         logging.error(f"이벤트 표시 오류: {str(e)}")
         return False
 
-# Get params from SSM
-def get_parameter(parameter_name):
-    ssm = boto3.client('ssm')
+# Read a Slack credential from Secrets Manager
+def get_secret(secret_name):
     try:
-        response = ssm.get_parameter(
-            Name=parameter_name,
-            WithDecryption=True
-        )
-        # Parse the JSON string from the parameter
-        parameter_value = response['Parameter']['Value']
-        
-        #Remove the JSON structure and extract just the value
-        try:
-            json_value = json.loads(parameter_value)
-            # Get the first value from the dictionary
-            value = next(iter(json_value.values()))
-            return value
-        except (json.JSONDecodeError, StopIteration):
-            # If parsing fails or dictionary is empty, return the raw value
-            return parameter_value
-            
+        response = boto3.client('secretsmanager').get_secret_value(SecretId=secret_name)
+        secret_value = response['SecretString']
     except Exception as e:
-        # SECURITY: Do not log parameter names or error details that might contain sensitive information
-        # Only log generic error message without exposing parameter names or values
+        # SECURITY: log only the error type, never the secret name or value
         error_type = type(e).__name__
-        logging.error(f"Error retrieving parameter from SSM: {error_type}")
-        # Re-raise with sanitized error message
-        raise Exception(f"Failed to retrieve parameter from SSM: {error_type}") from e
+        logging.error(f"Error retrieving secret: {error_type}")
+        raise Exception(f"Failed to retrieve secret: {error_type}") from e
 
-# Get parameter names from environment variables
-bot_token_parameter = os.environ['SLACK_BOT_TOKEN_PARAMETER']
-signing_secret_parameter = os.environ['SLACK_SIGNING_SECRET_PARAMETER']
+    # Accept {"token": "..."} / {"secret": "..."} as well as a raw string
+    try:
+        parsed = json.loads(secret_value)
+    except json.JSONDecodeError:
+        return secret_value
+    if isinstance(parsed, dict) and parsed:
+        return next(iter(parsed.values()))
+    return secret_value
 
-# Retrieve the parameters
-bot_token = get_parameter(bot_token_parameter)
-signing_secret = get_parameter(signing_secret_parameter)
+bot_token = get_secret(os.environ['SLACK_BOT_TOKEN_SECRET_NAME'])
+signing_secret = get_secret(os.environ['SLACK_SIGNING_SECRET_NAME'])
 
 # Initialize Slack app
 app = App(
