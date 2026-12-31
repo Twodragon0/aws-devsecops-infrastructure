@@ -105,3 +105,12 @@ test('the duration alarm threshold is below the function timeout', () => {
   }));
   expect(alarm.Properties.Threshold).toBeLessThan(slackbot.Properties.Timeout * 1000);
 });
+
+test('Slack secrets survive removal from the stack', () => {
+  const secrets = Object.values(template.findResources('AWS::SecretsManager::Secret'));
+  expect(secrets.map((s) => s.Properties.Name).sort()).toEqual(['/slack/bot-token', '/slack/signing-secret']);
+  for (const s of secrets) {
+    expect(s.DeletionPolicy).toBe('Retain');
+    expect(s.UpdateReplacePolicy).toBe('Retain');
+  }
+});

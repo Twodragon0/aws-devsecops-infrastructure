@@ -105,6 +105,7 @@ export class AmazonBedrockKnowledgebaseSlackbotStack extends cdk.Stack {
     const slackBotTokenSecret = new secretsmanager.Secret(this, 'SlackBotTokenSecret', {
       secretName: '/slack/bot-token',
       description: 'Slack Bot User OAuth Token',
+      removalPolicy: cdk.RemovalPolicy.RETAIN, // 스택에서 빼도 운영 중인 값이 지워지지 않게 한다
       secretStringValue: cdk.SecretValue.unsafePlainText(JSON.stringify({
         token: slackBotToken
       }))
@@ -113,6 +114,7 @@ export class AmazonBedrockKnowledgebaseSlackbotStack extends cdk.Stack {
     const slackBotSigningSecret = new secretsmanager.Secret(this, 'SlackBotSigningSecret', {
       secretName: '/slack/signing-secret',
       description: 'Slack Signing Secret',
+      removalPolicy: cdk.RemovalPolicy.RETAIN, // 스택에서 빼도 운영 중인 값이 지워지지 않게 한다
       secretStringValue: cdk.SecretValue.unsafePlainText(JSON.stringify({
         secret: slackSigningSecret
       }))
