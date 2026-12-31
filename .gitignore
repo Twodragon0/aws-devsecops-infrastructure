@@ -139,6 +139,8 @@ downloads/
 eggs/
 .eggs/
 lib/
+# CDK 소스 디렉터리라 Python 빌드 산출물 규칙에서 제외한다
+!networking-costs-calculator/backend/lib/
 lib64/
 parts/
 sdist/
