@@ -792,7 +792,11 @@ python -m pytest        # 실제 AWS 호출 없이 botocore Stubber로 실행
 
 ### Lambda 함수로 실행
 
-스크립트를 Lambda 함수로 변환하여 정기적으로 실행할 수 있습니다. `examples/automated-audit.tf`를 참조하세요.
+스크립트를 Lambda 함수로 변환하여 정기적으로 실행할 수 있습니다. 함수 코드, 실행 역할, EventBridge 일정은 직접 구성해야 합니다. `examples/automated-audit.tf`에는 이 구성이 들어 있지 않습니다.
+
+### AWS 감사 서비스 구성 참고
+
+`examples/automated-audit.tf`는 AWS Config, Security Hub, GuardDuty, CloudTrail 구성을 보여 주는 참고용 예제입니다. 필요한 권한과 버킷 정책이 빠져 있어 **그대로 배포할 수 없습니다.** 빠진 항목은 파일 상단의 주의 사항을 확인하세요.
 
 ## 결론
 
