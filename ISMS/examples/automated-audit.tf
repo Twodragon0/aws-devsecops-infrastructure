@@ -1,5 +1,12 @@
 # ISMS-P 자동화 감사 모듈
-# DevSecOps 모범 사례: 자동화된 컴플라이언스 체크, 보안 감사, 비용 모니터링
+# AWS Config, Security Hub, GuardDuty, CloudTrail 리소스 구성을 보여 주는 참고용 예제
+#
+# 주의: 그대로 배포할 수 없다. 배포하려면 아래를 먼저 추가하고 확인한다.
+# - Config 역할의 권한(구성 조회, S3 쓰기, KMS 사용)과 기록 시작(aws_config_configuration_recorder_status)
+# - CloudTrail 버킷 정책과 CloudTrail용 KMS 키 정책
+# - 계정에 이미 있는 설정과의 충돌: 고객 관리형 Config recorder와 delivery channel은 계정·리전마다 하나이고,
+#   Security Hub와 GuardDuty도 계정·리전별로 켠다(Control Tower나 Organizations가 이미 관리할 수 있다)
+# - 권장: 두 버킷의 퍼블릭 액세스 차단을 Terraform으로 명시(새 버킷은 기본으로 차단된다)
 
 terraform {
   required_version = ">= 1.0"
@@ -27,7 +34,6 @@ resource "aws_config_delivery_channel" "main" {
   name           = "${var.project_name}-config-delivery"
   s3_bucket_name = aws_s3_bucket.config.bucket
   s3_key_prefix  = "config"
-  sns_topic_arn  = aws_sns_topic.config.arn
 
   depends_on = [aws_config_configuration_recorder.main]
 }
