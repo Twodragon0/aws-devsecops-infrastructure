@@ -1,0 +1,53 @@
+name: Bedrock Build
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'Bedrock/**'
+      - '.github/workflows/bedrock-build.yml'
+  pull_request:
+    paths:
+      - 'Bedrock/**'
+      - '.github/workflows/bedrock-build.yml'
+  workflow_dispatch:
+
+# 기본 권한은 0에서 시작하고, 각 작업이 필요한 권한만 선언한다.
+permissions: {}
+
+concurrency:
+  group: bedrock-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Install, build and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: Bedrock
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      # CodeQL 워크플로는 설치·빌드 실패를, 보안 스캔은 설치 실패를 무시한다. 여기서는 실패를 그대로 드러낸다.
+      - name: Install
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Build
+        run: npm run build
+
+      - name: Test
+        run: npm test -- --ci

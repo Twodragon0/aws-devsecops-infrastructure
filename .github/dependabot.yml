@@ -24,6 +24,9 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@cdklabs/generative-ai-cdk-constructs"
         update-types: ["version-update:semver-major"]
+      # ts-jest 29는 TypeScript 7 미만만 지원한다. ts-jest가 7을 지원하면 제거한다.
+      - dependency-name: "typescript"
+        versions: [">=7"]
 
   - package-ecosystem: "npm"
     directory: "/networking-costs-calculator/backend"
@@ -40,6 +43,10 @@ updates:
     commit-message:
       prefix: "chore"
       include: "scope"
+    ignore:
+      # ts-jest 29는 TypeScript 7 미만만 지원한다. ts-jest가 7을 지원하면 제거한다.
+      - dependency-name: "typescript"
+        versions: [">=7"]
 
   - package-ecosystem: "npm"
     directory: "/networking-costs-calculator/frontend"
