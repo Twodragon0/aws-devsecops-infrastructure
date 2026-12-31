@@ -51,3 +51,7 @@ jobs:
 
       - name: Test
         run: npm test -- --ci
+
+      # cdk-nag 오류가 있으면 실패한다. AWS 자격 증명 없이 합성만 한다.
+      - name: Synthesize
+        run: npx cdk synth --quiet --no-notices

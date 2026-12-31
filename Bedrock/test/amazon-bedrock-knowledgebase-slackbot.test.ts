@@ -1,12 +1,15 @@
 import * as cdk from 'aws-cdk-lib';
 import { Match, Template } from 'aws-cdk-lib/assertions';
+import { readFileSync } from 'fs';
+import { join } from 'path';
 import { AmazonBedrockKnowledgebaseSlackbotStack } from '../lib/amazon-bedrock-knowledgebase-slackbot-stack';
 
+const cdkConfig = JSON.parse(readFileSync(join(__dirname, '../cdk.json'), 'utf8'));
 let template: Template;
 
 beforeAll(() => {
-  // 번들링(pip, Docker) 없이 템플릿만 합성한다.
-  const app = new cdk.App({ context: { 'aws:cdk:bundling-stacks': [] } });
+  // 배포와 같은 기능 플래그를 쓰되, 번들링(pip, Docker) 없이 템플릿만 합성한다.
+  const app = new cdk.App({ context: { ...cdkConfig.context, 'aws:cdk:bundling-stacks': [] } });
   // cdk-nag 예외 경로에 스택 이름이 고정되어 있어 bin/과 같은 이름을 쓴다.
   template = Template.fromStack(
     new AmazonBedrockKnowledgebaseSlackbotStack(app, 'AmazonBedrockKnowledgebaseSlackbotStack'));
@@ -117,12 +120,24 @@ test('only the Slack function role reads secrets, limited to the two Slack secre
   const reads = Object.values(template.findResources('AWS::IAM::Policy')).flatMap((p) =>
     p.Properties.PolicyDocument.Statement
       .filter((s: any) => [s.Action].flat().some((a: string) => a.startsWith('secretsmanager:')))
-      .map((s: any) => ({ roles: p.Properties.Roles, actions: [s.Action].flat().sort(), resource: JSON.stringify(s.Resource) })));
-  expect(reads).toHaveLength(2);
+      .map((s: any) => ({ roles: p.Properties.Roles, actions: [s.Action].flat().sort(), resources: [s.Resource].flat() })));
+  expect(reads.length).toBeGreaterThan(0);
   for (const r of reads) {
     expect(r.roles).toEqual([{ Ref: role }]);
     expect(r.actions).toEqual(['secretsmanager:DescribeSecret', 'secretsmanager:GetSecretValue']);
   }
-  expect(reads.map((r) => r.resource.match(/:secret:([^"]+)/)?.[1]).sort())
+  expect(reads.flatMap((r) => r.resources).map((x) => JSON.stringify(x).match(/:secret:([^"]+)/)?.[1]).sort())
     .toEqual(['/slack/bot-token-??????', '/slack/signing-secret-??????']);
+});
+
+test('the alarm topic requires TLS and still lets CloudWatch alarms publish', () => {
+  template.hasResourceProperties('AWS::SNS::TopicPolicy', {
+    PolicyDocument: { Statement: Match.arrayWith([
+      Match.objectLike({ Effect: 'Deny', Action: 'sns:Publish', Condition: { Bool: { 'aws:SecureTransport': 'false' } } }),
+      Match.objectLike({
+        Effect: 'Allow', Action: 'sns:Publish', Principal: { Service: 'cloudwatch.amazonaws.com' },
+        Condition: { StringEquals: { 'aws:SourceAccount': { Ref: 'AWS::AccountId' } } },
+      }),
+    ]) },
+  });
 });
