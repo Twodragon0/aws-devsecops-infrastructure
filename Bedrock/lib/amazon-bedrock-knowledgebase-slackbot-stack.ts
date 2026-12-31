@@ -607,6 +607,20 @@ export class AmazonBedrockKnowledgebaseSlackbotStack extends cdk.Stack {
       sendToCloudWatchLogs: true,
       cloudWatchLogsRetention: logs.RetentionDays.ONE_MONTH
     });
+
+    // Trail이 만든 버킷을 그대로 두고 설정만 추가한다. 새 버킷으로 바꾸면 기존 배포의 로그가 나뉜다.
+    const trailBucket = trail.node.findChild('S3').node.defaultChild as s3.CfnBucket;
+    trailBucket.publicAccessBlockConfiguration = {
+      blockPublicAcls: true,
+      blockPublicPolicy: true,
+      ignorePublicAcls: true,
+      restrictPublicBuckets: true
+    };
+    trailBucket.bucketEncryption = {
+      serverSideEncryptionConfiguration: [
+        { serverSideEncryptionByDefault: { sseAlgorithm: 'AES256' } }
+      ]
+    };
     
     // CloudTrail 태깅
     cdk.Tags.of(trail).add('Name', 'bedrock-slackbot-trail');
@@ -710,7 +724,7 @@ export class AmazonBedrockKnowledgebaseSlackbotStack extends cdk.Stack {
       deployOptions: {
         stageName: 'prod',
         loggingLevel: apigateway.MethodLoggingLevel.INFO,
-        dataTraceEnabled: true,
+        dataTraceEnabled: false, // 요청·응답 본문(Slack 메시지)을 로그에 남기지 않는다
         metricsEnabled: true,
         tracingEnabled: true,
         accessLogDestination: new apigateway.LogGroupLogDestination(apiGatewayLogGroup),
@@ -892,9 +906,9 @@ export class AmazonBedrockKnowledgebaseSlackbotStack extends cdk.Stack {
         statistic: 'Average',
         period: cdk.Duration.minutes(1)
       }),
-      threshold: 300000, // 5분 (밀리초)
+      threshold: 240000, // 4분 (밀리초). 제한 시간인 5분보다 낮아야 알람이 울린다
       alarmName: 'bedrock-slackbot-lambda-duration',
-      alarmDescription: 'Alert when Lambda function duration exceeds 5 minutes (cost optimization)',
+      alarmDescription: 'Alert when Lambda function duration exceeds 4 minutes, close to its 5 minute timeout',
       treatMissingData: cloudwatch.TreatMissingData.NOT_BREACHING,
       comparisonOperator: cloudwatch.ComparisonOperator.GREATER_THAN_THRESHOLD,
       datapointsToAlarm: 2,
