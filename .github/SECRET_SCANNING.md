@@ -98,13 +98,14 @@ cat .gitignore
 
 GitHub의 Secret Scanning 기능이 활성화되어 있으면 자동으로 감지됩니다.
 
-CI/CD 파이프라인에서도 검사:
-```yaml
-- name: Secret Scanning
-  uses: trufflesecurity/trufflehog@main
-  with:
-    path: ./
-```
+`.github/workflows/secret-scanning.yml`은 `main`과 `master` 대상 PR과 push의 새 커밋을 검사하고, 아래 경우 실패합니다.
+
+- **Gitleaks**: 시크릿 형식과 일치하는 값을 찾음
+- **TruffleHog**: 실제로 유효한 시크릿을 찾았거나 검사 중 오류가 남
+
+실패하면 해당 값을 먼저 폐기하고 새 값으로 바꾸세요. 뒤 커밋에서 지워도 앞 커밋에 남아 있으면 계속 실패합니다. 오탐이 확실하면 Gitleaks 로그의 `Fingerprint` 값을 `.gitleaksignore`에 추가합니다.
+
+매주 화요일에는 Gitleaks가 전체 기록을 검사합니다. 과거에 추가된 항목이 있어 시크릿을 찾아도 실패로 표시하지 않으므로 결과는 실행 로그에서 확인합니다. 검사 자체가 오류로 끝나면 실패합니다.
 
 ## 참고 자료
 
