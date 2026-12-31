@@ -775,6 +775,13 @@ export class AmazonBedrockKnowledgebaseSlackbotStack extends cdk.Stack {
       ]
     );
 
+    NagSuppressions.addResourceSuppressions([createIndexFunction, bedrockKbSlackbotFunction], [
+      { id: 'AwsSolutions-L1', reason: 'Python 3.12 is a supported Lambda runtime; upgrades are tested separately' }
+    ]);
+    NagSuppressions.addResourceSuppressions(trailBucket, [
+      { id: 'AwsSolutions-S1', reason: 'CloudTrail log bucket of a sample stack; a separate access log bucket is not justified' }
+    ]);
+
     // DynamoDB 테이블 접근 권한 추가
     eventTrackingTable.grantReadWriteData(bedrockKbSlackbotFunction);
     
@@ -823,8 +830,16 @@ export class AmazonBedrockKnowledgebaseSlackbotStack extends cdk.Stack {
     // DevOps: SNS 토픽 생성 (알람용)
     const alarmTopic = new sns.Topic(this, 'BedrockSlackbotAlarmTopic', {
       topicName: 'bedrock-slackbot-alarms',
-      displayName: 'Bedrock Slackbot Alarms'
+      displayName: 'Bedrock Slackbot Alarms',
+      enforceSSL: true
     });
+    // 토픽 정책을 붙이면 기본 정책이 사라지므로 CloudWatch 알람의 발행 권한을 직접 준다.
+    alarmTopic.addToResourcePolicy(new PolicyStatement({
+      principals: [new iam.ServicePrincipal('cloudwatch.amazonaws.com')],
+      actions: ['sns:Publish'],
+      resources: [alarmTopic.topicArn],
+      conditions: { StringEquals: { 'aws:SourceAccount': this.account } }
+    }));
     
     // DevOps: Lambda 에러 알람
     const lambdaErrorAlarm = new cloudwatch.Alarm(this, 'LambdaErrorAlarm', {
