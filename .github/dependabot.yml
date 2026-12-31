@@ -27,6 +27,9 @@ updates:
       # ts-jest 29는 TypeScript 7 미만만 지원한다. ts-jest가 7을 지원하면 제거한다.
       - dependency-name: "typescript"
         versions: [">=7"]
+      # Bedrock Build 워크플로의 Node.js 22에 맞춘 상한이다. 그 버전을 올릴 때 함께 바꾼다.
+      - dependency-name: "@types/node"
+        versions: [">=23"]
 
   - package-ecosystem: "npm"
     directory: "/networking-costs-calculator/backend"
@@ -47,6 +50,9 @@ updates:
       # ts-jest 29는 TypeScript 7 미만만 지원한다. ts-jest가 7을 지원하면 제거한다.
       - dependency-name: "typescript"
         versions: [">=7"]
+      # Bedrock Build 워크플로의 Node.js 22에 맞춘 상한이다. 그 버전을 올릴 때 함께 바꾼다.
+      - dependency-name: "@types/node"
+        versions: [">=23"]
 
   - package-ecosystem: "npm"
     directory: "/networking-costs-calculator/frontend"
