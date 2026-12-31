@@ -1,0 +1,62 @@
+name: Networking Calculator Build
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'networking-costs-calculator/backend/**'
+      - '.github/workflows/networking-calculator-build.yml'
+  pull_request:
+    paths:
+      - 'networking-costs-calculator/backend/**'
+      - '.github/workflows/networking-calculator-build.yml'
+  workflow_dispatch:
+
+# 기본 권한은 0에서 시작하고, 각 작업이 필요한 권한만 선언한다.
+permissions: {}
+
+concurrency:
+  group: networking-calculator-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build and test backend
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        working-directory: networking-costs-calculator/backend
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: '22'
+          package-manager-cache: false
+
+      # 표준 라이브러리만 쓴다. boto3는 테스트가 가짜 모듈로 바꾼다.
+      - name: Test Lambda functions
+        run: python3 -B -m unittest discover -s test/lambda -v
+
+      - name: Install
+        run: npm ci --ignore-scripts --no-audit --no-fund
+
+      - name: Test stacks
+        run: npm test -- --ci
+
+      - name: Build
+        run: npm run build
+
+      # FrontendStack은 화면 빌드 폴더가 있어야 합성된다. 여기서는 빈 폴더로 합성만 확인한다.
+      - name: Synthesize
+        run: |
+          mkdir -p ../frontend/build
+          npx cdk synth --quiet --no-notices
