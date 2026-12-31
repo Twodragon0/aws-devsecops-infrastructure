@@ -34,7 +34,6 @@ import * as cr from 'aws-cdk-lib/custom-resources';
 import * as logs from 'aws-cdk-lib/aws-logs';
 import { NagSuppressions } from 'cdk-nag';
 import * as secretsmanager from 'aws-cdk-lib/aws-secretsmanager';
-import * as ssm from 'aws-cdk-lib/aws-ssm';
 import * as dynamodb from 'aws-cdk-lib/aws-dynamodb';
 import * as kms from 'aws-cdk-lib/aws-kms';
 import * as cloudwatch from 'aws-cdk-lib/aws-cloudwatch';
@@ -92,48 +91,9 @@ export class AmazonBedrockKnowledgebaseSlackbotStack extends cdk.Stack {
       cdk.Tags.of(encryptionKey).add(key, value);
     });
 
-    // Get secrets from context or use default values for development
-    const slackBotToken = this.node.tryGetContext('slackBotToken') || 'dummy-token-for-development';
-    const slackSigningSecret = this.node.tryGetContext('slackSigningSecret') || 'dummy-secret-for-development';
-    
-    // Log warning if using default values
-    if (slackBotToken === 'dummy-token-for-development' || slackSigningSecret === 'dummy-secret-for-development') {
-      console.warn('WARNING: Using dummy values for Slack tokens. For production use, provide real tokens with --context slackBotToken=xxx --context slackSigningSecret=yyy');
-    }
-
-    // Create secrets in Secrets Manager
-    const slackBotTokenSecret = new secretsmanager.Secret(this, 'SlackBotTokenSecret', {
-      secretName: '/slack/bot-token',
-      description: 'Slack Bot User OAuth Token',
-      removalPolicy: cdk.RemovalPolicy.RETAIN, // 스택에서 빼도 운영 중인 값이 지워지지 않게 한다
-      secretStringValue: cdk.SecretValue.unsafePlainText(JSON.stringify({
-        token: slackBotToken
-      }))
-    });
-
-    const slackBotSigningSecret = new secretsmanager.Secret(this, 'SlackBotSigningSecret', {
-      secretName: '/slack/signing-secret',
-      description: 'Slack Signing Secret',
-      removalPolicy: cdk.RemovalPolicy.RETAIN, // 스택에서 빼도 운영 중인 값이 지워지지 않게 한다
-      secretStringValue: cdk.SecretValue.unsafePlainText(JSON.stringify({
-        secret: slackSigningSecret
-      }))
-    });
-
-    // Create SSM parameters that reference the secrets
-    const botTokenParameter = new ssm.StringParameter(this, 'SlackBotTokenParameter', {
-      parameterName: '/slack/bot-token/parameter',
-      stringValue: `{{resolve:secretsmanager:${slackBotTokenSecret.secretName}}}`,
-      description: 'Reference to Slack Bot Token in Secrets Manager',
-      tier: ssm.ParameterTier.STANDARD
-    });
-
-    const signingSecretParameter = new ssm.StringParameter(this, 'SlackSigningSecretParameter', {
-      parameterName: '/slack/signing-secret/parameter',
-      stringValue: `{{resolve:secretsmanager:${slackBotSigningSecret.secretName}}}`,
-      description: 'Reference to Slack Signing Secret in Secrets Manager',
-      tier: ssm.ParameterTier.STANDARD
-    });
+    // Slack 시크릿은 스택 밖에서 만들고 이름으로만 참조한다. 값이 템플릿이나 context에 남지 않는다.
+    const slackBotTokenSecret = secretsmanager.Secret.fromSecretNameV2(this, 'SlackBotTokenSecret', '/slack/bot-token');
+    const slackBotSigningSecret = secretsmanager.Secret.fromSecretNameV2(this, 'SlackBotSigningSecret', '/slack/signing-secret');
 
     // define an s3 bucket with FinOps optimization
     const s3Bucket = new s3.Bucket(this, 'kb-bucket', {
@@ -573,12 +533,6 @@ export class AmazonBedrockKnowledgebaseSlackbotStack extends cdk.Stack {
     lambdaBedrockAdditionalModelPolicy.addResources("*")
     lambdaBedrockAdditionalModelPolicy.addCondition("StringEquals", {"aws:ResourceAccount": this.account})
 
-    // Create an IAM policy to allow the lambda to call SSM
-    const lambdaSSMPolicy = new PolicyStatement();
-    lambdaSSMPolicy.addActions("ssm:GetParameter");
-    lambdaSSMPolicy.addResources(`arn:aws:ssm:${cdk.Stack.of(this).region}:${cdk.Stack.of(this).account}:parameter${botTokenParameter.parameterName}`);
-    lambdaSSMPolicy.addResources(`arn:aws:ssm:${cdk.Stack.of(this).region}:${cdk.Stack.of(this).account}:parameter${signingSecretParameter.parameterName}`);
-    
     const lambdaReinvokePolicy = new PolicyStatement();
     lambdaReinvokePolicy.addActions("lambda:InvokeFunction");
     lambdaReinvokePolicy.addResources(`arn:aws:lambda:${cdk.Stack.of(this).region}:${cdk.Stack.of(this).account}:function:AmazonBedrock*`);
@@ -639,8 +593,8 @@ export class AmazonBedrockKnowledgebaseSlackbotStack extends cdk.Stack {
         "RAG_MODEL_ID": RAG_MODEL_ID,
         "SLACK_SLASH_COMMAND": SLACK_SLASH_COMMAND,
         "KNOWLEDGEBASE_ID": bedrockkb.attrKnowledgeBaseId,
-        "SLACK_BOT_TOKEN_PARAMETER": botTokenParameter.parameterName,
-        "SLACK_SIGNING_SECRET_PARAMETER": signingSecretParameter.parameterName,
+        "SLACK_BOT_TOKEN_SECRET_NAME": slackBotTokenSecret.secretName,
+        "SLACK_SIGNING_SECRET_NAME": slackBotSigningSecret.secretName,
         "GUARD_RAIL_ID": GUARD_RAIL_ID,
         "GUARD_RAIL_VERSION": GUARD_RAIL_VERSION,
         "EVENT_TRACKING_TABLE": eventTrackingTable.tableName,
@@ -700,7 +654,6 @@ export class AmazonBedrockKnowledgebaseSlackbotStack extends cdk.Stack {
     bedrockKbSlackbotFunction.addToRolePolicy(lambdaBedrockAdditionalModelPolicy)  // Add additional permissions only
     bedrockKbSlackbotFunction.addToRolePolicy(lambdaReinvokePolicy)
     bedrockKbSlackbotFunction.addToRolePolicy(lambdaGRinvokePolicy)
-    bedrockKbSlackbotFunction.addToRolePolicy(lambdaSSMPolicy)
 
     // Create an IAM role for API Gateway CloudWatch Logs
     const apiGatewayLogsRole = new iam.Role(this, 'ApiGatewayLogsRole', {
@@ -775,19 +728,6 @@ export class AmazonBedrockKnowledgebaseSlackbotStack extends cdk.Stack {
       [
         { id: 'AwsSolutions-IAM5', reason: 'IAM policy ARN limits actions to the AWS Account and AWS Service with conditions' },
         { id: 'AwsSolutions-IAM4', reason: 'IAM managed policies used for sample/demo code' }
-      ]
-    );
-
-    // CDK NAG Suppression Rules - Secrets Manager
-    //============================================
-    NagSuppressions.addResourceSuppressionsByPath(
-      this,
-      [
-        '/AmazonBedrockKnowledgebaseSlackbotStack/SlackBotTokenSecret/Resource',
-        '/AmazonBedrockKnowledgebaseSlackbotStack/SlackBotSigningSecret/Resource',
-      ],
-      [
-        { id: 'AwsSolutions-SMG4', reason: 'Secret rotation is not possible in this case' },
       ]
     );
 
