@@ -1,0 +1,12 @@
+[extend]
+useDefault = true
+
+# 기본 규칙은 SecretString 안에 JSON으로 넣거나 CDK 함수에 인자로 넘긴 Slack 서명 시크릿을 놓친다.
+# 서명 시크릿에는 고유한 접두사가 없어, "secret" 뒤 약 40자 안에서 시작하는 32자리 16진수를 찾는다. 줄이 바뀌어도 찾는다.
+[[rules]]
+id = "slack-signing-secret"
+description = "Slack signing secret: 32 hex characters near the word secret"
+regex = '''(?is)secret.{0,40}?[^0-9a-z]([0-9a-f]{32})(?:[^0-9a-z]|$)'''
+secretGroup = 1
+entropy = 3
+keywords = ["secret"]
