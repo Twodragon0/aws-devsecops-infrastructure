@@ -1,0 +1,63 @@
+name: EC2 Monitor Lambda
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - 'EC2/terraform/modules/lambda/**'
+      - 'EC2/terraform/tests/**'
+      - 'EC2/terraform/build_lambda.sh'
+      - '.github/workflows/ec2-monitor-lambda.yml'
+  pull_request:
+    paths:
+      - 'EC2/terraform/modules/lambda/**'
+      - 'EC2/terraform/tests/**'
+      - 'EC2/terraform/build_lambda.sh'
+      - '.github/workflows/ec2-monitor-lambda.yml'
+  workflow_dispatch:
+
+# 기본 권한은 0에서 시작하고, 각 작업이 필요한 권한만 선언한다.
+permissions: {}
+
+concurrency:
+  group: ec2-monitor-lambda-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test handler with deployed layer
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    defaults:
+      run:
+        shell: bash # pipefail을 켠다
+    env:
+      IMAGE: public.ecr.aws/lambda/python:3.12@sha256:f229f304f82f5016fe26e4714d05b6a8196e0c6c61b463112841a5e3c3647163
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # 배포되는 것은 zip이므로, 아래에서 시험하는 소스와 내용이 같아야 한다.
+      - name: Check handler package
+        working-directory: EC2/terraform/modules/lambda
+        run: |
+          [ "$(unzip -Z1 aws_monitor.zip)" = "aws_monitor.py" ]
+          unzip -p aws_monitor.zip aws_monitor.py | cmp - aws_monitor.py
+
+      # 빌드 스크립트의 이미지만 바뀌고 여기가 그대로면 실패한다. zip을 어떤 이미지로 만들었는지는 확인하지 않는다.
+      - name: Check build image
+        run: grep -qE "^[[:space:]]*${IMAGE//./\\.} " EC2/terraform/build_lambda.sh
+
+      # Lambda처럼 레이어를 /opt에 풀고 /opt/python에서 패키지를 읽는다. 테스트는 AWS에 접속하지 않는다.
+      - name: Test handler
+        run: |
+          unzip -q EC2/terraform/modules/lambda/lambda_layer.zip -d "$RUNNER_TEMP/layer"
+          docker run --rm --network none --entrypoint python \
+            -v "$RUNNER_TEMP/layer:/opt:ro" -v "$PWD/EC2/terraform:/src:ro" \
+            -e PYTHONPATH=/opt/python -e PYTHONDONTWRITEBYTECODE=1 \
+            "$IMAGE" -m unittest discover -s /src/tests -v
