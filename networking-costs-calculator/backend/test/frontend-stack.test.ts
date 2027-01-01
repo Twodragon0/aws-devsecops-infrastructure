@@ -48,11 +48,10 @@ describe('FrontendStack', () => {
     ]);
   });
 
-  // 알려진 결함: API 주소 뒤에 세미콜론이 없어 img-src가 default-src의 값으로 붙는다.
-  // 스택을 고치면 img-src를 별도 지시어로 기대하도록 바꾼다.
-  test('알려진 결함: img-src가 default-src에 붙어 있다', () => {
+  test('CSP 지시어가 세미콜론으로 나뉜다', () => {
     expect(contentSecurityPolicy().split(';').map((directive) => directive.trim())).toEqual([
-      `default-src 'self' https://cognito-identity.<AWS::Region>.amazonaws.com ${API_URL} img-src 'self' data:`,
+      `default-src 'self' https://cognito-identity.<AWS::Region>.amazonaws.com ${API_URL}`,
+      "img-src 'self' data:",
       "font-src 'self' data:",
       "script-src 'self'",
       "style-src 'self' 'unsafe-inline'",
