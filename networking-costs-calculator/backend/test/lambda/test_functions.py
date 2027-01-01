@@ -120,20 +120,12 @@ class PricingScraperTest(LambdaTestCase):
             ("plcu_alb", grouped("AWSELB", "Used Application Load Balancer capacity units-hr", "0.05", "Load Balancer-Application")),
             ("plcu_glb", grouped("AWSELB", "Used Gateway Load Balancer capacity units-hr", "0.05", "Load Balancer-Gateway")),
             ("att_vpce", grouped("AmazonVPC", "Hourly charge for VPC Endpoints", "0.05", "VpcEndpoint")),
+            ("att_endp_glb", grouped("AmazonVPC", "Hourly charge for AWS Gateway Load Balancer VPC Endpoint", "0.05", "VpcEndpoint")),
+            ("pergb_glb", grouped("AmazonVPC", "Charge for per GB data processed by AWS Gateway Load Balancer VPC Endpoint", "0.05", "VpcEndpoint")),
         ]
         for price_id, item in cases:
             with self.subTest(price_id):
                 self.assert_price(item, price_id)
-
-    # 알려진 결함: 화면은 att_endp_glb와 pergb_glb를 찾지만 Lambda는 다른 ID로 저장한다.
-    # Lambda를 고치면 아래 기대값을 화면이 찾는 ID로 바꾼다.
-    def test_known_defect_gateway_load_balancer_endpoint_ids(self):
-        for price_id, description in (
-            ("att_endpendp_glb", "Hourly charge for AWS Gateway Load Balancer VPC Endpoint"),
-            ("pergbendp_glb", "Charge for per GB data processed by AWS Gateway Load Balancer VPC Endpoint"),
-        ):
-            with self.subTest(price_id):
-                self.assert_price(grouped("AmazonVPC", description, "0.05", "VpcEndpoint"), price_id)
 
     @staticmethod
     def vpn_connection(usage_type, price):
@@ -142,17 +134,17 @@ class PricingScraperTest(LambdaTestCase):
             endpointType="IPsec", operation="CreateVpnConnection", usagetype=usage_type, location=REGION,
         )
 
-    def test_site_to_site_vpn_connection_hour(self):
-        self.assert_price(self.vpn_connection("VPN-Usage-Hours:ipsec.1", "0.05"), "vpnh_vpc")
-
-    # 알려진 결함: 규격이 다른 VPN 연결이 모두 vpnh_vpc에 저장되어, 마지막에 온 가격이 표준 연결의 가격을 덮어쓴다.
-    # Lambda를 고치면 기대값을 표준 연결의 0.05로 바꾼다.
-    def test_known_defect_vpn_sizes_overwrite_each_other(self):
-        aws = self.scrape(
-            self.vpn_connection("VPN-Usage-Hours:ipsec.1", "0.05"),
+    def test_only_the_standard_vpn_connection_price_is_stored(self):
+        others = [
             self.vpn_connection("USE1-VPN-large-Usage-Hours:ipsec.1", "0.60"),
-        )
-        self.assertEqual(aws.prices, {f"vpnh_vpc--{REGION}": "0.60"})
+            self.vpn_connection("USE1-VPN-concentrator-site-Usage-Hours:ipsec.1", "0.01"),
+        ]
+        # us-east-1에는 리전 접두사가 없고 다른 리전에는 있다.
+        for usage_type in ("VPN-Usage-Hours:ipsec.1", "APN2-VPN-Usage-Hours:ipsec.1"):
+            standard = self.vpn_connection(usage_type, "0.05")
+            for items in ([standard, *others], [*others, standard]):
+                with self.subTest(usage_type, first=items[0] is standard):
+                    self.assertEqual(self.scrape(*items).prices, {f"vpnh_vpc--{REGION}": "0.05"})
 
     def test_tiered_prices_are_stored_per_tier(self):
         endpoint = product(

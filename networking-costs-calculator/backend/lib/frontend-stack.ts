@@ -26,7 +26,7 @@ export class FrontendStack extends cdk.Stack {
       // Set HTTP security headers
       // Since JavaScript doesn't allow for hyphens in variable names, we use the dict["key"] notation 
       headers['strict-transport-security'] = { value: 'max-age=63072000; includeSubdomains; preload'}; 
-      headers['content-security-policy'] = { value: "default-src 'self' https://cognito-identity.${this.region}.amazonaws.com ${props.apiUrl} img-src 'self' data:;font-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'"}; 
+      headers['content-security-policy'] = { value: "default-src 'self' https://cognito-identity.${this.region}.amazonaws.com ${props.apiUrl}; img-src 'self' data:;font-src 'self' data:; script-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'"};
       headers['x-content-type-options'] = { value: 'nosniff'}; 
       headers['x-frame-options'] = {value: 'DENY'}; 
       headers['x-xss-protection'] = {value: '1; mode=block'}; 

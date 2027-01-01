@@ -190,7 +190,9 @@ def getTgwPrices():
         for price in response['PriceList']:
             try:
                 price_obj = json.loads(price)
-                if price_obj['product']['attributes']['operation'].lower().startswith("createvpnconnection"):
+                attributes = price_obj['product']['attributes']
+                # Large and concentrator-site connections share this operation; keep only the standard connection.
+                if attributes['operation'] == "CreateVpnConnection" and attributes['usagetype'].endswith("VPN-Usage-Hours:ipsec.1"):
                     getOnDemandPrice(price_obj, "vpnh")
                 
             except Exception:
@@ -251,7 +253,7 @@ def getOnDemandPrice(price_obj, code):
         elif "hourly usage by Gateway Load Balancer".lower() in groupDescription.lower():
             attachment_code = code + "_glb"
         elif "AWS Gateway Load Balancer VPC Endpoint".lower() in groupDescription.lower():
-            attachment_code = code + "endp_glb"
+            attachment_code = code + "_glb"
         elif "Hourly charge for VPC Endpoints".lower() in groupDescription.lower():
             attachment_code = code +'_vpce'
         price_id = attachment_code + "--" + price_obj['product']['attributes']['location']
