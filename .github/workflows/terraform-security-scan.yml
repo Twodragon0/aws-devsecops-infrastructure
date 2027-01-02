@@ -12,6 +12,7 @@ on:
     paths:
       - '**/*.tf'
       - '**/*.tfvars'
+      - '.github/workflows/terraform-security-scan.yml'
   schedule:
     # Run weekly on Wednesday at 5:00 UTC
     - cron: '0 5 * * 3'
@@ -35,33 +36,30 @@ jobs:
 
       - name: Run TFSec
         uses: aquasecurity/tfsec-action@b466648d6e39e7c75324f25d83891162a721f2d6 # v1.0.3
-        continue-on-error: true
-        id: tfsec
         timeout-minutes: 15
         with:
+          version: v1.28.14
+          format: sarif
+          # --force-all-dirs가 없으면 EKS 디렉터리만 검사한다.
+          additional_args: --force-all-dirs --out tfsec.sarif
           soft_fail: true
-          sarif_upload: false
-          output_format: sarif
-          output_file_path: tfsec.sarif
-          working_directory: .
+          github_token: ${{ github.token }}
 
-      - name: Check if TFSec SARIF file exists
-        id: check_tfsec_file
+      # SARIF 파일이 없거나 형식이 틀리면 검사하지 못한 것으로 보고 실패한다. 지적 건수로는 실패하지 않는다.
+      - name: Check TFSec report
         run: |
-          if [ -f "tfsec.sarif" ]; then
-            echo "exists=true" >> $GITHUB_OUTPUT
-          else
-            echo "exists=false" >> $GITHUB_OUTPUT
-            echo "TFSec SARIF file not found, skipping upload"
+          if ! jq -e '(.runs | length > 0) and all(.runs[]; (.results | type) == "array" and (.tool.driver.name | type) == "string")' tfsec.sarif > /dev/null; then
+            echo "::error::TFSec did not produce a valid SARIF report"
+            exit 1
           fi
+          jq -r '[.runs[].results[]] | "TFSec: \(length) findings (error \(map(select(.level == "error")) | length), warning \(map(select(.level == "warning")) | length), note \(map(select(.level == "note")) | length))"' tfsec.sarif | tee -a "$GITHUB_STEP_SUMMARY"
+          jq -r '.runs[].results[] | "\(.level)\t\(.ruleId)\t\(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine)"' tfsec.sarif | sort
 
       - name: Upload TFSec results
         uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
-        if: always() && steps.check_tfsec_file.outputs.exists == 'true'
-        continue-on-error: true
         with:
           sarif_file: tfsec.sarif
-          wait-for-processing: false
+          category: tfsec
 
   checkov-scan:
     name: Checkov Security Scan
@@ -76,30 +74,26 @@ jobs:
         with:
           submodules: false
 
+      # 이 버전은 결과를 항상 results.sarif에 쓴다.
       - name: Run Checkov
         uses: bridgecrewio/checkov-action@99bb2caf247dfd9f03cf984373bc6043d4e32ebf # v12.1347.0
-        continue-on-error: true
         with:
           framework: terraform
           soft_fail: true
           output_format: sarif
-          output_file_path: checkov.sarif
 
-      - name: Check if Checkov SARIF file exists
-        id: check_checkov_file
+      # SARIF 파일이 없거나 형식이 틀리면 검사하지 못한 것으로 보고 실패한다. 지적 건수로는 실패하지 않는다.
+      - name: Check Checkov report
         run: |
-          if [ -f "checkov.sarif" ]; then
-            echo "exists=true" >> $GITHUB_OUTPUT
-          else
-            echo "exists=false" >> $GITHUB_OUTPUT
-            echo "Checkov SARIF file not found, skipping upload"
+          if ! jq -e '(.runs | length > 0) and all(.runs[]; (.results | type) == "array" and (.tool.driver.name | type) == "string")' results.sarif > /dev/null; then
+            echo "::error::Checkov did not produce a valid SARIF report"
+            exit 1
           fi
+          jq -r '[.runs[].results[]] | "Checkov: \(length) findings (error \(map(select(.level == "error")) | length), warning \(map(select(.level == "warning")) | length), note \(map(select(.level == "note")) | length))"' results.sarif | tee -a "$GITHUB_STEP_SUMMARY"
+          jq -r '.runs[].results[] | "\(.level)\t\(.ruleId)\t\(.locations[0].physicalLocation.artifactLocation.uri):\(.locations[0].physicalLocation.region.startLine)"' results.sarif | sort
 
       - name: Upload Checkov results
         uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
-        if: always() && steps.check_checkov_file.outputs.exists == 'true'
-        continue-on-error: true
         with:
-          sarif_file: checkov.sarif
-          wait-for-processing: false
-
+          sarif_file: results.sarif
+          category: checkov
