@@ -74,6 +74,10 @@ export default class Calc extends React.Component {
     }
 
     regionChange = () => {
+        if (this.popsFailed) {
+            this.loadDistinctPops();
+            return;
+        }
         this.processPops(this.state.pops);
     }
 
@@ -102,13 +106,27 @@ export default class Calc extends React.Component {
         }
     }
 
+    directConnectFailed = () => {
+        // drop its transfers too, otherwise they keep the previous location's price
+        const transfers = this.props.parentState.transfers.filter((t) => t.source !== 'Direct Connect');
+        this.setState((state) => ({
+            transfers,
+            currentSource: state.currentSource === 'Direct Connect' ? '' : state.currentSource
+        }));
+        this.props.directConnectUnavailable(transfers);
+    }
+
     loadDistinctPops = () => {
+        this.popsFailed = false;
         graphqlClient.graphql({
             query: queries.distinctPops,
             }).then( (data) => {
                 //console.log(data);
                 this.setState( {pops: data.data.distinctPops})
                 this.processPops(data.data.distinctPops);
+            }, () => {
+                this.popsFailed = true;
+                this.directConnectFailed();
             });
     }
 
@@ -598,11 +616,17 @@ export default class Calc extends React.Component {
         
         //console.log("dx_d_1G--" + newPop.pop);
 
+        // only the latest request for the current region may change the prices
+        const region = this.props.parentState.region;
+        const request = this.popRequest = (this.popRequest || 0) + 1;
+        const isStale = () => request !== this.popRequest || region !== this.props.parentState.region;
+
         graphqlClient.graphql({query: queries.bulkPrices,
             variables: 
             {
                 ids: requested_ids
             }}).then( (prices)=> {
+                if (isStale()) return;
                 //console.log(prices);
                 let dx_d_prices = this.state.dx_dedicated;
                 let dx_d_options = []
@@ -637,6 +661,8 @@ export default class Calc extends React.Component {
 
                 //console.log(this.state.dx_options);
                 //console.log(this.state.dx_dedicated);
+            }, () => {
+                if (!isStale()) this.directConnectFailed();
             });
         if (updatestate) this.setState( {defaultPop: newPop});
 
@@ -833,7 +859,7 @@ export default class Calc extends React.Component {
                         <div style={{display:'grid'}}>
                             <span className='card-title' >Others</span>
                             <div>
-                                <Check title="Direct Connect" serviceCode="dx" onChange={this.props.toggleServices} checked={this.props.parentState.dx} disableService={this.props.parentState.disabled_services}/>
+                                <Check title={this.props.parentState.not_supported.includes('dx') ? "Direct Connect (prices unavailable)" : "Direct Connect"} serviceCode="dx" onChange={this.props.toggleServices} checked={this.props.parentState.dx} disableService={this.props.parentState.disabled_services}/>
                                 <Check title="Inter Region" serviceCode="interRegion" onChange={this.props.interRegionChange} checked={this.props.parentState.interRegion} disableService={this.props.parentState.disabled_services} defaultPricing={this.props.parentState.using_default_pricng}/>
                             </div>
                         </div>

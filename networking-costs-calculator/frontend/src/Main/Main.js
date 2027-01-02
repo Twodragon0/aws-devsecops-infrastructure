@@ -160,6 +160,22 @@ export default class Main extends React.Component {
         this.setState( { modalOpen: true});
     }
 
+    priceLoadFailed = () => {
+        alert('There was an error retrieving the prices from the server. Please refresh or check your deployment.')
+        this.setState({preloader_active: false, calc_disabled: true});
+    }
+
+    directConnectUnavailable = (transfers) => {
+        // without prices the costs would be wrong, so the service stays off until prices arrive
+        if (this.state.not_supported.includes('dx')) return;
+        if (this.state.dx) {
+            alert('Direct Connect prices could not be loaded. Direct Connect has been turned off.');
+            this.toggleServices(false, 'dx');
+        }
+        this.EnableOrDisableServices(['dx'], true, true);
+        this.setState({transfers});
+    }
+
     loadRegionPrices = async (region_str) => {
 
         //TEMP - for offline
@@ -207,15 +223,26 @@ export default class Main extends React.Component {
         requested_ids.push("pergb_vpce_lm3--" + region_str); // pushes the IDs of the documents to be trieved from the database
         requested_ids.push("vpnh_vpc--" + region_str);
 
-        const prices = await graphqlClient.graphql({query: queries.bulkPrices,
-            variables:
-            {
-                ids: requested_ids
-            }});
+        // only the latest region request may change the prices
+        const request = this.priceRequest = (this.priceRequest || 0) + 1;
+        let prices;
+        try {
+            prices = await graphqlClient.graphql({query: queries.bulkPrices,
+                variables:
+                {
+                    ids: requested_ids
+                }});
+        } catch (err) {
+            if (request === this.priceRequest) this.priceLoadFailed();
+            return;
+        }
+        if (request !== this.priceRequest) return;
+        this.dxMissingInRegion = !prices.data.bulkPrices[2] || !prices.data.bulkPrices[5];
         console.log(prices);
         
         this.setState({ // updates the current pricing states with the values retrived from the database
             preloader_active: false,
+            calc_disabled: false,
             prices: {
                 ...this.state.prices,
                 att_vpc: prices.data.bulkPrices[0] ? prices.data.bulkPrices[0].pricePerUnit : 0.99,
@@ -265,8 +292,7 @@ export default class Main extends React.Component {
         }, () => {
             //console.log((prices?.data?.bulkPrices[0])?.pricePerUnit === 0.99);
             if (this.state.prices.att_vpc === 0.99 && this.state.prices.pergb_vpc === 0.99){
-                alert('There was an error retrieving the pricess from the server. Please refresh or check your deployment.')
-                this.setState({calc_disabled: true});
+                this.priceLoadFailed();
             } else {
                 //finally - notify our calculator component about the region change
                 //console.log(this.state.prices);
@@ -441,12 +467,16 @@ export default class Main extends React.Component {
     }
 
     popChange = (dx_dto_price) => {
-        this.setState({
+        if (this.state.not_supported.includes('dx') && !this.dxMissingInRegion) {
+            this.state.not_supported.splice(this.state.not_supported.indexOf('dx'), 1);
+            this.EnableOrDisableServices(['dx'], false);
+        }
+        this.setState((state) => ({
             prices: {
-                ...this.state.prices,
+                ...state.prices,
                 dx_dto: dx_dto_price
             }
-        });
+        }));
     }
  
     getNiceRegionName = (region_code) => {
@@ -2224,6 +2254,7 @@ export default class Main extends React.Component {
                                 parentState={this.state} 
                                 ref={this.calculatorRef}
                                 popChange={this.popChange}
+                                directConnectUnavailable={this.directConnectUnavailable}
                             /> 
 
                         </div>
