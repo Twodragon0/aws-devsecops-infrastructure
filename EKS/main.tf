@@ -419,6 +419,10 @@ module "eks" {
 resource "aws_sns_topic" "monitor_topic" {
   name = "${var.cluster_name}-monitor-topic"
 
+  # 키 보관료가 들지 않는 AWS 관리형 키를 쓴다.
+  # CloudWatch 알람 같은 AWS 서비스가 직접 게시하려면 고객 관리형 키가 필요하다.
+  kms_master_key_id = "alias/aws/sns"
+
   tags = merge(
     {
       Name = "${var.cluster_name}-monitor-topic"
