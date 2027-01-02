@@ -111,7 +111,7 @@ graph TB
     
     subgraph "CI/CD 파이프라인"
         Actions[GitHub Actions]
-        Security[보안 스캔<br/>CodeQL, TFSec, Checkov]
+        Security[보안 스캔<br/>CodeQL, Trivy]
     end
     
     subgraph "인프라 프로비저닝"
@@ -178,12 +178,12 @@ class DevSecOpsProcess:
             },
             "2. CI/CD": {
                 "활동": ["자동화 빌드", "테스트", "보안 스캔"],
-                "도구": ["GitHub Actions", "CodeQL", "TFSec"],
+                "도구": ["GitHub Actions", "CodeQL", "Trivy"],
                 "출력": "검증된 코드"
             },
             "3. 보안 스캔": {
                 "활동": ["정적 분석", "인프라 검사", "취약점 스캔"],
-                "도구": ["CodeQL", "TFSec", "Checkov", "Trivy"],
+                "도구": ["CodeQL", "Trivy"],
                 "출력": "보안 리포트"
             },
             "4. 배포": {
@@ -208,7 +208,7 @@ class DevSecOpsProcess:
         return {
             "개발": "코드 작성 및 커밋",
             "CI/CD": "GitHub Actions로 자동화",
-            "보안 스캔": "CodeQL, TFSec, Checkov",
+            "보안 스캔": "CodeQL, Trivy",
             "배포": "Terraform/CDK로 인프라 프로비저닝",
             "모니터링": "CloudWatch, GuardDuty, CloudTrail",
             "강의": "DevSecOps 강의 자료 제공"
@@ -394,9 +394,7 @@ aws lambda create-function \
 이 저장소는 여러 보안 스캔 도구를 사용하여 코드 품질과 보안을 자동으로 검사합니다:
 
 - **CodeQL**: 코드 보안 분석
-- **TFSec**: Terraform 보안 검사
-- **Checkov**: 인프라 보안 검사
-- **Trivy**: 취약점 스캔
+- **Trivy**: Terraform 설정 검사와 취약점 스캔
 - **Secret Scanning**: 시크릿 검사
 
 ### 보안 가이드라인
