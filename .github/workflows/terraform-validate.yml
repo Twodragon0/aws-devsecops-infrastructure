@@ -68,3 +68,8 @@ jobs:
 
       - name: Validate
         run: terraform validate -no-color
+
+      # 모의 provider를 쓰므로 AWS 자격 증명이 필요 없다.
+      - name: Test
+        if: hashFiles(format('{0}/tests/*.tftest.hcl', matrix.path)) != ''
+        run: terraform test -no-color

@@ -15,13 +15,13 @@ variable "cluster_name" {
 variable "cluster_version" {
   description = "EKS Cluster Version"
   type        = string
-  default     = "1.26"
+  default     = "1.36"
 }
 
 variable "ami_release_version" {
-  description = "AMI Release Version for EKS Node Groups"
+  description = "AMI Release Version for EKS Node Groups. null이면 클러스터 버전에 맞는 최신 버전을 쓴다."
   type        = string
-  default     = "auto"
+  default     = null
 }
 
 variable "tags" {

@@ -58,7 +58,7 @@ graph TB
     
     subgraph "EKS 클러스터"
         ControlPlane[EKS Control Plane<br/>프라이빗 엔드포인트]
-        NodeGroup[Managed Node Group<br/>t3.micro]
+        NodeGroup[Managed Node Group<br/>t3.medium]
         Pods[Kubernetes Pods]
     end
     
@@ -267,7 +267,7 @@ graph TB
 
 ## 📋 사전 요구 사항
 
-- Terraform >= 1.0
+- Terraform >= 1.7.0
 - AWS CLI 구성 완료
 - kubectl 설치
 - 적절한 IAM 권한
@@ -287,16 +287,29 @@ terraform init
 
 ```hcl
 cluster_name    = "devsecops-eks"
-cluster_version = "1.28"
+cluster_version = "1.36"
 region          = "ap-northeast-2"
 ```
 
 ### 3. 배포
 
-```bash
-terraform plan
-terraform apply
-```
+클러스터 API는 프라이빗 엔드포인트로만 열려 있어, VPC 밖에서는 네임스페이스와 서비스 어카운트를 만들 수 없습니다. 처음 만들 때는 두 단계로 실행합니다.
+
+1. 네트워크를 먼저 만듭니다.
+
+   ```bash
+   terraform apply \
+     -target=aws_route_table_association.private_a \
+     -target=aws_route_table_association.private_b \
+     -target=module.vpc_endpoints
+   ```
+
+2. VPN 등으로 VPC에 연결된 환경에서 나머지를 만듭니다. 이때 쓰는 IAM 주체가 클러스터 관리자 권한을 받으므로 이후에도 같은 주체로 실행합니다.
+
+   ```bash
+   terraform plan
+   terraform apply
+   ```
 
 ### 4. kubectl 설정
 

@@ -24,7 +24,7 @@ provider "kubernetes" {
 
   # `aws eks get-token`을 사용하여 토큰 생성
   exec {
-    api_version = "client.authentication.k8s.io/v1alpha1"
+    api_version = "client.authentication.k8s.io/v1beta1"
     command     = "aws"
     args = [
       "eks",
