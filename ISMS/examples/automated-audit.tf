@@ -6,7 +6,6 @@
 # - CloudTrail 버킷 정책과 CloudTrail용 KMS 키 정책
 # - 계정에 이미 있는 설정과의 충돌: 고객 관리형 Config recorder와 delivery channel은 계정·리전마다 하나이고,
 #   Security Hub와 GuardDuty도 계정·리전별로 켠다(Control Tower나 Organizations가 이미 관리할 수 있다)
-# - 권장: 두 버킷의 퍼블릭 액세스 차단을 Terraform으로 명시(새 버킷은 기본으로 차단된다)
 
 terraform {
   required_version = ">= 1.0"
@@ -113,6 +112,15 @@ resource "aws_s3_bucket_server_side_encryption_configuration" "config" {
   }
 }
 
+resource "aws_s3_bucket_public_access_block" "config" {
+  bucket = aws_s3_bucket.config.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
+}
+
 # S3 버킷 (CloudTrail)
 resource "aws_s3_bucket" "cloudtrail" {
   bucket = "${var.project_name}-${var.environment}-cloudtrail-${data.aws_caller_identity.current.account_id}"
@@ -122,6 +130,15 @@ resource "aws_s3_bucket" "cloudtrail" {
     Purpose     = "CloudTrail Storage"
     Environment = var.environment
   }
+}
+
+resource "aws_s3_bucket_public_access_block" "cloudtrail" {
+  bucket = aws_s3_bucket.cloudtrail.id
+
+  block_public_acls       = true
+  block_public_policy     = true
+  ignore_public_acls      = true
+  restrict_public_buckets = true
 }
 
 # KMS 키
