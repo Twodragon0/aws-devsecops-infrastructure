@@ -9,7 +9,6 @@ import DropdownList from 'react-widgets/DropdownList';
 import { generateClient } from 'aws-amplify/api';
 import * as queries from '../graphql/queries';
 import Modal from 'react-modal';
-import { Alert } from 'reactstrap';
 
 //ignore the "duplicate display" warnings
 /* eslint no-dupe-keys: 0 */  // --> OFF
@@ -2303,7 +2302,7 @@ export default class Main extends React.Component {
                                                 }
                                                 this.closeModal();        
                                             }).catch( (err) => {
-                                                Alert('Sorry, an error occured');
+                                                alert('Sorry, an error occurred');
                                                 this.setState({
                                                     preloader_active: false,
                                                     interRegion: false,

@@ -49,3 +49,22 @@ test('disables the calculator when the server returns no prices', async () => {
   expect(text).toContain(FAILED);
   expect(window.alert).toHaveBeenCalledTimes(1);
 });
+
+test('reports an inter-region price failure and closes the dialog', async () => {
+  await renderApp(Array.from({ length: 33 }, () => ({ pricePerUnit: 0.05 })));
+  graphql.mockRejectedValue(new Error('network down'));
+
+  const checkbox = [...document.querySelectorAll('label')]
+    .find((label) => label.textContent.trim() === 'Inter Region')
+    .querySelector('input');
+  await act(async () => checkbox.click());
+  const dialog = document.querySelector('.Modal');
+  await act(async () => dialog.querySelector('.rw-dropdown-list-value').click());
+  const option = [...dialog.querySelectorAll('[role="option"]')].find((o) => o.textContent === 'Ohio');
+  await act(async () => option.click());
+
+  expect(graphql.mock.lastCall[0].variables.ids[0]).toBe('DT_InterRegion--US East (N. Virginia)---US East (Ohio)');
+  expect(window.alert).toHaveBeenCalledWith('Sorry, an error occurred');
+  expect(document.querySelector('.Modal')).toBeNull();
+  expect(checkbox.checked).toBe(false);
+});
