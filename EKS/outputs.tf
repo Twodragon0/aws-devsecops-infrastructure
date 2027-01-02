@@ -16,8 +16,8 @@ output "private_subnet_ids" {
 }
 
 output "eks_cluster_id" {
-  description = "EKS Cluster ID"
-  value       = module.eks.cluster_id
+  description = "EKS 클러스터 이름 (모듈의 cluster_id는 Outposts 로컬 클러스터에서만 값이 있다)"
+  value       = module.eks.cluster_name
 }
 
 output "eks_cluster_endpoint" {
@@ -32,7 +32,7 @@ output "eks_cluster_certificate_authority_data" {
 
 output "eks_cluster_security_group_id" {
   description = "EKS Cluster Security Group ID"
-  value       = module.eks.cluster_security_group_id
+  value       = aws_security_group.eks_cluster_sg.id
 }
 
 output "eks_managed_node_group_iam_role_arn" {

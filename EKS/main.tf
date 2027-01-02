@@ -234,6 +234,9 @@ resource "aws_eip" "myproject_prod_eip" {
 
 # NAT 게이트웨이 생성
 resource "aws_nat_gateway" "nat_gw" {
+  # 인터넷 게이트웨이와 퍼블릭 경로가 준비된 뒤에 만든다.
+  depends_on = [aws_route_table_association.public_a]
+
   allocation_id = aws_eip.nat_eip.id
   subnet_id     = aws_subnet.public_a.id
 
@@ -352,11 +355,11 @@ module "vpc_endpoints" {
 # 보안: 모듈 소스에 버전 고정 (commit hash는 모듈 레지스트리에서 자동 관리)
 module "eks" {
   source  = "terraform-aws-modules/eks/aws"
-  version = "20.17.1" # 특정 버전 고정 (보안 및 안정성)
+  version = "21.31.0" # 특정 버전 고정 (보안 및 안정성)
 
-  cluster_name    = var.cluster_name
-  cluster_version = var.cluster_version
-  vpc_id          = aws_vpc.main.id
+  name               = var.cluster_name
+  kubernetes_version = var.cluster_version
+  vpc_id             = aws_vpc.main.id
   subnet_ids = [
     aws_subnet.private_a.id,
     aws_subnet.private_b.id,
@@ -364,19 +367,25 @@ module "eks" {
 
   tags = var.tags
 
-  cluster_endpoint_public_access  = false # 프라이빗 접근으로 변경
-  cluster_endpoint_private_access = true  # 프라이빗 접근 활성화
-  enable_irsa                     = true  # IRSA 활성화
+  endpoint_public_access  = false # 프라이빗 접근으로 변경
+  endpoint_private_access = true  # 프라이빗 접근 활성화
+  enable_irsa             = true  # IRSA 활성화
+  # VPC 안에서 실행하면 EKS 엔드포인트의 프라이빗 DNS 때문에 OIDC 주소를 찾지 못할 수 있다. 지문은 IAM이 직접 가져온다.
+  include_oidc_root_ca_thumbprint = false
 
-  cluster_addons = {
+  # terraform을 실행한 IAM 주체가 아래 Kubernetes 리소스를 만들 수 있게 한다.
+  enable_cluster_creator_admin_permissions = true
+
+  # 모듈 21에서는 CoreDNS와 kube-proxy가 자동으로 설치되지 않으므로 직접 선언한다.
+  addons = {
+    coredns    = {}
+    kube-proxy = {}
     vpc-cni = {
       before_compute = true
-      most_recent    = true
       configuration_values = jsonencode({
         env = {
-          ENABLE_POD_ENI                    = "true"
-          ENABLE_PREFIX_DELEGATION          = "true"
-          POD_SECURITY_GROUP_ENFORCING_MODE = "standard"
+          # Pod 보안 그룹(ENABLE_POD_ENI)은 t 계열 인스턴스가 지원하지 않아 켜지 않는다.
+          ENABLE_PREFIX_DELEGATION = "true"
         }
         nodeAgent = {
           enablePolicyEventLogs = "true"
@@ -386,23 +395,25 @@ module "eks" {
     }
   }
 
-  create_cluster_security_group = false
-  create_node_security_group    = false
+  create_security_group      = false
+  create_node_security_group = false
 
   # 클러스터 보안 그룹 ID 전달
-  cluster_security_group_id = aws_security_group.eks_cluster_sg.id
+  security_group_id = aws_security_group.eks_cluster_sg.id
 
   eks_managed_node_groups = {
     default = {
-      instance_types           = ["t3.micro"]
-      min_size                 = 1
-      max_size                 = 1
-      desired_size             = 1
-      force_update_version     = true
-      release_version          = var.ami_release_version
-      use_name_prefix          = false
-      iam_role_name            = "${var.cluster_name}-ng-default"
-      iam_role_use_name_prefix = false
+      # t3.micro는 Pod를 4개까지만 받아 기본 애드온만으로 가득 찬다.
+      instance_types                 = ["t3.medium"]
+      min_size                       = 1
+      max_size                       = 1
+      desired_size                   = 1
+      force_update_version           = true
+      ami_release_version            = var.ami_release_version
+      use_latest_ami_release_version = var.ami_release_version == null
+      use_name_prefix                = false
+      iam_role_name                  = "${var.cluster_name}-ng-default"
+      iam_role_use_name_prefix       = false
 
       update_config = {
         max_unavailable_percentage = 50
@@ -480,6 +491,9 @@ resource "aws_iam_instance_profile" "ssm_profile" {
 
 # Kubernetes 네임스페이스 생성 (보안: default 네임스페이스 사용 방지)
 resource "kubernetes_namespace" "app_namespace" {
+  # 클러스터 접근 권한이 만들어진 뒤에 생성한다.
+  depends_on = [module.eks]
+
   metadata {
     name = "app-namespace"
     labels = {
