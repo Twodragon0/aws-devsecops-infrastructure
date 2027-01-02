@@ -41,7 +41,8 @@ jobs:
           version: v1.28.14
           format: sarif
           # --force-all-dirs가 없으면 EKS 디렉터리만 검사한다.
-          additional_args: --force-all-dirs --out tfsec.sarif
+          # 외부 모듈의 지적은 경로가 git::이라 code scanning이 파일 전체를 거부하므로 제외한다.
+          additional_args: --force-all-dirs --exclude-downloaded-modules --out tfsec.sarif
           soft_fail: true
           github_token: ${{ github.token }}
 
