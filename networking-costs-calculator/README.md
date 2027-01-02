@@ -463,7 +463,7 @@ def lambda_handler(event, context):
 ## 📋 사전 요구 사항
 
 ### 필수 도구
-- **Node.js**: 버전 18 이상
+- **Node.js**: 버전 22.12 이상 (프런트엔드 테스트는 22.22.2 이상)
 - **npm**: Node.js와 함께 설치
 - **AWS CDK**: `npm install -g aws-cdk`로 설치
 - **AWS CLI**: v2 이상 설치 및 구성
@@ -478,7 +478,7 @@ def lambda_handler(event, context):
 ```bash
 # Node.js 및 npm 버전 확인
 npm -v && node -v
-# 예상 출력: 7.24.2, v18.16.1
+# 예상 출력: 10.9.9, v22.24.0
 
 # AWS CDK 버전 확인
 cdk --version
