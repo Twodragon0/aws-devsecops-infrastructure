@@ -28,23 +28,24 @@ The DynamoDB table `TerraformStateLock` must exist before using remote state.
    aws dynamodb describe-table --table-name TerraformStateLock --region ap-northeast-2
    ```
 
-### 2. S3 Bucket Not Empty Error
+### 2. State Bucket Cannot Be Destroyed
 
 **Error:**
 ```
-Error: deleting S3 Bucket: BucketNotEmpty: The bucket you tried to delete is not empty
+Error: Instance cannot be destroyed
+Resource aws_s3_bucket.terraform_state_bucket has lifecycle.prevent_destroy set
 ```
 
 **Solution:**
-The S3 bucket now has `force_destroy = true` which allows deletion even when not empty.
+This is intentional. `aws-sso-tfstate` holds the state files of several Terraform configurations, and the KMS key is required to read them. Do not empty the bucket to get past this error.
 
-If you still encounter this error:
-1. Manually empty the bucket:
-   ```bash
-   aws s3 rm s3://aws-sso-tfstate --recursive
-   ```
+If the plan was not meant to remove the backend, check that you are in the right directory and that the resource was not renamed or removed.
 
-2. Or use the Terraform configuration with `force_destroy = true` (already configured)
+To retire the backend on purpose:
+1. Migrate every state that uses this bucket to another backend and confirm that `terraform plan` shows no unexpected changes.
+2. Download a backup of the bucket, including object versions, to a location that does not use this bucket's KMS key, and confirm that you can read it.
+3. Delete the bucket first. In a reviewed change, remove `prevent_destroy` from the bucket only, then empty and delete it. `force_destroy` is `false`, so Terraform does not delete objects or their versions for you.
+4. Remove `prevent_destroy` from the KMS key only after the bucket is gone. Scheduling the key for deletion makes every object encrypted with it unreadable right away, even while the bucket still exists.
 
 ### 3. Provider Tags All Inconsistency
 
