@@ -40,4 +40,19 @@ run "cluster_plan" {
     condition     = length(output.vpc_endpoints) == 3
     error_message = "Each service must have exactly one interface endpoint."
   }
+
+  assert {
+    condition     = length(aws_security_group.vpc_endpoint_sg.egress) == 0
+    error_message = "The endpoint security group must not allow outbound traffic."
+  }
+
+  assert {
+    condition     = [for rule in aws_security_group.eks_cluster_sg.egress : rule.cidr_blocks[0]] == [aws_vpc.main.cidr_block]
+    error_message = "The control plane must only reach the VPC."
+  }
+
+  assert {
+    condition     = [for rule in aws_security_group.private_instance_sg.egress : rule.to_port] == [443]
+    error_message = "The private instance must only use HTTPS."
+  }
 }
