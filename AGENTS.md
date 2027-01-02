@@ -9,7 +9,7 @@
 - **Terraform 기반 인프라**: EC2, EKS, ControlTower, CloudFront, VPC 등
 - **AWS CDK 프로젝트**: TypeScript로 작성된 Bedrock, networking-costs-calculator
 - **Python Lambda 함수**: 보안 모니터링, API 감사, 자동화 스크립트
-- **보안 스캔**: CodeQL, TFSec, Checkov, Trivy를 통한 자동 보안 검사
+- **보안 스캔**: CodeQL, Trivy를 통한 자동 보안 검사
 
 ## 개발 환경 설정
 
@@ -165,24 +165,19 @@ python -m py_compile lambda_function.py
 이 저장소는 여러 보안 스캔 도구를 사용합니다:
 
 1. **CodeQL**: Python 및 JavaScript 코드 보안 분석
-2. **TFSec**: Terraform 코드 보안 검사
-3. **Checkov**: Terraform 인프라 보안 검사
-4. **Trivy**: 취약점 스캔
-5. **Secret Scanning**: TruffleHog 및 Gitleaks를 통한 시크릿 검사
+2. **Trivy**: Terraform 설정 검사와 취약점 스캔
+3. **Secret Scanning**: TruffleHog 및 Gitleaks를 통한 시크릿 검사
 
 ### 보안 스캔 실행
 
 ```bash
 # GitHub Actions에서 자동 실행되지만, 로컬에서도 가능:
 
-# TFSec 실행
-docker run --rm -it -v "$(pwd):/src" aquasec/tfsec /src
+# Terraform 설정 검사
+trivy config --misconfig-scanners terraform --tf-exclude-downloaded-modules .
 
-# Checkov 실행
-checkov -d . --framework terraform
-
-# Trivy 실행
-trivy fs --security-checks vuln,config .
+# 취약점 검사
+trivy fs --scanners vuln .
 ```
 
 ### 코드 품질 확인

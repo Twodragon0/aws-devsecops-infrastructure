@@ -12,6 +12,7 @@ on:
     paths:
       - '**/*.tf'
       - '**/*.tfvars'
+      - '.github/workflows/terraform-security-scan.yml'
   schedule:
     # Run weekly on Wednesday at 5:00 UTC
     - cron: '0 5 * * 3'
@@ -19,87 +20,73 @@ on:
 # 기본 권한은 0에서 시작하고, 각 작업이 필요한 권한만 선언한다.
 permissions: {}
 
+env:
+  TRIVY_VERSION: "0.77.0"
+  # sha256 of trivy_0.77.0_Linux-64bit.tar.gz from trivy_0.77.0_checksums.txt (GitHub release v0.77.0)
+  TRIVY_SHA256: "c9504e6ff8184b91e8e7266c84ad8538f76347f1e5488e07cb083855883cd9a6"
+
 jobs:
-  tfsec-scan:
-    name: TFSec Security Scan
+  trivy-config-scan:
+    name: Trivy Terraform Scan
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     permissions:
       contents: read
       security-events: write
+    defaults:
+      run:
+        # pipefail을 켜서 파이프 앞쪽 명령의 실패를 놓치지 않는다.
+        shell: bash
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          submodules: false
+          persist-credentials: false
 
-      - name: Run TFSec
-        uses: aquasecurity/tfsec-action@b466648d6e39e7c75324f25d83891162a721f2d6 # v1.0.3
-        continue-on-error: true
-        id: tfsec
-        timeout-minutes: 15
-        with:
-          soft_fail: true
-          sarif_upload: false
-          output_format: sarif
-          output_file_path: tfsec.sarif
-          working_directory: .
-
-      - name: Check if TFSec SARIF file exists
-        id: check_tfsec_file
+      - name: Install Trivy (pinned version and checksum)
         run: |
-          if [ -f "tfsec.sarif" ]; then
-            echo "exists=true" >> $GITHUB_OUTPUT
-          else
-            echo "exists=false" >> $GITHUB_OUTPUT
-            echo "TFSec SARIF file not found, skipping upload"
+          cd "$RUNNER_TEMP"
+          archive="trivy_${TRIVY_VERSION}_Linux-64bit.tar.gz"
+          curl -fsSLo "$archive" "https://github.com/aquasecurity/trivy/releases/download/v${TRIVY_VERSION}/${archive}"
+          echo "${TRIVY_SHA256}  ${archive}" | sha256sum -c -
+          mkdir -p trivy-bin
+          tar -xzf "$archive" -C trivy-bin trivy
+          echo "${RUNNER_TEMP}/trivy-bin" >> "$GITHUB_PATH"
+
+      # Terraform만 검사한다. Kubernetes 실습 매니페스트는 일부러 취약하게 만든 것이라 제외한다.
+      # Trivy는 읽지 못한 .tf 파일이 있어도 그 디렉터리를 지적 0건으로 보고하므로 로그의 파싱 오류를 실패로 본다.
+      - name: Scan Terraform
+        run: |
+          trivy config --misconfig-scanners terraform --tf-exclude-downloaded-modules \
+            --format json --output trivy-config.json . 2>&1 | tee "$RUNNER_TEMP/trivy.log"
+          if grep -q 'Error parsing' "$RUNNER_TEMP/trivy.log"; then
+            echo "::error::Trivy could not parse some Terraform files"
+            exit 1
           fi
 
-      - name: Upload TFSec results
-        uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
-        if: always() && steps.check_tfsec_file.outputs.exists == 'true'
-        continue-on-error: true
-        with:
-          sarif_file: tfsec.sarif
-          wait-for-processing: false
-
-  checkov-scan:
-    name: Checkov Security Scan
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-      security-events: write
-
-    steps:
-      - name: Checkout repository
-        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
-        with:
-          submodules: false
-
-      - name: Run Checkov
-        uses: bridgecrewio/checkov-action@99bb2caf247dfd9f03cf984373bc6043d4e32ebf # v12.1347.0
-        continue-on-error: true
-        with:
-          framework: terraform
-          soft_fail: true
-          output_format: sarif
-          output_file_path: checkov.sarif
-
-      - name: Check if Checkov SARIF file exists
-        id: check_checkov_file
+      # 지적 건수로는 실패하지 않는다. 결과에 빠진 Terraform 디렉터리가 있으면 검사하지 못한 것으로 보고 실패한다.
+      # 다른 디렉터리가 호출하는 로컬 모듈은 호출하는 쪽에서 검사하므로 결과에 따로 나오지 않아도 된다.
+      - name: Check Trivy report
         run: |
-          if [ -f "checkov.sarif" ]; then
-            echo "exists=true" >> $GITHUB_OUTPUT
-          else
-            echo "exists=false" >> $GITHUB_OUTPUT
-            echo "Checkov SARIF file not found, skipping upload"
-          fi
+          jq -r '.Results[]? | select(.Type == "terraform" and .MisconfSummary != null) | .Target' trivy-config.json > "$RUNNER_TEMP/scanned.txt"
+          git ls-files -z '*.tf' | xargs -0 -n1 dirname | sort -u > "$RUNNER_TEMP/expected.txt"
+          missing=0
+          while IFS= read -r dir; do
+            grep -qxF "$dir" "$RUNNER_TEMP/scanned.txt" && continue
+            grep -qsE "^[[:space:]]*source[[:space:]]*=[[:space:]]*\"\./modules/${dir##*/}/?\"" "${dir%/modules/*}"/*.tf && continue
+            echo "::error::Trivy did not scan $dir"
+            missing=1
+          done < "$RUNNER_TEMP/expected.txt"
+          [ "$missing" -eq 0 ]
+          jq -r '[.Results[].Misconfigurations[]?.Severity] | "Trivy: \(length) findings (critical \(map(select(. == "CRITICAL")) | length), high \(map(select(. == "HIGH")) | length), medium \(map(select(. == "MEDIUM")) | length), low \(map(select(. == "LOW")) | length))"' trivy-config.json | tee -a "$GITHUB_STEP_SUMMARY"
+          jq -r '.Results[] | .Target as $t | .Misconfigurations[]? | "\(.Severity)\t\(.ID)\t\($t):\(.CauseMetadata.StartLine // 1)\t\(.Title)"' trivy-config.json | sort
 
-      - name: Upload Checkov results
+      - name: Convert report to SARIF
+        run: trivy convert --format sarif --output trivy-config.sarif trivy-config.json
+
+      - name: Upload Trivy results
         uses: github/codeql-action/upload-sarif@819595899d1cfe1cc8699600736abce75d59edb3 # v4.39.6
-        if: always() && steps.check_checkov_file.outputs.exists == 'true'
-        continue-on-error: true
         with:
-          sarif_file: checkov.sarif
-          wait-for-processing: false
-
+          sarif_file: trivy-config.sarif
+          category: trivy-config
