@@ -15,9 +15,12 @@
 resource "aws_s3_bucket" "terraform_state_bucket" {
   bucket = "aws-sso-tfstate" # 고유한 S3 버킷 이름이어야 합니다.
 
-  # 버킷이 비어있지 않아도 삭제 가능하도록 설정
-  # 주의: 이 설정은 버킷 내 모든 객체를 삭제할 수 있게 합니다
-  force_destroy = true
+  # 다른 구성의 상태 파일과 이전 버전이 모두 이 버킷에 있으므로 삭제를 막는다
+  force_destroy = false
+
+  lifecycle {
+    prevent_destroy = true
+  }
 
   tags = {
     Name        = "TerraformStateBucket"
@@ -41,6 +44,11 @@ resource "aws_kms_key" "terraform_state_kms_key" {
   description             = "KMS key for Terraform state bucket encryption"
   deletion_window_in_days = 10
   enable_key_rotation     = true
+
+  # 이 키가 삭제되면 버킷이 남아 있어도 상태 파일을 복호화할 수 없다
+  lifecycle {
+    prevent_destroy = true
+  }
 
   tags = {
     Name        = "TerraformStateBucketKMSKey"

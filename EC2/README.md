@@ -304,11 +304,19 @@ provider "aws" {
 ```
 
 #### `initial_setup/main.tf`
+
+아래는 핵심만 줄인 예시입니다. 실제 파일은 버전 관리, 퍼블릭 액세스 차단, KMS 암호화도 설정하며, 상태 파일을 읽는 데 필요한 KMS 키에도 `prevent_destroy`를 적용합니다.
+
 ```hcl
 resource "aws_s3_bucket" "terraform_state_bucket" {
   bucket = "aws-sso-tfstate"
   
   acl    = "private"
+
+  # 상태 파일이 있는 버킷이므로 삭제를 막는다
+  lifecycle {
+    prevent_destroy = true
+  }
 
   tags = {
     Name        = "TerraformStateBucket"
@@ -612,7 +620,8 @@ resource "aws_instance" "myproject_prod_private_instance" {
 
 # SNS Topic for Lambda Notifications
 resource "aws_sns_topic" "aws_monitor_topic" {
-  name = "aws-monitor-topic"
+  name              = "aws-monitor-topic"
+  kms_master_key_id = "alias/aws/sns"
 
   tags = {
     Name      = "AWS Monitor SNS Topic"

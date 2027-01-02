@@ -304,6 +304,10 @@ resource "aws_instance" "myproject_prod_private_instance" {
 resource "aws_sns_topic" "aws_monitor_topic" {
   name = "aws-monitor-topic"
 
+  # 게시자는 같은 계정의 Lambda뿐이라 KMS 권한이나 키 보관료가 더 들지 않는 AWS 관리형 키를 쓴다.
+  # CloudWatch 알람 같은 AWS 서비스가 직접 게시하려면 고객 관리형 키가 필요하다.
+  kms_master_key_id = "alias/aws/sns"
+
   tags = {
     Name      = "AWS Monitor SNS Topic"
     ManagedBy = "Terraform"
