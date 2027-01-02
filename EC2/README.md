@@ -408,6 +408,10 @@ provider "aws" {
 resource "aws_vpc" "myproject_prod_vpc" {
   cidr_block = "10.0.0.0/16"
 
+  # 엔드포인트의 프라이빗 DNS에 필요하다.
+  enable_dns_support   = true
+  enable_dns_hostnames = true
+
   tags = {
     Name                = "myproject-prod-vpc"
     ManagedBy           = "Terraform"
@@ -542,12 +546,8 @@ resource "aws_security_group" "myproject_prod_vpc_endpoint_sg" {
     cidr_blocks = ["10.0.0.0/16"]  # VPC 내 트래픽만 허용
   }
 
-  egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-  }
+  # 엔드포인트는 연결을 받기만 하고 응답은 보안 그룹이 자동으로 허용하므로 아웃바운드가 필요 없다.
+  egress = []
 
   tags = {
     Name                = "myproject-prod-vpc-endpoint-sg"
@@ -570,11 +570,13 @@ resource "aws_security_group" "myproject_prod_ec2_sg" {
     security_groups = [aws_security_group.myproject_prod_vpc_endpoint_sg.id]  # VPC 엔드포인트로부터의 트래픽만 허용
   }
 
+  # SSM 엔드포인트로만 나간다. 프라이빗 서브넷에는 인터넷 경로가 없다.
   egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
+    description     = "HTTPS to VPC endpoints"
+    from_port       = 443
+    to_port         = 443
+    protocol        = "tcp"
+    security_groups = [aws_security_group.myproject_prod_vpc_endpoint_sg.id]
   }
 
   tags = {
@@ -593,10 +595,9 @@ resource "aws_instance" "myproject_prod_private_instance" {
   security_groups             = [aws_security_group.myproject_prod_ec2_sg.id]
   iam_instance_profile        = aws_iam_instance_profile.myproject_prod_ssm_profile.name
 
-  # SSM Agent 설치 스크립트
+  # Amazon Linux 2 AMI에는 SSM Agent가 들어 있으므로 켜기만 한다.
   user_data = <<-EOF
     #!/bin/bash
-    yum install -y amazon-ssm-agent
     systemctl enable amazon-ssm-agent
     systemctl start amazon-ssm-agent
   EOF

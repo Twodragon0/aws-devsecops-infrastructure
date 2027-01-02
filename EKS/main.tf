@@ -287,16 +287,17 @@ resource "aws_security_group" "eks_cluster_sg" {
     from_port   = 443
     to_port     = 443
     protocol    = "tcp"
-    cidr_blocks = ["0.0.0.0/0"] # 필요에 따라 소스 범위 제한
+    cidr_blocks = [aws_vpc.main.cidr_block] # 프라이빗 엔드포인트만 쓴다. VPN 대역에서 직접 접속하면 그 대역도 추가한다.
     description = "HTTPS access to EKS cluster"
   }
 
+  # EKS가 만들어 함께 붙이는 클러스터 보안 그룹은 모든 아웃바운드를 허용한다. 노드도 그 그룹을 쓰므로 여기서는 바꾸지 않는다.
   egress {
     from_port   = 0
     to_port     = 0
     protocol    = "-1"
-    cidr_blocks = ["0.0.0.0/0"]
-    description = "Allow all outbound traffic"
+    cidr_blocks = [aws_vpc.main.cidr_block]
+    description = "Allow outbound traffic to the VPC"
   }
 
   tags = merge(
@@ -323,16 +324,35 @@ resource "aws_security_group" "vpc_endpoint_sg" {
     cidr_blocks = ["10.0.0.0/16"] # VPC 내부 트래픽 허용
   }
 
+  # 엔드포인트는 연결을 받기만 하고 응답은 보안 그룹이 자동으로 허용하므로 아웃바운드가 필요 없다.
+  egress = []
+
+  tags = merge(
+    {
+      Name = "${var.cluster_name}-vpc-endpoint-sg"
+    },
+    var.tags
+  )
+}
+
+# 프라이빗 인스턴스 보안 그룹 생성
+resource "aws_security_group" "private_instance_sg" {
+  name        = "${var.cluster_name}-private-instance-sg"
+  description = "Security group for the private instance"
+  vpc_id      = aws_vpc.main.id
+
+  # SSM 엔드포인트가 없어 NAT를 거쳐 공개 SSM 주소로 나간다.
   egress {
-    from_port   = 0
-    to_port     = 0
-    protocol    = "-1"
+    description = "HTTPS for Systems Manager"
+    from_port   = 443
+    to_port     = 443
+    protocol    = "tcp"
     cidr_blocks = ["0.0.0.0/0"]
   }
 
   tags = merge(
     {
-      Name = "${var.cluster_name}-vpc-endpoint-sg"
+      Name = "${var.cluster_name}-private-instance-sg"
     },
     var.tags
   )
@@ -575,7 +595,7 @@ resource "aws_instance" "private_instance" {
   instance_type               = "t3.micro"              # 최소 비용 인스턴스 유형
   subnet_id                   = aws_subnet.private_a.id # 두 개의 프라이빗 서브넷 중 하나 사용
   associate_public_ip_address = false
-  security_groups             = [aws_security_group.vpc_endpoint_sg.id]
+  vpc_security_group_ids      = [aws_security_group.private_instance_sg.id]
   iam_instance_profile        = aws_iam_instance_profile.ssm_profile.name
 
   # 보안 설정
@@ -596,10 +616,9 @@ resource "aws_instance" "private_instance" {
     http_put_response_hop_limit = 1
   }
 
-  # SSM Agent 설치 스크립트
+  # Amazon Linux 2 AMI에는 SSM Agent가 들어 있으므로 켜기만 한다.
   user_data = <<-EOF
     #!/bin/bash
-    yum install -y amazon-ssm-agent
     systemctl enable amazon-ssm-agent
     systemctl start amazon-ssm-agent
   EOF
